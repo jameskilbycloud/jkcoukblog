@@ -70,15 +70,14 @@ def test_assign_hosts_prefers_most_relevant():
     assert hosts['/o/'] == '/strong/'
 
 
-def test_assign_hosts_zero_overlap_falls_back_and_never_empty():
+def test_assign_hosts_zero_overlap_gets_no_host():
     index = {
         '/orphan/': {'cats': {'money'}, 'tags': {'finance'}, 'date': '2017'},
         '/newer/': {'cats': {'vmware'}, 'tags': {'esxi'}, 'date': '2026'},
         '/older/': {'cats': {'homelab'}, 'tags': {'zfs'}, 'date': '2019'},
     }
-    hosts = il.assign_hosts(['/orphan/'], index)
-    # no taxonomy overlap -> newest overall
-    assert hosts['/orphan/'] == '/newer/'
+    # No shared tag or category: never link from an unrelated (e.g. newest) post.
+    assert il.assign_hosts(['/orphan/'], index) == {}
 
 
 def test_assign_hosts_excludes_other_orphans_as_hosts():
@@ -104,6 +103,58 @@ def test_inject_lands_in_entry_content():
     assert note.find_parent(class_='entry-content') is not None
     a = note.find('a')
     assert a['href'] == '/2023/10/vgpu/' and a.string == 'vGPU Setup'
+
+
+def test_inject_appends_at_end_of_entry_content():
+    html = _post('<div class="entry-content"><p>Intro.</p><ul><li>x</li></ul>'
+                 '<p>Last.</p></div>')
+    out, _ = il.inject_related_link(html, '/2023/10/vgpu/', 'vGPU')
+    from bs4 import BeautifulSoup
+    entry = BeautifulSoup(out, 'html.parser').select_one('.entry-content')
+    assert entry.find_all(recursive=False)[-1].get('class') == ['internal-related-link']
+
+
+def test_title_from_html_is_unescaped():
+    html = '<html><head><title>Tips: Banking &amp; Travel | James Kilby</title></head></html>'
+    assert il._taxonomy_from_html(html)['title'] == 'Tips: Banking & Travel'
+
+
+def test_apply_to_output_skips_unrelated_orphan(tmp_path):
+    _write(tmp_path, '/2026/12/vpn/',
+           '<div class="entry-content"><p>VPN. <a href="/2024/01/net/">net</a></p></div>')
+    _write(tmp_path, '/2024/01/net/',
+           '<div class="entry-content"><p>Net. <a href="/2026/12/vpn/">vpn</a></p></div>')
+    _write(tmp_path, '/2017/05/money/', '<div class="entry-content"><p>Money.</p></div>')
+    index = {
+        '/2026/12/vpn/': {'cats': {'networking'}, 'tags': {'vpn'}, 'date': '2026', 'title': 'VPN'},
+        '/2024/01/net/': {'cats': {'networking'}, 'tags': set(), 'date': '2024', 'title': 'Net'},
+        '/2017/05/money/': {'cats': {'personal'}, 'tags': {'money'}, 'date': '2017', 'title': 'Money'},
+    }
+    unmatched = []
+    assert il.apply_to_output(tmp_path, index=index, log=lambda *a: None,
+                              unmatched=unmatched) == []
+    assert unmatched == ['/2017/05/money/']
+    assert 'internal-related-link' not in (tmp_path / '2026/12/vpn/index.html').read_text()
+
+
+def test_apply_to_output_removes_stale_injected_link(tmp_path):
+    """A link injected by an older build (bad host, mid-intro) is removed and
+    the orphan is re-linked from a related host only."""
+    _write(tmp_path, '/2026/12/vpn/',
+           '<div class="entry-content"><p>Intro.</p>'
+           '<p class="internal-related-link">Related: <a href="/2017/05/money/">Money</a></p>'
+           '<p>VPN. <a href="/2024/01/net/">net</a></p></div>')
+    _write(tmp_path, '/2024/01/net/',
+           '<div class="entry-content"><p>Net. <a href="/2026/12/vpn/">vpn</a></p></div>')
+    _write(tmp_path, '/2017/05/money/', '<div class="entry-content"><p>Money.</p></div>')
+    index = {
+        '/2026/12/vpn/': {'cats': {'networking'}, 'tags': {'vpn'}, 'date': '2026', 'title': 'VPN'},
+        '/2024/01/net/': {'cats': {'networking'}, 'tags': set(), 'date': '2024', 'title': 'Net'},
+        '/2017/05/money/': {'cats': {'personal'}, 'tags': {'money'}, 'date': '2017', 'title': 'Money'},
+    }
+    il.apply_to_output(tmp_path, index=index, log=lambda *a: None)
+    vpn = (tmp_path / '2026/12/vpn/index.html').read_text()
+    assert 'internal-related-link' not in vpn and '/2017/05/money/' not in vpn
 
 
 def test_inject_is_idempotent():
@@ -161,8 +212,10 @@ def test_apply_to_output_links_every_orphan(tmp_path):
     graph = il.build_inbound_graph(posts)
     assert il.find_orphans(graph) == []
 
-    # Idempotent second run.
-    assert il.apply_to_output(tmp_path, index=index, log=lambda *a: None) == []
+    # Idempotent second run: same links, files byte-for-byte unchanged.
+    before = {u: (tmp_path / u.strip('/') / 'index.html').read_text() for u in index}
+    assert il.apply_to_output(tmp_path, index=index, log=lambda *a: None) == applied
+    assert {u: (tmp_path / u.strip('/') / 'index.html').read_text() for u in index} == before
     # Guard sees a fully-linked site as clean.
     assert il.verify(tmp_path, log=lambda *a: None) == []
 

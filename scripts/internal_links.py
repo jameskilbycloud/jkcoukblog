@@ -14,11 +14,12 @@ This pass closes that gap deterministically, at build time:
   2. find_orphans()         — posts with no inbound prose link.
   3. assign_hosts()         — give each orphan the single most topically
      relevant host post (score = 3·shared_tags + 2·shared_categories, the same
-     formula add_related_posts() uses; recency breaks ties). A zero-overlap
-     orphan falls back to the newest post sharing a category, then newest overall
-     — so every orphan always gets a host.
-  4. inject_related_link()  — add ONE contextual link into the host's
-     ``.entry-content`` (after its first paragraph), idempotently.
+     formula add_related_posts() uses; recency breaks ties). An orphan that
+     shares no tag or category with any eligible post gets NO host: an
+     unrelated link (a finance post on a VPN guide) hurts readers and topical
+     relevance more than a missing one helps.
+  4. inject_related_link()  — add ONE contextual link at the end of the
+     host's ``.entry-content``, idempotently.
 
 The functions are pure and unit-tested; ``apply_to_output()`` wires them over a
 built site directory (used both by the generator's finalize step and standalone:
@@ -27,6 +28,7 @@ posts it chooses — never public/ by hand.
 """
 from __future__ import annotations
 
+import html as htmllib
 import re
 import sys
 from pathlib import Path
@@ -108,8 +110,8 @@ def assign_hosts(orphans: list, index: dict, exclude_hosts: set | None = None) -
 
     index: {url: {'cats': set, 'tags': set, 'date': str}}.
     Score = 3·shared_tags + 2·shared_cats; newer date then URL break ties.
-    Zero-overlap orphans fall back to newest post sharing a category, then the
-    newest post overall — so the result always contains every orphan.
+    Orphans with no tag or category in common with any eligible post are left
+    out of the result (see unmatched_orphans()).
     exclude_hosts: URLs never eligible as hosts (e.g. the orphan set itself, to
     avoid linking orphans from other orphans)."""
     exclude = set(exclude_hosts or ())
@@ -128,19 +130,20 @@ def assign_hosts(orphans: list, index: dict, exclude_hosts: set | None = None) -
                 best = key
         if best and best[0] > 0:
             result[orphan] = best[2]
-            continue
-        # Fallback: newest post sharing any category, else newest overall.
-        cat_share = [
-            (e.get("date", ""), url) for url, e in index.items()
-            if url != orphan and url not in exclude and (oe["cats"] & e["cats"])
-        ]
-        pool = cat_share or [
-            (e.get("date", ""), url) for url, e in index.items()
-            if url != orphan and url not in exclude
-        ]
-        if pool:
-            result[orphan] = max(pool)[1]
     return result
+
+
+def strip_injected(html: str):
+    """Remove every previously injected related-link paragraph. Returns
+    (new_html, changed). Incremental builds copy unchanged pages from the last
+    deploy, so without this an old or misplaced link would never go away."""
+    if BeautifulSoup is None or INJECTED_CLASS not in html:  # pragma: no cover
+        return html, False
+    soup = BeautifulSoup(html, "html.parser")
+    found = soup.select("p." + INJECTED_CLASS)
+    for p in found:
+        p.decompose()
+    return (str(soup), True) if found else (html, False)
 
 
 def _already_links(entry, orphan_url: str) -> bool:
@@ -151,8 +154,8 @@ def _already_links(entry, orphan_url: str) -> bool:
 
 
 def inject_related_link(html: str, orphan_url: str, orphan_title: str):
-    """Insert one contextual link to `orphan_url` into the host's
-    ``.entry-content`` (after its first paragraph, else appended). Returns
+    """Append one contextual link to `orphan_url` at the end of the host's
+    ``.entry-content``, so it never interrupts the post's intro. Returns
     (new_html, changed). Idempotent: a no-op if that link is already present."""
     if BeautifulSoup is None:  # pragma: no cover
         return html, False
@@ -171,11 +174,7 @@ def inject_related_link(html: str, orphan_url: str, orphan_title: str):
     p.append(label)
     p.append(a)
 
-    first_p = entry.find("p", recursive=False) or entry.find("p")
-    if first_p is not None:
-        first_p.insert_after(p)
-    else:
-        entry.append(p)
+    entry.append(p)
     return str(soup), True
 
 
@@ -196,24 +195,44 @@ def _taxonomy_from_html(html: str) -> dict:
     cats = set(re.findall(r"/category/([a-z0-9-]+)/", html))
     tags = set(re.findall(r"/tag/([a-z0-9-]+)/", html))
     mt = re.search(r"<title>(.*?)</title>", html, re.S)
-    title = (mt.group(1) if mt else "").split("|")[0].split(" - James Kilby")[0].strip()
+    title = htmllib.unescape((mt.group(1) if mt else "")).split("|")[0].split(" - James Kilby")[0].strip()
     return {"cats": cats, "tags": tags, "title": title, "date": ""}
 
 
-def apply_to_output(output_dir, index: dict | None = None, log=print) -> list:
+def _write_changed(files: dict, htmls: dict, original: dict, touched: set) -> None:
+    """Write back only pages whose bytes differ from what was read, so a re-run
+    that re-injects the same link leaves the file untouched."""
+    for u in touched:
+        if htmls[u] != original[u]:
+            files[u].write_text(htmls[u], encoding="utf-8")
+
+
+def apply_to_output(output_dir, index: dict | None = None, log=print,
+                    unmatched: list | None = None) -> list:
     """Add a contextual inbound link to every orphan post under `output_dir`.
 
     index (optional): {url: {'cats','tags','date','title'}} — the generator
     passes its authoritative post_index. When omitted, taxonomy/title are
     derived from the built HTML (used by the standalone entry point).
 
-    Returns the list of (orphan_url, host_url) mappings applied.
+    Returns the list of (orphan_url, host_url) links present after the pass. Orphans with
+    no topically related host are appended to `unmatched` when it is given.
     """
     output_dir = Path(output_dir)
     files = _post_files(output_dir)
     if not files:
         return []
     htmls = {u: p.read_text(encoding="utf-8", errors="replace") for u, p in files.items()}
+    original = dict(htmls)
+
+    # Start from editorial links only: drop links injected by earlier builds so
+    # each run re-decides every host (and old placements get cleaned up).
+    stripped = set()
+    for u in htmls:
+        new_html, changed = strip_injected(htmls[u])
+        if changed:
+            htmls[u] = new_html
+            stripped.add(u)
 
     if index is None:
         index = {u: _taxonomy_from_html(h) for u, h in htmls.items()}
@@ -229,10 +248,16 @@ def apply_to_output(output_dir, index: dict | None = None, log=print) -> list:
     inbound = build_inbound_graph(htmls)
     orphans = [o for o in find_orphans(inbound) if o in index]
     if not orphans:
+        _write_changed(files, htmls, original, stripped)
         log("🔗 Internal links: no orphan posts — nothing to do.")
         return []
 
     mapping = assign_hosts(orphans, index, exclude_hosts=set(orphans))
+    skipped = sorted(set(orphans) - set(mapping))
+    if unmatched is not None:
+        unmatched.extend(skipped)
+    for o in skipped:
+        log(f"   ⏭️  {o}: no post shares a tag or category — left unlinked")
     applied = []
     for orphan, host in sorted(mapping.items()):
         if host not in files:
@@ -240,10 +265,11 @@ def apply_to_output(output_dir, index: dict | None = None, log=print) -> list:
         title = index.get(orphan, {}).get("title") or orphan
         new_html, changed = inject_related_link(htmls[host], orphan, title)
         if changed:
-            files[host].write_text(new_html, encoding="utf-8")
             htmls[host] = new_html
+            stripped.add(host)
             applied.append((orphan, host))
             log(f"   🔗 {host}  →  {orphan}")
+    _write_changed(files, htmls, original, stripped)
 
     # GUARD — re-read from disk and confirm the deployed reality, not the
     # in-memory DOM. Reason this exists: the earlier in-generator injection
@@ -251,14 +277,14 @@ def apply_to_output(output_dir, index: dict | None = None, log=print) -> list:
     # snapshot / transform interactions dropped some links from the files that
     # actually shipped. Running this pass post-transform and verifying against
     # the bytes on disk makes the count trustworthy.
-    remaining = verify(output_dir, log=lambda *a: None)
+    remaining = [o for o in verify(output_dir, log=lambda *a: None) if o not in skipped]
     if remaining:
         log("   ⚠️  INTERNAL-LINK GUARD FAILED — %d orphan(s) still have NO "
             "inbound body link in the on-disk output:" % len(remaining))
         for o in remaining:
             log("        ✗ " + o)
-    log("🔗 Internal links: linked %d, %d orphan(s) unlinked after verify."
-        % (len(applied), len(remaining)))
+    log("🔗 Internal links: linked %d, %d orphan(s) unlinked after verify, "
+        "%d with no related host." % (len(applied), len(remaining), len(skipped)))
     return applied
 
 
@@ -287,13 +313,19 @@ if __name__ == "__main__":
     ap.add_argument("--verify-only", action="store_true",
                     help="only report orphans, do not inject")
     args = ap.parse_args()
+    unmatched: list = []
     if args.verify_only:
         remaining = verify(args.output_dir)
     else:
-        apply_to_output(args.output_dir)
-        remaining = verify(args.output_dir)
+        apply_to_output(args.output_dir, unmatched=unmatched)
+        # Orphans with no related host are expected to stay unlinked.
+        remaining = [o for o in verify(args.output_dir) if o not in unmatched]
     if remaining:
         print("\n❌ %d orphan post(s) still unlinked — internal-linking guard "
               "failed." % len(remaining))
         sys.exit(1)
-    print("\n✅ Done — all orphan posts have an inbound internal link.")
+    if unmatched:
+        print("\n✅ Done — every orphan with a related post is linked; %d left "
+              "unlinked (no post shares a tag or category)." % len(unmatched))
+    else:
+        print("\n✅ Done — all orphan posts have an inbound internal link.")
