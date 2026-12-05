@@ -1,0 +1,27 @@
+[
+  {
+    "date": "2026-12-05",
+    "timestamp": "2026-12-05 09:32:13 UTC",
+    "runs": 2,
+    "performance": 97,
+    "accessibility": 96,
+    "best_practices": 100,
+    "seo": 100,
+    "samples": [
+      {
+        "timestamp": "2026-12-05 00:44:42 UTC",
+        "performance": 97,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-05 09:32:13 UTC",
+        "performance": 97,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      }
+    ]
+  }
+]

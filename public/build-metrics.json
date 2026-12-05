@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-12-05T10:40:54.120186",
+  "generation_duration_seconds": 73.18,
+  "urls_processed": 195,
+  "assets_downloaded": 1803,
+  "errors": 0,
+  "total_size_mb": 209.68,
+  "total_size_bytes": 219862658,
+  "git_commit": "634007c1d7d5e48203baa8f5dac3663b0cc1e246",
+  "output_directory": "/home/w20kilja/actions-runner/_work/jkcoukblog/jkcoukblog/static-output"
+}

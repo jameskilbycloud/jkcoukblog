@@ -1,0 +1,67 @@
+{
+  "name": "UniFi",
+  "slug": "unifi",
+  "posts": [
+    {
+      "slug": "unifi-wireguard-on-demand-vpn",
+      "title": "UniFi WireGuard On-Demand VPN",
+      "description": "How I set up a UniFi WireGuard VPN that auto-connects on iPhone and Mac with On-Demand, plus split DNS so internal names resolve anywhere.",
+      "date": "2026-12-04T23:11:33Z",
+      "modified": "2026-12-05T09:16:45Z",
+      "author": "James Kilby",
+      "url": "https://jameskilby.co.uk/2026/12/unifi-wireguard-on-demand-vpn/",
+      "markdown_url": "/markdown/posts/unifi-wireguard-on-demand-vpn.md",
+      "api_url": "/api/posts/unifi-wireguard-on-demand-vpn.json",
+      "categories": [
+        "Homelab",
+        "Networking",
+        "UniFi",
+        "Docker",
+        "TrueNAS Scale",
+        "VMware",
+        "VCF",
+        "Nutanix",
+        "Ansible",
+        "Automation",
+        "Veeam"
+      ],
+      "tags": [
+        null,
+        null,
+        null
+      ],
+      "image": "https://jameskilby.co.uk/wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-1024x538.png",
+      "excerpt": "![Diagram: an iPhone and Mac with the WireGuard app's On-Demand mode connect over WireGuard \\(UDP 51820\\) to a UniFi gateway, which sends internal-domain DNS to the Active Directory DNS servers, other DNS to Cloudflare over HTTPS, and traffic to the home lab](https://jameskilby.co.uk/wp-content/uplo..."
+    },
+    {
+      "slug": "ubiquiti-udm-beast",
+      "title": "UniFi UDM Beast Review: My Homelab Firewall Upgrade",
+      "description": "I retired my 7-year-old WatchGuard M200 for the UniFi UDM Beast — the spec, my iperf and WAN tests, the BGP/FRR setup, and what I consolidated onto it.",
+      "date": "2026-06-20T19:49:43Z",
+      "modified": "2026-11-17T08:08:17Z",
+      "author": "James Kilby",
+      "url": "https://jameskilby.co.uk/2026/06/ubiquiti-udm-beast/",
+      "markdown_url": "/markdown/posts/ubiquiti-udm-beast.md",
+      "api_url": "/api/posts/ubiquiti-udm-beast.json",
+      "categories": [
+        "Homelab",
+        "Networking",
+        "UniFi",
+        "Automation",
+        "Github",
+        "Nutanix",
+        "VMware",
+        "Artificial Intelligence",
+        "Docker"
+      ],
+      "tags": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "image": "https://jameskilby.co.uk/wp-content/uploads/2026/06/UnifiBeast.webp",
+      "excerpt": "![UniFi UDM Beast 1U rack-mount gateway shown front-on, with two 3.5-inch drive bays, a bank of RJ45 and SFP network ports, and dimension labels.](https://jameskilby.co.uk/wp-content/uploads/2026/06/UnifiBeast.webp)\n\n[Homelab](https://jameskilby.co.uk/category/homelab/) | [Networking](https://jamesk..."
+    }
+  ]
+}
