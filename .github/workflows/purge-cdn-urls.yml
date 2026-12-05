@@ -33,7 +33,7 @@ jobs:
             exit 1
           fi
           # One URL per line; only this site's own URLs are accepted.
-          LIST=$(printf '%s\n' $URLS | sed '/^$/d' | sort -u)
+          LIST=$(printf '%s\n' "$URLS" | tr -s ' \t\r' '\n' | sed '/^$/d' | sort -u)
           BAD=$(printf '%s\n' "$LIST" | grep -v -E '^https://jameskilby\.co\.uk/[^[:space:]]*$' || true)
           if [ -n "$BAD" ]; then
             echo "::error::Only https://jameskilby.co.uk/ URLs can be purged:"
