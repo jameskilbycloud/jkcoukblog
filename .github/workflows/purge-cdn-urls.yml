@@ -4,15 +4,22 @@ name: Purge CDN URLs
 # (uploads are served with max-age=31536000, immutable) stay cached at the
 # edge after a deploy deletes them, e.g. an image removed from WordPress.
 # Deploys only purge HTML and a fixed static-asset list, so use this for
-# anything else.
+# anything else. Set `everything` to clear the whole zone cache instead
+# (every cache tier), for when a per-URL purge doesn't stick.
 
 on:
   workflow_dispatch:
     inputs:
       urls:
         description: 'URLs to purge, separated by spaces or new lines (https://jameskilby.co.uk/... only, max 30)'
-        required: true
+        required: false
+        default: ''
         type: string
+      everything:
+        description: 'Purge the entire zone cache instead (ignores urls)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -24,12 +31,34 @@ jobs:
       - name: Purge URLs
         env:
           URLS: ${{ inputs.urls }}
+          EVERYTHING: ${{ inputs.everything }}
           CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           set -euo pipefail
           if [ -z "$CLOUDFLARE_ZONE_ID" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "::error::CLOUDFLARE_ZONE_ID or CLOUDFLARE_API_TOKEN is not set"
+            exit 1
+          fi
+          purge() {
+            RESP=$(curl -sS -X POST \
+              "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
+              -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              -H "Content-Type: application/json" \
+              --data "$1")
+            if [ "$(echo "$RESP" | jq -r '.success')" != "true" ]; then
+              echo "::error::Purge failed: $(echo "$RESP" | jq -c '.errors')"
+              exit 1
+            fi
+          }
+          if [ "$EVERYTHING" = "true" ]; then
+            echo "Purging the entire zone cache"
+            purge '{"purge_everything":true}'
+            echo "✅ Purged everything"
+            exit 0
+          fi
+          if [ -z "${URLS//[[:space:]]/}" ]; then
+            echo "::error::Give urls, or set everything to true"
             exit 1
           fi
           # One URL per line; only this site's own URLs are accepted.
@@ -47,14 +76,5 @@ jobs:
           fi
           echo "Purging $COUNT URL(s):"
           echo "$LIST"
-          BODY=$(printf '%s\n' "$LIST" | jq -R . | jq -s '{files: .}')
-          RESP=$(curl -sS -X POST \
-            "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
-            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
-            -H "Content-Type: application/json" \
-            --data "$BODY")
-          if [ "$(echo "$RESP" | jq -r '.success')" != "true" ]; then
-            echo "::error::Purge failed: $(echo "$RESP" | jq -c '.errors')"
-            exit 1
-          fi
+          purge "$(printf '%s\n' "$LIST" | jq -R . | jq -s -c '{files: .}')"
           echo "✅ Purged"
