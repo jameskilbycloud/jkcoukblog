@@ -43,9 +43,6 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   │   ├── python-checks.yml              # pytest + ruff on scripts/ and tests/ changes
 │   │   ├── quality-checks.yml             # Lighthouse + live site formatting tests (post-deploy + daily)
 │   │   ├── crux-field-data.yml            # Scheduled Chrome UX Report field-data capture
-│   │   ├── spell-check-approval-handler.yml # Spell check approval flow
-│   │   ├── apply-typo-patches.yml         # Apply approved typo fixes to WordPress
-│   │   ├── apply-alt-patches.yml          # Apply approved image alt-text fixes
 │   │   ├── wordpress-backup.yml           # WordPress backup (1st + 15th of month)
 │   │   ├── secret-scan.yml                # Gitleaks secret scanning (weekly)
 │   │   ├── rollback-site.yml              # Roll back via Cloudflare Pages deployments
@@ -118,8 +115,6 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   ├── convert_to_staging.py              # Converts URLs for staging deployment
 │   ├── ollama_spell_checker.py            # AI spell checker (Ollama/Llama)
 │   ├── wp_spell_check_and_fix.py          # WordPress spell check + auto-fix
-│   ├── apply_typo_patches.py              # Applies approved typo patches to WordPress
-│   ├── apply_alt_patches.py               # Applies approved alt-text patches
 │   ├── manage_build_cache.py              # Build cache management tool
 │   ├── cf_kv_client.py                    # Shared Cloudflare Workers KV helpers (purge scripts)
 │   ├── purge_html_kv_cache.py             # Bulk-delete html:* entries from KV
@@ -326,9 +321,6 @@ Secrets (tokens, credentials) remain in environment variables and GitHub Secrets
 | `python-checks.yml` | `pytest` + `ruff` on every change under `scripts/`/`tests/` |
 | `quality-checks.yml` | Lighthouse audits + live site formatting tests (after every deploy, plus daily at 03:00 UTC) |
 | `crux-field-data.yml` | Chrome UX Report (real-user Core Web Vitals) capture — Mondays 06:17 UTC |
-| `spell-check-approval-handler.yml` | PR-based spell correction approval |
-| `apply-typo-patches.yml` | Apply approved typo fixes back to WordPress |
-| `apply-alt-patches.yml` | Apply approved image alt-text fixes |
 | `wordpress-backup.yml` | WordPress backup (1st + 15th of month) |
 | `secret-scan.yml` | Gitleaks secret scanning (on push/PR to main, plus weekly full-history scan) |
 | `rollback-site.yml` | Roll back to an earlier Cloudflare Pages deployment |
