@@ -98,10 +98,21 @@ if [ -d "public/wp-content/uploads" ] && [ -d "./static-output/wp-content/upload
   AVIF_BEFORE=$(find ./static-output/wp-content/uploads -type f -name "*.avif" | wc -l | xargs)
   WEBP_BEFORE=$(find ./static-output/wp-content/uploads -type f -name "*.webp" | wc -l | xargs)
 
-  rsync -a --ignore-existing \
-    --include='*/' --include='*.avif' --include='*.webp' \
-    --exclude='*' \
-    public/wp-content/uploads/ ./static-output/wp-content/uploads/
+  # Only reuse a derivative whose original is in this build. Copying every
+  # .avif/.webp kept images deleted from WordPress live forever (a full
+  # rebuild drops the original but brought its derivatives straight back).
+  (cd public/wp-content/uploads && find . -type f \( -name '*.avif' -o -name '*.webp' \)) \
+    | while IFS= read -r rel; do
+        rel="${rel#./}"
+        dst="./static-output/wp-content/uploads/$rel"
+        [ -e "$dst" ] && continue
+        for ext in png jpg jpeg gif PNG JPG JPEG GIF; do
+          if [ -f "${dst%.*}.$ext" ]; then
+            cp -p "public/wp-content/uploads/$rel" "$dst"
+            break
+          fi
+        done
+      done
 
   AVIF_AFTER=$(find ./static-output/wp-content/uploads -type f -name "*.avif" | wc -l | xargs)
   WEBP_AFTER=$(find ./static-output/wp-content/uploads -type f -name "*.webp" | wc -l | xargs)
