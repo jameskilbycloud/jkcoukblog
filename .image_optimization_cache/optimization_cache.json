@@ -51733,5 +51733,495 @@
     "avif_created": true,
     "webp": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram.webp",
     "avif": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram.avif"
+  },
+  "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-480x235.png": {
+    "hash": "9a89ce3adcdfb3e2b306a5e83fa64669",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-480x235.webp",
+    "avif": "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-480x235.avif"
+  },
+  "wp-content/uploads/2026/12/DNS-Filtering-480x104.png": {
+    "hash": "f144a8144cc22d8ab934e7124ecaa6b5",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/DNS-Filtering-480x104.webp",
+    "avif": "wp-content/uploads/2026/12/DNS-Filtering-480x104.avif"
+  },
+  "wp-content/uploads/2026/12/WireGuardClientConfig-480x235.png": {
+    "hash": "89083a74d69ba35b0b018d18b5cf5f7b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/WireGuardClientConfig-480x235.webp",
+    "avif": "wp-content/uploads/2026/12/WireGuardClientConfig-480x235.avif"
+  },
+  "wp-content/uploads/2026/12/DNS-Filtering-1-480x104.png": {
+    "hash": "f144a8144cc22d8ab934e7124ecaa6b5",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/DNS-Filtering-1-480x104.webp",
+    "avif": "wp-content/uploads/2026/12/DNS-Filtering-1-480x104.avif"
+  },
+  "wp-content/uploads/2026/12/ForwardDNS-480x43.png": {
+    "hash": "449107c7f063f5f6dcebd110e3cfe461",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/ForwardDNS-480x43.webp",
+    "avif": "wp-content/uploads/2026/12/ForwardDNS-480x43.avif"
+  },
+  "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-480x252.png": {
+    "hash": "f24c1cb815dccf15b1e1efd978662b6b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-480x252.webp",
+    "avif": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vpn.png": {
+    "hash": "aa47439379558789941b0794a7fac567",
+    "optimized_at": "2026-12-05T00:32:58.259356",
+    "optimized_size": 7850,
+    "timestamp": 1796430778.259377,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vpn.webp",
+    "avif": "wp-content/uploads/og/tag-vpn.avif"
+  },
+  "wp-content/uploads/2026/12/ForwardDNS-1536x137.webp": {
+    "hash": "57e5676eed8aa6bc67a61f57dc287982",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/ForwardDNS-1536x137.webp",
+    "avif": "wp-content/uploads/2026/12/ForwardDNS-1536x137.avif"
+  },
+  "wp-content/uploads/2026/12/ForwardDNS-150x150.webp": {
+    "hash": "cddbbc52be6ba2815c3934c7ddd690f1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/ForwardDNS-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/ForwardDNS-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/DNS-Filtering-1-768x167.webp": {
+    "hash": "4a69d126c49e9a947890b8598359b3e0",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/DNS-Filtering-1-768x167.webp",
+    "avif": "wp-content/uploads/2026/12/DNS-Filtering-1-768x167.avif"
+  },
+  "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-300x147.webp": {
+    "hash": "26ba76e26f639f9c619353797e69a5e5",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-300x147.webp",
+    "avif": "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-300x147.avif"
+  },
+  "wp-content/uploads/2026/12/DNS-Filtering-768x167.webp": {
+    "hash": "4a69d126c49e9a947890b8598359b3e0",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/DNS-Filtering-768x167.webp",
+    "avif": "wp-content/uploads/2026/12/DNS-Filtering-768x167.avif"
+  },
+  "wp-content/uploads/2026/12/WireGuardClientConfig-768x377.webp": {
+    "hash": "2612c241664721e89ca002f1dc6a3f00",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/WireGuardClientConfig-768x377.webp",
+    "avif": "wp-content/uploads/2026/12/WireGuardClientConfig-768x377.avif"
+  },
+  "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-300x158.webp": {
+    "hash": "bff21c4d30c4edd07d68b919ab2fe26d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-300x158.webp",
+    "avif": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-300x158.avif"
+  },
+  "wp-content/uploads/2026/12/DNS-Filtering.webp": {
+    "hash": "7e74f8492d9a09d41cf75f6f17d27b8d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/DNS-Filtering.webp",
+    "avif": "wp-content/uploads/2026/12/DNS-Filtering.avif"
+  },
+  "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-1536x806.webp": {
+    "hash": "a5c0c26c5829d5d80586abf9811d25f7",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-1536x806.webp",
+    "avif": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-1536x806.avif"
+  },
+  "wp-content/uploads/2026/12/DNS-Filtering-1-150x150.webp": {
+    "hash": "7f4fbc697c073e1b31fda834f6fc4b67",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/DNS-Filtering-1-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/DNS-Filtering-1-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-768x403.webp": {
+    "hash": "a80b8e524486c7d3bcc0d416c487c7dd",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-768x403.webp",
+    "avif": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-768x403.avif"
+  },
+  "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-1024x502.webp": {
+    "hash": "236d68e620a9cc24801aa4de4b60ba86",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-1024x502.webp",
+    "avif": "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-1024x502.avif"
+  },
+  "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-480x235.webp": {
+    "hash": "90fbb119d6d7bf07c4f7bceb5131576e",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-480x235.webp",
+    "avif": "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-480x235.avif"
+  },
+  "wp-content/uploads/2026/12/ForwardDNS-1024x92.webp": {
+    "hash": "5aa7b9bc6ed79ed5191a91eab3439bca",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/ForwardDNS-1024x92.webp",
+    "avif": "wp-content/uploads/2026/12/ForwardDNS-1024x92.avif"
+  },
+  "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-480x252.webp": {
+    "hash": "9e427a822a47fd7d942dee68b3cdae73",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-480x252.webp",
+    "avif": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-480x252.avif"
+  },
+  "wp-content/uploads/2026/12/ForwardDNS-768x69.webp": {
+    "hash": "4083b47757e0ae548165515efdf7f836",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/ForwardDNS-768x69.webp",
+    "avif": "wp-content/uploads/2026/12/ForwardDNS-768x69.avif"
+  },
+  "wp-content/uploads/2026/12/DNS-Filtering-1-1024x222.webp": {
+    "hash": "27f452c26ae5ea9e789f7a5859da5e64",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/DNS-Filtering-1-1024x222.webp",
+    "avif": "wp-content/uploads/2026/12/DNS-Filtering-1-1024x222.avif"
+  },
+  "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-2048x1075.webp": {
+    "hash": "60b45fcc7ce38f169b68de792d80fb00",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-2048x1075.webp",
+    "avif": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-2048x1075.avif"
+  },
+  "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-150x150.webp": {
+    "hash": "ea09e7f9cbacf1b5d7b9df25e9d14f33",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/WireGuardClientConfig-300x147.webp": {
+    "hash": "1b7bb8f0a1aa08a218d46596da363658",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/WireGuardClientConfig-300x147.webp",
+    "avif": "wp-content/uploads/2026/12/WireGuardClientConfig-300x147.avif"
+  },
+  "wp-content/uploads/2026/12/ForwardDNS-2048x183.webp": {
+    "hash": "88416be6de8fdb9feade5f1bd8eb087a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/ForwardDNS-2048x183.webp",
+    "avif": "wp-content/uploads/2026/12/ForwardDNS-2048x183.avif"
+  },
+  "wp-content/uploads/2026/12/WireGuardClientConfig-1024x502.webp": {
+    "hash": "10b684a3f74aca2c7db843687bfa0a0e",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/WireGuardClientConfig-1024x502.webp",
+    "avif": "wp-content/uploads/2026/12/WireGuardClientConfig-1024x502.avif"
+  },
+  "wp-content/uploads/2026/12/DNS-Filtering-300x65.webp": {
+    "hash": "959b21723abbf7f17ba2045376c5723b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/DNS-Filtering-300x65.webp",
+    "avif": "wp-content/uploads/2026/12/DNS-Filtering-300x65.avif"
+  },
+  "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram.webp": {
+    "hash": "d0f1e5e572dbce6f5dd68f34c291f5b0",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram.webp",
+    "avif": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram.avif"
+  },
+  "wp-content/uploads/2026/12/ForwardDNS.webp": {
+    "hash": "5cb8d32575dd4688945bf72e4e7bcd9c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/ForwardDNS.webp",
+    "avif": "wp-content/uploads/2026/12/ForwardDNS.avif"
+  },
+  "wp-content/uploads/2026/12/WireGuardClientConfig-150x150.webp": {
+    "hash": "b5dd80f6f4ee614d7ba5f975c1934676",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/WireGuardClientConfig-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/WireGuardClientConfig-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/DNS-Filtering-1-300x65.webp": {
+    "hash": "959b21723abbf7f17ba2045376c5723b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/DNS-Filtering-1-300x65.webp",
+    "avif": "wp-content/uploads/2026/12/DNS-Filtering-1-300x65.avif"
+  },
+  "wp-content/uploads/2026/12/ForwardDNS-480x43.webp": {
+    "hash": "731a93ef56a57f75c107277aa28afe10",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/ForwardDNS-480x43.webp",
+    "avif": "wp-content/uploads/2026/12/ForwardDNS-480x43.avif"
+  },
+  "wp-content/uploads/2026/12/DNS-Filtering-1-480x104.webp": {
+    "hash": "8f8a90a6b44084a60fa843c44fd382c5",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/DNS-Filtering-1-480x104.webp",
+    "avif": "wp-content/uploads/2026/12/DNS-Filtering-1-480x104.avif"
+  },
+  "wp-content/uploads/2026/12/WireGuardClientConfig.webp": {
+    "hash": "4cffcd70e15566d6d44a59f8e8ebc6bd",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/WireGuardClientConfig.webp",
+    "avif": "wp-content/uploads/2026/12/WireGuardClientConfig.avif"
+  },
+  "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred.webp": {
+    "hash": "7a83d20d27da5849caa5779c7d891cc3",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred.webp",
+    "avif": "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred.avif"
+  },
+  "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-1024x538.webp": {
+    "hash": "c8ed2a0d6fd3c0a0a555d862d969e0bd",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-1024x538.webp",
+    "avif": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-1024x538.avif"
+  },
+  "wp-content/uploads/2026/12/WireGuardClientConfig-480x235.webp": {
+    "hash": "ca11a9343e30e309fba18b8014d29cea",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/WireGuardClientConfig-480x235.webp",
+    "avif": "wp-content/uploads/2026/12/WireGuardClientConfig-480x235.avif"
+  },
+  "wp-content/uploads/2026/12/DNS-Filtering-1024x222.webp": {
+    "hash": "27f452c26ae5ea9e789f7a5859da5e64",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/DNS-Filtering-1024x222.webp",
+    "avif": "wp-content/uploads/2026/12/DNS-Filtering-1024x222.avif"
+  },
+  "wp-content/uploads/2026/12/DNS-Filtering-1.webp": {
+    "hash": "7e74f8492d9a09d41cf75f6f17d27b8d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/DNS-Filtering-1.webp",
+    "avif": "wp-content/uploads/2026/12/DNS-Filtering-1.avif"
+  },
+  "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-768x377.webp": {
+    "hash": "b6364ee36ff6b2cb8edbc61366f39474",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-768x377.webp",
+    "avif": "wp-content/uploads/2026/12/WireGuardClientConfig-qr-blurred-768x377.avif"
+  },
+  "wp-content/uploads/2026/12/DNS-Filtering-480x104.webp": {
+    "hash": "8f8a90a6b44084a60fa843c44fd382c5",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/DNS-Filtering-480x104.webp",
+    "avif": "wp-content/uploads/2026/12/DNS-Filtering-480x104.avif"
+  },
+  "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-150x150.webp": {
+    "hash": "c7d61ddb908257c26260fa3194be2537",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/ForwardDNS-300x27.webp": {
+    "hash": "7a6b28685d08066c86be05dec3347a9c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/ForwardDNS-300x27.webp",
+    "avif": "wp-content/uploads/2026/12/ForwardDNS-300x27.avif"
+  },
+  "wp-content/uploads/2026/12/DNS-Filtering-150x150.webp": {
+    "hash": "7f4fbc697c073e1b31fda834f6fc4b67",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/DNS-Filtering-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/DNS-Filtering-150x150.avif"
+  },
+  "wp-content/uploads/og/tag-wireguard.png": {
+    "hash": "8e4e31c20d1ffe7edc0c53b3e1cc1ed6",
+    "optimized_at": "2026-12-05T00:32:59.950256",
+    "optimized_size": 9536,
+    "timestamp": 1796430779.9502716,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-wireguard.webp",
+    "avif": "wp-content/uploads/og/tag-wireguard.avif"
+  },
+  "wp-content/uploads/og/unifi-wireguard-on-demand-vpn.png": {
+    "hash": "7d21145b1db5c28c30d3e5db69e9d500",
+    "optimized_at": "2026-12-05T00:33:00.548499",
+    "optimized_size": 15812,
+    "timestamp": 1796430780.548513,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/unifi-wireguard-on-demand-vpn.webp",
+    "avif": "wp-content/uploads/og/unifi-wireguard-on-demand-vpn.avif"
   }
 }
