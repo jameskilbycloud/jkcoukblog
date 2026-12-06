@@ -92,9 +92,7 @@ before deleting or editing them:
 
 | File | Lifecycle |
 |------|-----------|
-| `typo-patches.json` | **Consumed by CI** (`apply-typo-patches.yml` pushes fixes to WordPress). Entries are removed once applied. |
-| `alt-patches.json` | **Consumed by CI** (`apply-alt-patches.yml`). Same lifecycle as typo patches. |
-| `typo-patches.md`, `typo-patches-pending.md` | Human-readable companions to the JSON — keep in sync when editing patches by hand. |
+| `typo-patches.json`, `typo-patches.md`, `typo-patches-pending.md` | Typo fixes from the June 2026 audit. The workflow and script that applied them were removed (see git history for `scripts/apply_typo_patches.py`); the remaining fixes are made by hand in WordPress. Delete these files once the pending list is done. |
 | `docs/archive/site-audit-*.md` | Point-in-time audit reports (moved out of the repo root). Reference material only. |
 
 Content fixes belong in WordPress (the source of truth) when possible — the

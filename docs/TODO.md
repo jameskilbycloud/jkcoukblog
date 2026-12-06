@@ -76,7 +76,7 @@ Not indexed: lab-storage, and-now-for-something-completely-different, vmc-host-e
 
 ## Typo patches
 
-- [ ] **Reconcile `typo-patches.json` with the live site.** It still holds all 338 patches from 2026-06-01, but [`typo-patches-pending.md`](../typo-patches-pending.md) says 208 already landed. CONTRIBUTING says applied entries should be removed. Drop the applied ones, then work through the pending list (52 `NEVER_APPLIED` first).
+- [ ] **Reconcile `typo-patches.json` with the live site.** It still holds all 338 patches from 2026-06-01, but [`typo-patches-pending.md`](../typo-patches-pending.md) says 208 already landed. The apply workflow and script are gone, so work through the pending list by hand in WordPress (52 `NEVER_APPLIED` first), then delete the three `typo-patches*` files.
 
 ## Docs
 
