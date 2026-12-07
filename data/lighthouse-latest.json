@@ -1,12 +1,12 @@
 {
-  "measured_at": "2026-12-06 11:36:17 UTC",
+  "measured_at": "2026-12-07 12:56:32 UTC",
   "url": "https://jameskilby.co.uk/",
-  "performance": 98,
+  "performance": 97,
   "accessibility": 96,
   "best_practices": 100,
   "seo": 100,
   "lcp": "2.2 s",
-  "fcp": "1.8 s",
+  "fcp": "1.9 s",
   "cls": "0",
   "tti": "2.2 s"
 }
