@@ -49,6 +49,15 @@ const SLUG_TO_DATED_PATH = (() => {
 // same as before, fail-open.
 const CSP_FROM_HEADERS = /*__CSP_FROM_HEADERS_START__*/null/*__CSP_FROM_HEADERS_END__*/;
 
+// Build-time substitution: scripts/stamp_worker_manifest.py replaces the
+// placeholder with the "redirects" object from data/redirects.json —
+// { "/old/path": "/new/path/" }, keys without a trailing slash. Entries come
+// from scripts/report_404s.py (real 404s seen in Plausible), reviewed in a PR.
+// The stamper refuses targets that aren't live pages and sources that are,
+// so this map can never point at a 404 or shadow real content.
+const REDIRECTS_RAW = /*__REDIRECTS_START__*/null/*__REDIRECTS_END__*/;
+const REDIRECTS = REDIRECTS_RAW ? new Map(Object.entries(REDIRECTS_RAW)) : null;
+
 // Browser cache budget for HTML — matches the `_headers` `/*.html` and `/2*`
 // rules (max-age=300, must-revalidate). Kept separate from the smart KV TTL
 // (getTTL): `_headers` rules are NOT layered onto worker-built Responses, so
@@ -151,6 +160,16 @@ export default {
         `https://jameskilby.co.uk/${year}/${month}/${rest}${url.search}`,
         301
       );
+    }
+    // ────────────────────────────────────────────────────────────────────────
+
+    // ── Data-driven redirects (data/redirects.json, 301 permanent) ──────────
+    if (REDIRECTS) {
+      const key = path.length > 1 ? path.replace(/\/+$/, '') : path;
+      const target = REDIRECTS.get(key);
+      if (target) {
+        return Response.redirect(`https://jameskilby.co.uk${target}${url.search}`, 301);
+      }
     }
     // ────────────────────────────────────────────────────────────────────────
 

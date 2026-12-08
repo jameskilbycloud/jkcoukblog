@@ -1,0 +1,110 @@
+{
+ "2025-12": {
+  "clicks": 154,
+  "impressions": 10348,
+  "ctr": 0.0149,
+  "position": 10.03,
+  "indexed": null,
+  "pageviews": 3185,
+  "visitors": 1443
+ },
+ "2026-01": {
+  "clicks": 172,
+  "impressions": 20593,
+  "ctr": 0.0084,
+  "position": 12.92,
+  "indexed": null,
+  "pageviews": 3833,
+  "visitors": 2126
+ },
+ "2026-02": {
+  "clicks": 178,
+  "impressions": 21727,
+  "ctr": 0.0082,
+  "position": 9.64,
+  "indexed": null,
+  "pageviews": 3568,
+  "visitors": 2155
+ },
+ "2026-03": {
+  "clicks": 209,
+  "impressions": 24517,
+  "ctr": 0.0085,
+  "position": 8.47,
+  "indexed": null,
+  "pageviews": 3328,
+  "visitors": 2067
+ },
+ "2026-04": {
+  "clicks": 249,
+  "impressions": 28202,
+  "ctr": 0.0088,
+  "position": 8.12,
+  "indexed": null,
+  "pageviews": 2111,
+  "visitors": 1236
+ },
+ "2026-05": {
+  "clicks": 247,
+  "impressions": 32686,
+  "ctr": 0.0076,
+  "position": 9.66,
+  "indexed": null,
+  "pageviews": 2526,
+  "visitors": 1639
+ },
+ "2026-06": {
+  "clicks": 264,
+  "impressions": 28414,
+  "ctr": 0.0093,
+  "position": 9.49,
+  "indexed": null,
+  "pageviews": 5414,
+  "visitors": 1450
+ },
+ "2026-07": {
+  "clicks": 333,
+  "impressions": 25307,
+  "ctr": 0.0132,
+  "position": 9.76,
+  "indexed": null,
+  "pageviews": 3518,
+  "visitors": 1200
+ },
+ "2026-08": {
+  "clicks": 273,
+  "impressions": 20430,
+  "ctr": 0.0134,
+  "position": 12.05,
+  "indexed": null,
+  "pageviews": 4003,
+  "visitors": 1132
+ },
+ "2026-09": {
+  "clicks": 218,
+  "impressions": 17959,
+  "ctr": 0.0121,
+  "position": 8.45,
+  "indexed": null,
+  "pageviews": 2913,
+  "visitors": 1122
+ },
+ "2026-10": {
+  "clicks": 154,
+  "impressions": 11259,
+  "ctr": 0.0137,
+  "position": 9.48,
+  "indexed": null,
+  "pageviews": 2604,
+  "visitors": 991
+ },
+ "2026-11": {
+  "clicks": 201,
+  "impressions": 19031,
+  "ctr": 0.0106,
+  "position": 11.41,
+  "indexed": 72,
+  "pageviews": 2385,
+  "visitors": 821
+ }
+}
