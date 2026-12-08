@@ -1,7 +1,7 @@
 name: Monthly SEO Report
 
 # Writes docs/seo/monthly/<YYYY-MM>.md (Google Search Console next to
-# Plausible, with index coverage and a 12-month trend) for the previous
+# Plausible, with index coverage, link health and a 12-month trend) for the previous
 # calendar month, and commits it with data/seo-monthly.json to main.
 # The 5th, because GSC search data lags 2–3 days.
 #
@@ -56,7 +56,7 @@ jobs:
           KEY="$RUNNER_TEMP/gsc-sa.json"
           printf '%s' "$GSC_SA_KEY_JSON" > "$KEY"
           chmod 600 "$KEY"
-          ARGS=(--inspect --key "$KEY")
+          ARGS=(--inspect --links --key "$KEY")
           if [ -n "$MONTH" ]; then ARGS+=(--month "$MONTH"); fi
           python3 scripts/monthly_seo_report.py "${ARGS[@]}"
           rm -f "$KEY"
@@ -68,7 +68,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/seo/monthly/ data/seo-monthly.json
+          git add docs/seo/monthly/ data/seo-monthly.json data/link-baseline.json
           if git diff --cached --quiet; then
             echo "ℹ️  Nothing changed"
             exit 0
