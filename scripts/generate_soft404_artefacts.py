@@ -42,13 +42,22 @@ LEGACY_REDIRECT_MARKER_END = "# --- END legacy-permalink redirects (generated) -
 YEAR_MONTH_SLUG_RE = re.compile(r"^/(\d{4})/(\d{2})/([^/]+)/?$")
 
 
+# Pages the deploy workflow writes into public/ AFTER this manifest is built
+# ("Generate changelog, stats, and recompress" step). Incremental builds hid
+# the gap — they seed from the previous site, which already has them — but
+# every full build (config/generator change, force-full-deploy, the Sunday
+# run) shipped a manifest without them, and the Worker's soft-404 guard
+# served /stats/ and /changelog/ as 404s until the next incremental deploy.
+LATE_GENERATED_PATHS = ("/changelog", "/stats")
+
+
 def collect_content_paths(public_dir: Path) -> list[str]:
     """Every URL path that resolves to a real HTML document.
 
     Normalised form: no trailing slash except '/'. Includes both '/foo' and
     '/foo/' semantics at lookup time (see isKnownContentPath in the Worker).
     """
-    paths: set[str] = set()
+    paths: set[str] = set(LATE_GENERATED_PATHS)
     for html in public_dir.rglob("*.html"):
         rel = html.relative_to(public_dir)
         if rel.name == "index.html":
