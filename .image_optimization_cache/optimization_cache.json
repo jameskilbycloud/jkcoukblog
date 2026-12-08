@@ -50085,10 +50085,10 @@
     "avif": "wp-content/uploads/og/how-i-migrated-from-pocket-to-hoarder-and-introduced-some-ai-along-the-way.avif"
   },
   "wp-content/uploads/og/vmc-480x252.webp": {
-    "hash": "837ed755bd8552eccaca5c5ad89fce35",
-    "optimized_at": "",
-    "optimized_size": 0,
-    "timestamp": 0,
+    "hash": "7ded5648ea54e15242b0ec56b85a2633",
+    "optimized_at": "2026-12-08T16:36:14.752928",
+    "optimized_size": 8570,
+    "timestamp": 1796747774.7529428,
     "webp_created": true,
     "avif_created": true,
     "webp": "wp-content/uploads/og/vmc-480x252.webp",
@@ -50265,10 +50265,10 @@
     "avif": "wp-content/uploads/og/monitoring-vmc-part-1-480x252.avif"
   },
   "wp-content/uploads/og/vgpu-setup-in-my-homelab.webp": {
-    "hash": "486cd9e5c12175c6a0354471d40eca37",
-    "optimized_at": "",
-    "optimized_size": 0,
-    "timestamp": 0,
+    "hash": "885f15599ee2ec0396d218f46b7418d9",
+    "optimized_at": "2026-12-08T16:36:16.576196",
+    "optimized_size": 16324,
+    "timestamp": 1796747776.5762074,
     "webp_created": true,
     "avif_created": true,
     "webp": "wp-content/uploads/og/vgpu-setup-in-my-homelab.webp",
@@ -50295,20 +50295,20 @@
     "avif": "wp-content/uploads/og/how-i-moved-my-wordpress-site-to-cloudflare-pages-480x252.avif"
   },
   "wp-content/uploads/og/vgpu-setup-in-my-homelab-480x252.webp": {
-    "hash": "d095f5055cf4b4be4f81fee456480b2d",
-    "optimized_at": "",
-    "optimized_size": 0,
-    "timestamp": 0,
+    "hash": "82d8557eec7487a8b11ea312975fc178",
+    "optimized_at": "2026-12-08T16:36:15.771351",
+    "optimized_size": 8434,
+    "timestamp": 1796747775.7713635,
     "webp_created": true,
     "avif_created": true,
     "webp": "wp-content/uploads/og/vgpu-setup-in-my-homelab-480x252.webp",
     "avif": "wp-content/uploads/og/vgpu-setup-in-my-homelab-480x252.avif"
   },
   "wp-content/uploads/og/managing-my-homelab-with-semaphoreui.webp": {
-    "hash": "132b178b0c53ae40de32818caf30ada2",
-    "optimized_at": "2026-11-17T08:10:57.633752",
-    "optimized_size": 18420,
-    "timestamp": 1794903057.6337636,
+    "hash": "029acd6daf10d28f925f100e1dce1d7a",
+    "optimized_at": "2026-12-08T16:36:16.517766",
+    "optimized_size": 17670,
+    "timestamp": 1796747776.5177794,
     "webp_created": true,
     "avif_created": true,
     "webp": "wp-content/uploads/og/managing-my-homelab-with-semaphoreui.webp",
@@ -50415,10 +50415,10 @@
     "avif": "wp-content/uploads/og/web-development.avif"
   },
   "wp-content/uploads/og/vmc.webp": {
-    "hash": "07a6fcae2b9f3e6054c9fef65f4f867f",
-    "optimized_at": "",
-    "optimized_size": 0,
-    "timestamp": 0,
+    "hash": "6c049b98a99300aff3ae47fba8913ffa",
+    "optimized_at": "2026-12-08T16:36:17.406461",
+    "optimized_size": 17502,
+    "timestamp": 1796747777.4064744,
     "webp_created": true,
     "avif_created": true,
     "webp": "wp-content/uploads/og/vmc.webp",
@@ -50435,10 +50435,10 @@
     "avif": "wp-content/uploads/og/my-home-office-setup-upgrades-480x252.avif"
   },
   "wp-content/uploads/og/managing-my-homelab-with-semaphoreui-480x252.webp": {
-    "hash": "24604655bb6b5b044dc34050e970b3e4",
-    "optimized_at": "2026-11-17T08:10:58.097847",
-    "optimized_size": 8918,
-    "timestamp": 1794903058.097862,
+    "hash": "e8170d79f935284663cd77ac22d08fe3",
+    "optimized_at": "2026-12-08T16:36:14.839970",
+    "optimized_size": 8462,
+    "timestamp": 1796747774.8399851,
     "webp_created": true,
     "avif_created": true,
     "webp": "wp-content/uploads/og/managing-my-homelab-with-semaphoreui-480x252.webp",
@@ -52223,5 +52223,3435 @@
     "avif_created": true,
     "webp": "wp-content/uploads/og/unifi-wireguard-on-demand-vpn.webp",
     "avif": "wp-content/uploads/og/unifi-wireguard-on-demand-vpn.avif"
+  },
+  "wp-content/uploads/og/category-money-480x252.webp": {
+    "hash": "8d722ebaddc0a14f052b1b44ccf2c00a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-money-480x252.webp",
+    "avif": "wp-content/uploads/og/category-money-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-github-480x252.webp": {
+    "hash": "39648ed771683d65ccacd10de3130955",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-github-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-github-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-aws-480x252.webp": {
+    "hash": "165256a113c56c7647764194f9a7d2be",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-aws-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-aws-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-nas-480x252.webp": {
+    "hash": "e9f8f91aabc9b1a425d0856bfad7cc5e",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-nas-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-nas-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-cpu-480x252.webp": {
+    "hash": "f31147d9c8f6218109b4789d0ef2165f",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-cpu-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-cpu-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-bash-480x252.webp": {
+    "hash": "0eb3c9636e7738da4efc3f8e69ed2455",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-bash-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-bash-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-epic-480x252.webp": {
+    "hash": "ad079995398e105ab2f66ac0aec90591",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-epic-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-epic-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-networking-480x252.webp": {
+    "hash": "8b71618bf8b29db80f159dd3e2ceea18",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-networking-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-networking-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-homeoffice-480x252.webp": {
+    "hash": "a6888c80753cfcddec14ca0b89cb0dc1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-homeoffice-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-homeoffice-480x252.avif"
+  },
+  "wp-content/uploads/og/category-kubernetes-480x252.webp": {
+    "hash": "9f11c29a415a1869c4a3fc451c534445",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-kubernetes-480x252.webp",
+    "avif": "wp-content/uploads/og/category-kubernetes-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-comfyui-480x252.webp": {
+    "hash": "3235a2b68a983b24e11324697be1dd3a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-comfyui-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-comfyui-480x252.avif"
+  },
+  "wp-content/uploads/og/category-docker-480x252.webp": {
+    "hash": "909141f4c0b799dbb8a91b2d2605ff7d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-docker-480x252.webp",
+    "avif": "wp-content/uploads/og/category-docker-480x252.avif"
+  },
+  "wp-content/uploads/og/category-consulting-480x252.webp": {
+    "hash": "5e31ad09851759463d9024dea143c978",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-consulting-480x252.webp",
+    "avif": "wp-content/uploads/og/category-consulting-480x252.avif"
+  },
+  "wp-content/uploads/og/category-synology-480x252.webp": {
+    "hash": "db5bf731247ba217a0704b9328c07c65",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-synology-480x252.webp",
+    "avif": "wp-content/uploads/og/category-synology-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-analytics-480x252.webp": {
+    "hash": "06ac43477166f01cc127a35448d0c5ad",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-analytics-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-analytics-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-desired-state-480x252.webp": {
+    "hash": "82f2c9828ef8bc470229442ead79f080",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-desired-state-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-desired-state-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-https-480x252.webp": {
+    "hash": "f0b3bb532e586b904abeae8b28fd0352",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-https-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-https-480x252.avif"
+  },
+  "wp-content/uploads/og/category-truenas-scale-480x252.webp": {
+    "hash": "77ebe45849d359e2568ee491bf66cb0f",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-truenas-scale-480x252.webp",
+    "avif": "wp-content/uploads/og/category-truenas-scale-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vpn.webp": {
+    "hash": "26b3662aea564950852eb68b8ab203a0",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vpn.webp",
+    "avif": "wp-content/uploads/og/tag-vpn.avif"
+  },
+  "wp-content/uploads/og/tag-disk-expand-480x252.webp": {
+    "hash": "7568e5e44ad2a5ae1e766566d995bc95",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-disk-expand-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-disk-expand-480x252.avif"
+  },
+  "wp-content/uploads/og/category-vmware-vsan-vmware-480x252.webp": {
+    "hash": "a488a5435ac6b7f6565ac1766892d277",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-vmware-vsan-vmware-480x252.webp",
+    "avif": "wp-content/uploads/og/category-vmware-vsan-vmware-480x252.avif"
+  },
+  "wp-content/uploads/og/lab-update-part-5-desired-workloads-480x252.webp": {
+    "hash": "53b6e3a1f2ed69e4b991fcac1a6de266",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/lab-update-part-5-desired-workloads-480x252.webp",
+    "avif": "wp-content/uploads/og/lab-update-part-5-desired-workloads-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-cloudflare-480x252.webp": {
+    "hash": "aa946621f28629b07ef0397ac9756c7a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-cloudflare-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-cloudflare-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-mikrotik-480x252.webp": {
+    "hash": "84bb6031b2fcc73e1021baf683c54d75",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-mikrotik-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-mikrotik-480x252.avif"
+  },
+  "wp-content/uploads/og/category-vmware-vmware-cloud-on-aws-480x252.webp": {
+    "hash": "e21918d39507f59ba0641e699449f490",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-vmware-vmware-cloud-on-aws-480x252.webp",
+    "avif": "wp-content/uploads/og/category-vmware-vmware-cloud-on-aws-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-automation-480x252.webp": {
+    "hash": "03765e3cdc390b387db460e0950928fc",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-automation-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-automation-480x252.avif"
+  },
+  "wp-content/uploads/og/category-runecast-480x252.webp": {
+    "hash": "a7112b0699582d8adc4961398f889839",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-runecast-480x252.webp",
+    "avif": "wp-content/uploads/og/category-runecast-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-account-setup-480x252.webp": {
+    "hash": "2147027641e5532695e6f63c57d1cd73",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-account-setup-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-account-setup-480x252.avif"
+  },
+  "wp-content/uploads/og/category-devops-480x252.webp": {
+    "hash": "672147c16f9ee528efba206f86f96eec",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-devops-480x252.webp",
+    "avif": "wp-content/uploads/og/category-devops-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-city-fibre-480x252.webp": {
+    "hash": "c8e256f995651edefad5c537bd7baa8d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-city-fibre-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-city-fibre-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-certification-480x252.webp": {
+    "hash": "0a58a0df552fd924c3941e584a998096",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-certification-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-certification-480x252.avif"
+  },
+  "wp-content/uploads/og/unifi-wireguard-on-demand-vpn.webp": {
+    "hash": "9c1ee0c0a2ca05c854dd20970e68782c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/unifi-wireguard-on-demand-vpn.webp",
+    "avif": "wp-content/uploads/og/unifi-wireguard-on-demand-vpn.avif"
+  },
+  "wp-content/uploads/og/category-personal-480x252.webp": {
+    "hash": "4a1d1d7271097d32938212c064e21c4e",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-personal-480x252.webp",
+    "avif": "wp-content/uploads/og/category-personal-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-homebrew-480x252.webp": {
+    "hash": "61cdf2ccc586f314858558445f463ccf",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-homebrew-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-homebrew-480x252.avif"
+  },
+  "wp-content/uploads/og/privacy-policy-2-480x252.webp": {
+    "hash": "2548f3334b51c259becd8556fa6b2329",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/privacy-policy-2-480x252.webp",
+    "avif": "wp-content/uploads/og/privacy-policy-2-480x252.avif"
+  },
+  "wp-content/uploads/og/category-nvidia-480x252.webp": {
+    "hash": "c5fd7d912237fd32aed49ceec888dcba",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-nvidia-480x252.webp",
+    "avif": "wp-content/uploads/og/category-nvidia-480x252.avif"
+  },
+  "wp-content/uploads/og/category-vmware-480x252.webp": {
+    "hash": "19e2ca1ded3a386c522fdbc8f11c5f67",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-vmware-480x252.webp",
+    "avif": "wp-content/uploads/og/category-vmware-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-apple-480x252.webp": {
+    "hash": "763465c1878028870b2413dbbdf28ade",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-apple-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-apple-480x252.avif"
+  },
+  "wp-content/uploads/og/category-networking-480x252.webp": {
+    "hash": "8b71618bf8b29db80f159dd3e2ceea18",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-networking-480x252.webp",
+    "avif": "wp-content/uploads/og/category-networking-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-cache-480x252.webp": {
+    "hash": "389e7e500d5f2f6e588711804f03dbad",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-cache-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-cache-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-holodeck-480x252.webp": {
+    "hash": "ddfebda1b2b2f5979e34a430d32377ad",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-holodeck-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-holodeck-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-dhcp-480x252.webp": {
+    "hash": "7ceb3c6b100318571e59a118340beb80",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-dhcp-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-dhcp-480x252.avif"
+  },
+  "wp-content/uploads/og/category-hosting-480x252.webp": {
+    "hash": "d35aaf7dc6a22d180405df93325d61b3",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-hosting-480x252.webp",
+    "avif": "wp-content/uploads/og/category-hosting-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-docker-480x252.webp": {
+    "hash": "909141f4c0b799dbb8a91b2d2605ff7d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-docker-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-docker-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-energy-480x252.webp": {
+    "hash": "cd18466f62e1b168c72e9eeb665853a8",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-energy-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-energy-480x252.avif"
+  },
+  "wp-content/uploads/og/category-containers-480x252.webp": {
+    "hash": "eba4803bf39ac3fe15bfb0a53c9995c1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-containers-480x252.webp",
+    "avif": "wp-content/uploads/og/category-containers-480x252.avif"
+  },
+  "wp-content/uploads/og/category-apple-480x252.webp": {
+    "hash": "763465c1878028870b2413dbbdf28ade",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-apple-480x252.webp",
+    "avif": "wp-content/uploads/og/category-apple-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-containers-480x252.webp": {
+    "hash": "eba4803bf39ac3fe15bfb0a53c9995c1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-containers-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-containers-480x252.avif"
+  },
+  "wp-content/uploads/og/category-vexpert-480x252.webp": {
+    "hash": "85c2add1f1ec4b10f27cdbac76e96e1d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-vexpert-480x252.webp",
+    "avif": "wp-content/uploads/og/category-vexpert-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-hoarder-480x252.webp": {
+    "hash": "fc05c6435a51673262b13dabf90aba9a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-hoarder-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-hoarder-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-ansible-480x252.webp": {
+    "hash": "a109fa432a4623b358e9c94fb4ab686c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-ansible-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-ansible-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-architecture-480x252.webp": {
+    "hash": "65a436a672b904e8f8969e8060272a7c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-architecture-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-architecture-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-lets-encrypt-480x252.webp": {
+    "hash": "c0bc0647df0f581e5d33190d6a24d727",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-lets-encrypt-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-lets-encrypt-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-charity-480x252.webp": {
+    "hash": "fe222eac8c823886cc74be6ddecdc01d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-charity-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-charity-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-brew-480x252.webp": {
+    "hash": "5e22d13679ad051acaf5655c22a26b35",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-brew-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-brew-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-infrastructure-480x252.webp": {
+    "hash": "e1d0a3b1836697ba15c67cf284182938",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-infrastructure-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-infrastructure-480x252.avif"
+  },
+  "wp-content/uploads/og/category-veeam-480x252.webp": {
+    "hash": "a3d0bcd4c0c9e682867a57a47d1004cd",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-veeam-480x252.webp",
+    "avif": "wp-content/uploads/og/category-veeam-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-multihost-480x252.webp": {
+    "hash": "a46d9da7cea8d1f6f2778babe54c8b7a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-multihost-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-multihost-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-content-library-480x252.webp": {
+    "hash": "e66e2470cf391e56d21db3901ab9bc79",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-content-library-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-content-library-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-wireguard-480x252.webp": {
+    "hash": "1f54183d01fe83a30bf492ca07a88f35",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-wireguard-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-wireguard-480x252.avif"
+  },
+  "wp-content/uploads/og/category-artificial-intelligence-480x252.webp": {
+    "hash": "88548624bb2b7c82b73c4acc25c8499e",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-artificial-intelligence-480x252.webp",
+    "avif": "wp-content/uploads/og/category-artificial-intelligence-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-cli-480x252.webp": {
+    "hash": "89e8e85072083e86d9570e48328a49d9",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-cli-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-cli-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-blogging-480x252.webp": {
+    "hash": "b2fb5adfc7dd426b88fe7ab07f594f4a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-blogging-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-blogging-480x252.avif"
+  },
+  "wp-content/uploads/og/category-ansible-480x252.webp": {
+    "hash": "a109fa432a4623b358e9c94fb4ab686c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-ansible-480x252.webp",
+    "avif": "wp-content/uploads/og/category-ansible-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-minio-480x252.webp": {
+    "hash": "cc1d41292836af092f720331830e9013",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-minio-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-minio-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-wireguard.webp": {
+    "hash": "49a0d3437ca263731524ad996a8d89db",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-wireguard.webp",
+    "avif": "wp-content/uploads/og/tag-wireguard.avif"
+  },
+  "wp-content/uploads/og/tag-macbook-air-480x252.webp": {
+    "hash": "427f9f2ce5b179868dc7b9e79ec111aa",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-macbook-air-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-macbook-air-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-ingress-480x252.webp": {
+    "hash": "1ccf83bb62f7a19b4fca8d2e501e9b35",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-ingress-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-ingress-480x252.avif"
+  },
+  "wp-content/uploads/og/category-traefik-480x252.webp": {
+    "hash": "07e1a2cff0c69d56c9dc8f1ca092bee7",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-traefik-480x252.webp",
+    "avif": "wp-content/uploads/og/category-traefik-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-git-480x252.webp": {
+    "hash": "1a28df1a432b6bc7e62aeade46e8d735",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-git-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-git-480x252.avif"
+  },
+  "wp-content/uploads/og/category-cloudflare-480x252.webp": {
+    "hash": "aa946621f28629b07ef0397ac9756c7a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-cloudflare-480x252.webp",
+    "avif": "wp-content/uploads/og/category-cloudflare-480x252.avif"
+  },
+  "wp-content/uploads/og/category-storage-480x252.webp": {
+    "hash": "b2a1f0a96b9dda486d60fecb028381d5",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-storage-480x252.webp",
+    "avif": "wp-content/uploads/og/category-storage-480x252.avif"
+  },
+  "wp-content/uploads/og/category-ubuntu-480x252.webp": {
+    "hash": "6b2a0c63c53ba3583c5ff98faf0d96bb",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-ubuntu-480x252.webp",
+    "avif": "wp-content/uploads/og/category-ubuntu-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-iac-480x252.webp": {
+    "hash": "e3e7d49ecd946f315c67f1da7b9c0979",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-iac-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-iac-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-failure-480x252.webp": {
+    "hash": "66fd4c3507f97dee5364f835f024b6f1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-failure-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-failure-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-hosting-480x252.webp": {
+    "hash": "d35aaf7dc6a22d180405df93325d61b3",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-hosting-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-hosting-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-i7i-480x252.webp": {
+    "hash": "6a357e21a2fe23911cec57616c04bd76",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-i7i-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-i7i-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-homelab-480x252.webp": {
+    "hash": "bd344a3df5e995b2eb263bbcd9ef5f38",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-homelab-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-homelab-480x252.avif"
+  },
+  "wp-content/uploads/og/media-480x252.webp": {
+    "hash": "bef2b6fd8b834d4979bec45024ee6e10",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/media-480x252.webp",
+    "avif": "wp-content/uploads/og/media-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-free-480x252.webp": {
+    "hash": "4ea4b2b6871aee5ab587851cc7b0c387",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-free-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-free-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-clickhouse-480x252.webp": {
+    "hash": "5a99cdf60b73080a7b0575ee747e3641",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-clickhouse-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-clickhouse-480x252.avif"
+  },
+  "wp-content/uploads/og/category-nutanix-480x252.webp": {
+    "hash": "a83298731d27030a0eebd6ddada63efe",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-nutanix-480x252.webp",
+    "avif": "wp-content/uploads/og/category-nutanix-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-cloudflare-pages-480x252.webp": {
+    "hash": "22eddb1d51089530a774f82d47f7319d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-cloudflare-pages-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-cloudflare-pages-480x252.avif"
+  },
+  "wp-content/uploads/og/category-github-480x252.webp": {
+    "hash": "39648ed771683d65ccacd10de3130955",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-github-480x252.webp",
+    "avif": "wp-content/uploads/og/category-github-480x252.avif"
+  },
+  "wp-content/uploads/og/category-wordpress-480x252.webp": {
+    "hash": "78ecf8d927b3e214d8577bcd0fa8d8a9",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-wordpress-480x252.webp",
+    "avif": "wp-content/uploads/og/category-wordpress-480x252.avif"
+  },
+  "wp-content/uploads/og/unifi-wireguard-on-demand-vpn-480x252.webp": {
+    "hash": "12cf0bb80cb3e598d54a8b4e54880619",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/unifi-wireguard-on-demand-vpn-480x252.webp",
+    "avif": "wp-content/uploads/og/unifi-wireguard-on-demand-vpn-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-blog-480x252.webp": {
+    "hash": "01e102d0296e46f15055b24447a90362",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-blog-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-blog-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vpn-480x252.webp": {
+    "hash": "5f75d983e667be3f60d709a0202a15d3",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vpn-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vpn-480x252.avif"
+  },
+  "wp-content/uploads/og/category-aws-480x252.webp": {
+    "hash": "165256a113c56c7647764194f9a7d2be",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-aws-480x252.webp",
+    "avif": "wp-content/uploads/og/category-aws-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-certifications-480x252.webp": {
+    "hash": "4069bf2f166ef763bd1be86c2bed3c28",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-certifications-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-certifications-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-github-actions-480x252.webp": {
+    "hash": "0f5985bd02c45dfb747aecf66da99690",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-github-actions-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-github-actions-480x252.avif"
+  },
+  "wp-content/uploads/og/category-automation-480x252.webp": {
+    "hash": "03765e3cdc390b387db460e0950928fc",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-automation-480x252.webp",
+    "avif": "wp-content/uploads/og/category-automation-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-artificial-intelligence-480x252.webp": {
+    "hash": "88548624bb2b7c82b73c4acc25c8499e",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-artificial-intelligence-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-artificial-intelligence-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-n8n-480x252.webp": {
+    "hash": "f8444b50d87863d5fbbf00ca14bff88d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-n8n-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-n8n-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-hashicorp-480x252.webp": {
+    "hash": "6c33ae35ffee8bcb094de5a6c9f148c6",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-hashicorp-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-hashicorp-480x252.avif"
+  },
+  "wp-content/uploads/og/homelab-software-480x252.webp": {
+    "hash": "bb666c172fdddd41c393b37e973e2700",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/homelab-software-480x252.webp",
+    "avif": "wp-content/uploads/og/homelab-software-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-intel-480x252.webp": {
+    "hash": "326df04a182f9804efc685e42d0870f6",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-intel-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-intel-480x252.avif"
+  },
+  "wp-content/uploads/og/category-vmware-vcf-480x252.webp": {
+    "hash": "3f5010f5656cd1102f3f7ffa6fb5bc9b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-vmware-vcf-480x252.webp",
+    "avif": "wp-content/uploads/og/category-vmware-vcf-480x252.avif"
+  },
+  "wp-content/uploads/og/category-homelab-480x252.webp": {
+    "hash": "bd344a3df5e995b2eb263bbcd9ef5f38",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-homelab-480x252.webp",
+    "avif": "wp-content/uploads/og/category-homelab-480x252.avif"
+  },
+  "wp-content/uploads/og/and-now-for-something-completely-different-480x252.webp": {
+    "hash": "18f6077a45f8d8f982ed9f0f961f8ccf",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/and-now-for-something-completely-different-480x252.webp",
+    "avif": "wp-content/uploads/og/and-now-for-something-completely-different-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-langfuse-480x252.webp": {
+    "hash": "565e2939abd2b5b1e3f59e53187d230b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-langfuse-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-langfuse-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-devops-480x252.webp": {
+    "hash": "672147c16f9ee528efba206f86f96eec",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-devops-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-devops-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-ai-480x252.webp": {
+    "hash": "1d08f0e6fa7c5b988c040b59d60ebe47",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-ai-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-ai-480x252.avif"
+  },
+  "wp-content/uploads/og/category-mikrotik-480x252.webp": {
+    "hash": "84bb6031b2fcc73e1021baf683c54d75",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-mikrotik-480x252.webp",
+    "avif": "wp-content/uploads/og/category-mikrotik-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-lambda-480x252.webp": {
+    "hash": "c406fd5e0a76176faee19ba2fb4be0f9",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-lambda-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-lambda-480x252.avif"
+  },
+  "wp-content/uploads/og/category-vsphere-480x252.webp": {
+    "hash": "8c41b3c9c1b12d6b6e142d748ab2d1e6",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-vsphere-480x252.webp",
+    "avif": "wp-content/uploads/og/category-vsphere-480x252.avif"
+  },
+  "wp-content/uploads/og/media-480x252.png": {
+    "hash": "24e2254d6fa75297d050c995fb3d3a7b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/media-480x252.webp",
+    "avif": "wp-content/uploads/og/media-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-failure-480x252.png": {
+    "hash": "e545d4014f117f4eec82876e626f9d8f",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-failure-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-failure-480x252.avif"
+  },
+  "wp-content/uploads/og/category-networking-480x252.png": {
+    "hash": "e664e8b48d3b62424405b320d8f8a473",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-networking-480x252.webp",
+    "avif": "wp-content/uploads/og/category-networking-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vsphere-8-480x252.png": {
+    "hash": "1526d8b82250127be4313aa27b3b6bc6",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vsphere-8-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vsphere-8-480x252.avif"
+  },
+  "wp-content/uploads/og/homelab-storage-refresh-part-1-480x252.png": {
+    "hash": "19c01fc2f6794f5e4121367691af2f18",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/homelab-storage-refresh-part-1-480x252.webp",
+    "avif": "wp-content/uploads/og/homelab-storage-refresh-part-1-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-cloudflare-480x252.png": {
+    "hash": "9e3206854194a833d2f761135d75b396",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-cloudflare-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-cloudflare-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-clickhouse-480x252.png": {
+    "hash": "8f6f669e9d155ee858ddc8968e7cca53",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-clickhouse-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-clickhouse-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-nginx-480x252.png": {
+    "hash": "8c798ae5e78db226a0ed159679169b3a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-nginx-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-nginx-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-upgrade-480x252.png": {
+    "hash": "f8c77a27a1898608e7165f39533f0e2b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-upgrade-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-upgrade-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-account-setup-480x252.png": {
+    "hash": "f870d230e5ced8b9ecba014e2a025258",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-account-setup-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-account-setup-480x252.avif"
+  },
+  "wp-content/uploads/og/category-runecast-480x252.png": {
+    "hash": "a444ec927e460d3d48bfdc02bb6c11e9",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-runecast-480x252.webp",
+    "avif": "wp-content/uploads/og/category-runecast-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vsan-480x252.png": {
+    "hash": "06fa4c37f4fa8778a54e9e27186d7b38",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vsan-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vsan-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-sizing-480x252.png": {
+    "hash": "b02ec7e51963df753ba3a5ae61e3cf51",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-sizing-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-sizing-480x252.avif"
+  },
+  "wp-content/uploads/og/intel-optane-480x252.png": {
+    "hash": "8e992ff968ac0397f520622769db3a1d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/intel-optane-480x252.webp",
+    "avif": "wp-content/uploads/og/intel-optane-480x252.avif"
+  },
+  "wp-content/uploads/og/category-homelab-page-3-480x252.png": {
+    "hash": "cff440ae9cd8cc413c481b8b5c63962d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-homelab-page-3-480x252.webp",
+    "avif": "wp-content/uploads/og/category-homelab-page-3-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-warp-480x252.png": {
+    "hash": "356ea87559360f2161b299c13d0213a3",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-warp-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-warp-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-dream-machine-480x252.png": {
+    "hash": "8480fbbfc69d8d56de80a1136a8f5b33",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-dream-machine-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-dream-machine-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-truenas-480x252.png": {
+    "hash": "c9ac0c302887f78dbafca4dd877936ad",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-truenas-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-truenas-480x252.avif"
+  },
+  "wp-content/uploads/og/category-github-480x252.png": {
+    "hash": "de7b63226232af97bc49c167621b1002",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-github-480x252.webp",
+    "avif": "wp-content/uploads/og/category-github-480x252.avif"
+  },
+  "wp-content/uploads/og/privacy-policy-2-480x252.png": {
+    "hash": "7032c636286175363a2b00ab4ea5b302",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/privacy-policy-2-480x252.webp",
+    "avif": "wp-content/uploads/og/privacy-policy-2-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-option-43-480x252.png": {
+    "hash": "d41f5a950e22fd700a14becc851ceeaf",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-option-43-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-option-43-480x252.avif"
+  },
+  "wp-content/uploads/og/category-vmware-vmware-cloud-on-aws-480x252.png": {
+    "hash": "fb36a543cf791b3871cb6f3f4aa68697",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-vmware-vmware-cloud-on-aws-480x252.webp",
+    "avif": "wp-content/uploads/og/category-vmware-vmware-cloud-on-aws-480x252.avif"
+  },
+  "wp-content/uploads/og/category-vmware-vsan-vmware-480x252.png": {
+    "hash": "06fa4c37f4fa8778a54e9e27186d7b38",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-vmware-vsan-vmware-480x252.webp",
+    "avif": "wp-content/uploads/og/category-vmware-vsan-vmware-480x252.avif"
+  },
+  "wp-content/uploads/og/vmware-certified-master-specialist-hci-2020-480x252.png": {
+    "hash": "0054ccfb5afbef6b482e7bf97fda6742",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/vmware-certified-master-specialist-hci-2020-480x252.webp",
+    "avif": "wp-content/uploads/og/vmware-certified-master-specialist-hci-2020-480x252.avif"
+  },
+  "wp-content/uploads/og/category-consulting-480x252.png": {
+    "hash": "587d41c8033d6d4f94d7292b9f51a99a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-consulting-480x252.webp",
+    "avif": "wp-content/uploads/og/category-consulting-480x252.avif"
+  },
+  "wp-content/uploads/og/category-automation-480x252.png": {
+    "hash": "bc08ba312dab922a93d25202b46cc29d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-automation-480x252.webp",
+    "avif": "wp-content/uploads/og/category-automation-480x252.avif"
+  },
+  "wp-content/uploads/og/web-development-improvements-480x252.png": {
+    "hash": "47bcd92750c5633efe920dc6b8e1eb84",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/web-development-improvements-480x252.webp",
+    "avif": "wp-content/uploads/og/web-development-improvements-480x252.avif"
+  },
+  "wp-content/uploads/og/category-traefik-480x252.png": {
+    "hash": "fe1ee50d5c3978d79e2f42d317da7aab",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-traefik-480x252.webp",
+    "avif": "wp-content/uploads/og/category-traefik-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-lets-encrypt-480x252.png": {
+    "hash": "2244701bb287f4aad31ff94ed5f50b40",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-lets-encrypt-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-lets-encrypt-480x252.avif"
+  },
+  "wp-content/uploads/og/truenas-scale-useful-commands-480x252.png": {
+    "hash": "97ba14e0f0a097342167407b9a165557",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/truenas-scale-useful-commands-480x252.webp",
+    "avif": "wp-content/uploads/og/truenas-scale-useful-commands-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-ssd-480x252.png": {
+    "hash": "baef657053ec70470289b012cfced5f9",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-ssd-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-ssd-480x252.avif"
+  },
+  "wp-content/uploads/og/category-devops-480x252.png": {
+    "hash": "1ed593769fe58f725fe811b549ce887a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-devops-480x252.webp",
+    "avif": "wp-content/uploads/og/category-devops-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-energy-480x252.png": {
+    "hash": "168c016ec7913f6e805757f37a79919f",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-energy-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-energy-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-macbook-air-480x252.png": {
+    "hash": "14bfe8d3c7e5facdfecb34fd35122fa0",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-macbook-air-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-macbook-air-480x252.avif"
+  },
+  "wp-content/uploads/og/hashicorp-packer-480x252.png": {
+    "hash": "08397611806612cc523f7e0bd967d7e9",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/hashicorp-packer-480x252.webp",
+    "avif": "wp-content/uploads/og/hashicorp-packer-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-desired-state-480x252.png": {
+    "hash": "179a344faaf7b8845cd8cd2a8b65b3c1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-desired-state-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-desired-state-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-hoarder-480x252.png": {
+    "hash": "b46c981e20a1c95b840be786c4128368",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-hoarder-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-hoarder-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-veeamon-480x252.png": {
+    "hash": "fdef75d0da2c5ce5abe924429f54378d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-veeamon-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-veeamon-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vcf-9-480x252.png": {
+    "hash": "6826240af92ccfddf8901e9bef1a8ec3",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vcf-9-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vcf-9-480x252.avif"
+  },
+  "wp-content/uploads/og/category-artificial-intelligence-480x252.png": {
+    "hash": "c3d5343078bb0204faf19834f5a33e7b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-artificial-intelligence-480x252.webp",
+    "avif": "wp-content/uploads/og/category-artificial-intelligence-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-ansible-480x252.png": {
+    "hash": "1b2f601e15c8c8beab151aa73ff575f6",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-ansible-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-ansible-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-dhcp-480x252.png": {
+    "hash": "4e8e70e1778e587c37070b20417e79d1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-dhcp-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-dhcp-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-powercli-480x252.png": {
+    "hash": "5c903c00de95c4705696066dbf59f638",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-powercli-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-powercli-480x252.avif"
+  },
+  "wp-content/uploads/og/how-i-migrated-from-pocket-to-hoarder-and-introduced-some-ai-along-the-way-480x252.png": {
+    "hash": "7da1f5d0c6ecfa6d9b1d2da9185f07dd",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/how-i-migrated-from-pocket-to-hoarder-and-introduced-some-ai-along-the-way-480x252.webp",
+    "avif": "wp-content/uploads/og/how-i-migrated-from-pocket-to-hoarder-and-introduced-some-ai-along-the-way-480x252.avif"
+  },
+  "wp-content/uploads/og/category-money-480x252.png": {
+    "hash": "6344dcae13eecec2037d66f4736ee4bb",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-money-480x252.webp",
+    "avif": "wp-content/uploads/og/category-money-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-github-480x252.png": {
+    "hash": "de7b63226232af97bc49c167621b1002",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-github-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-github-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-homelab-page-2-480x252.png": {
+    "hash": "cc27782823aa2b27d7c80e9fc8a2c8c4",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-homelab-page-2-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-homelab-page-2-480x252.avif"
+  },
+  "wp-content/uploads/og/category-homelab-page-2-480x252.png": {
+    "hash": "cc27782823aa2b27d7c80e9fc8a2c8c4",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-homelab-page-2-480x252.webp",
+    "avif": "wp-content/uploads/og/category-homelab-page-2-480x252.avif"
+  },
+  "wp-content/uploads/og/category-ubuntu-480x252.png": {
+    "hash": "696f37e3f8c1e565d269db1cbc2151f7",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-ubuntu-480x252.webp",
+    "avif": "wp-content/uploads/og/category-ubuntu-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-minio-480x252.png": {
+    "hash": "7220ec538b249d91464ae7c32dc9aee9",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-minio-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-minio-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-veeam-480x252.png": {
+    "hash": "90c005c36ca84928fa4d4c98002a11d7",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-veeam-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-veeam-480x252.avif"
+  },
+  "wp-content/uploads/og/page-3-480x252.png": {
+    "hash": "b0f9904db36393675bea10a72b8128b1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/page-3-480x252.webp",
+    "avif": "wp-content/uploads/og/page-3-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-ntp-480x252.png": {
+    "hash": "de4174e9fe18260d6bbd2c92977c3cd4",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-ntp-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-ntp-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-charity-480x252.png": {
+    "hash": "e2968c1940db67689025659e2e3997ce",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-charity-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-charity-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-devops-480x252.png": {
+    "hash": "1ed593769fe58f725fe811b549ce887a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-devops-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-devops-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-openwebui-480x252.png": {
+    "hash": "883756d571b50d010819b422c5330c24",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-openwebui-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-openwebui-480x252.avif"
+  },
+  "wp-content/uploads/og/page-2-480x252.png": {
+    "hash": "b0f9904db36393675bea10a72b8128b1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/page-2-480x252.webp",
+    "avif": "wp-content/uploads/og/page-2-480x252.avif"
+  },
+  "wp-content/uploads/og/use-portainer-in-a-homelab-with-github-480x252.png": {
+    "hash": "a6ae3511a6cb720516f3df92d4558326",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/use-portainer-in-a-homelab-with-github-480x252.webp",
+    "avif": "wp-content/uploads/og/use-portainer-in-a-homelab-with-github-480x252.avif"
+  },
+  "wp-content/uploads/og/using-content-libraries-in-vmc-to-deploy-software-faster-480x252.png": {
+    "hash": "828f4adbe6de5b07ce06726627910af2",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/using-content-libraries-in-vmc-to-deploy-software-faster-480x252.webp",
+    "avif": "wp-content/uploads/og/using-content-libraries-in-vmc-to-deploy-software-faster-480x252.avif"
+  },
+  "wp-content/uploads/og/my-first-pull-480x252.png": {
+    "hash": "349226afd7657ea81af9ce3f764df8f8",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/my-first-pull-480x252.webp",
+    "avif": "wp-content/uploads/og/my-first-pull-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vmware-cloud-on-aws-480x252.png": {
+    "hash": "fb36a543cf791b3871cb6f3f4aa68697",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vmware-cloud-on-aws-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vmware-cloud-on-aws-480x252.avif"
+  },
+  "wp-content/uploads/og/how-i-moved-my-wordpress-site-to-cloudflare-pages-480x252.png": {
+    "hash": "94430607f99a2d297163ed1f061b22b7",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/how-i-moved-my-wordpress-site-to-cloudflare-pages-480x252.webp",
+    "avif": "wp-content/uploads/og/how-i-moved-my-wordpress-site-to-cloudflare-pages-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vgpu-480x252.png": {
+    "hash": "1f83bb93ff27f4dce90b7db650ebe93c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vgpu-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vgpu-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-city-fibre-480x252.png": {
+    "hash": "7206230d0ea3a0b81c188fd5fd08eb0c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-city-fibre-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-city-fibre-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-ubiquiti-480x252.png": {
+    "hash": "e63e4e1173110ec7e2d7a0f491819e4b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-ubiquiti-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-ubiquiti-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-intel-480x252.png": {
+    "hash": "3263c0b8a45afa30eae4cd1a7cd53998",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-intel-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-intel-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-redis-480x252.png": {
+    "hash": "836af7651b488bd6024910b8d22eddee",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-redis-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-redis-480x252.avif"
+  },
+  "wp-content/uploads/og/vsan-esa-and-the-improvements-it-brings-to-vmc-480x252.png": {
+    "hash": "98ee4a445f375be7a97aa9e84e0f6cdf",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/vsan-esa-and-the-improvements-it-brings-to-vmc-480x252.webp",
+    "avif": "wp-content/uploads/og/vsan-esa-and-the-improvements-it-brings-to-vmc-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-homeoffice-480x252.png": {
+    "hash": "57aea648a51092dd63f1218debc8dd03",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-homeoffice-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-homeoffice-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-networking-480x252.png": {
+    "hash": "e664e8b48d3b62424405b320d8f8a473",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-networking-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-networking-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-analytics-480x252.png": {
+    "hash": "d5c128450403cfe5f19c26e982088702",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-analytics-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-analytics-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-homelab-page-3-480x252.png": {
+    "hash": "cff440ae9cd8cc413c481b8b5c63962d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-homelab-page-3-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-homelab-page-3-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-hashicorp-480x252.png": {
+    "hash": "4fc1767be8933ce1d4b6bc0d7a00ea76",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-hashicorp-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-hashicorp-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-zen-internet-480x252.png": {
+    "hash": "0ed53eb42d25466d48144473c0e8b891",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-zen-internet-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-zen-internet-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-comfyui-480x252.png": {
+    "hash": "ba84b4d892a2d39885c416e2a3c42bce",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-comfyui-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-comfyui-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-reverse-proxy-480x252.png": {
+    "hash": "e6d6ddca538094088e4c58d5e0028345",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-reverse-proxy-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-reverse-proxy-480x252.avif"
+  },
+  "wp-content/uploads/og/category-nvidia-480x252.png": {
+    "hash": "566a7ffe96a03fa57619b0ee6b4b4d09",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-nvidia-480x252.webp",
+    "avif": "wp-content/uploads/og/category-nvidia-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-free-480x252.png": {
+    "hash": "321404f0f1b55deb4ac22f07ff5accc4",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-free-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-free-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-apple-480x252.png": {
+    "hash": "fa6da1ebb3300d4ffa558a7614ccbc31",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-apple-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-apple-480x252.avif"
+  },
+  "wp-content/uploads/og/zfs-on-vmware-480x252.png": {
+    "hash": "cf4156809b3a7d2304025317e21c4b63",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/zfs-on-vmware-480x252.webp",
+    "avif": "wp-content/uploads/og/zfs-on-vmware-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vsan-esa-480x252.png": {
+    "hash": "ce956e9e6361543ed8b2cc05960d7ffe",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vsan-esa-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vsan-esa-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-docker-480x252.png": {
+    "hash": "1357f35f6a416f6ae7f248992bc48d08",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-docker-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-docker-480x252.avif"
+  },
+  "wp-content/uploads/og/unifi-dhcp-option-43-480x252.png": {
+    "hash": "48c5a8b4fdb9f39c876dbdd395fbf94d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/unifi-dhcp-option-43-480x252.webp",
+    "avif": "wp-content/uploads/og/unifi-dhcp-option-43-480x252.avif"
+  },
+  "wp-content/uploads/og/can-you-really-squeeze-96tb-in-1u-480x252.png": {
+    "hash": "19e7deabfe2e22c23184ce838813da1c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/can-you-really-squeeze-96tb-in-1u-480x252.webp",
+    "avif": "wp-content/uploads/og/can-you-really-squeeze-96tb-in-1u-480x252.avif"
+  },
+  "wp-content/uploads/og/category-wordpress-480x252.png": {
+    "hash": "e2ed420fc1f0b5aad91c1ea17ea12b46",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-wordpress-480x252.webp",
+    "avif": "wp-content/uploads/og/category-wordpress-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-watchguard-480x252.png": {
+    "hash": "1ee28461139d15881188d8b69f517ff6",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-watchguard-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-watchguard-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-traefik-480x252.png": {
+    "hash": "fe1ee50d5c3978d79e2f42d317da7aab",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-traefik-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-traefik-480x252.avif"
+  },
+  "wp-content/uploads/og/and-now-for-something-completely-different-480x252.png": {
+    "hash": "1924283cdc7fe324c4565cdf0eda392a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/and-now-for-something-completely-different-480x252.webp",
+    "avif": "wp-content/uploads/og/and-now-for-something-completely-different-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-certification-480x252.png": {
+    "hash": "f1257124431f995de02b1bcb0f710e75",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-certification-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-certification-480x252.avif"
+  },
+  "wp-content/uploads/og/self-hosting-ai-stack-using-vsphere-docker-and-nvidia-gpu-480x252.png": {
+    "hash": "a23854471518d7e41d558378eab21072",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/self-hosting-ai-stack-using-vsphere-docker-and-nvidia-gpu-480x252.webp",
+    "avif": "wp-content/uploads/og/self-hosting-ai-stack-using-vsphere-docker-and-nvidia-gpu-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-wordpress-480x252.png": {
+    "hash": "e2ed420fc1f0b5aad91c1ea17ea12b46",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-wordpress-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-wordpress-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-cloudflare-pages-480x252.png": {
+    "hash": "28461de14d1abe8c26253e8c959654bc",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-cloudflare-pages-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-cloudflare-pages-480x252.avif"
+  },
+  "wp-content/uploads/og/unifi-wireguard-on-demand-vpn-480x252.png": {
+    "hash": "ae9dc631b29f4297b2efee3710fcbbc5",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/unifi-wireguard-on-demand-vpn-480x252.webp",
+    "avif": "wp-content/uploads/og/unifi-wireguard-on-demand-vpn-480x252.avif"
+  },
+  "wp-content/uploads/og/how-i-deploy-my-blog-as-a-static-website-with-github-actions-and-cloudflare-480x252.png": {
+    "hash": "2d3a8c1aae218bfb0a1f11f0969c0cac",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/how-i-deploy-my-blog-as-a-static-website-with-github-actions-and-cloudflare-480x252.webp",
+    "avif": "wp-content/uploads/og/how-i-deploy-my-blog-as-a-static-website-with-github-actions-and-cloudflare-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-runners-480x252.png": {
+    "hash": "40ca4216b6d7f5583253b120a46f4542",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-runners-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-runners-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-cli-480x252.png": {
+    "hash": "7562f681d2853c6b62b7b2b05db2b024",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-cli-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-cli-480x252.avif"
+  },
+  "wp-content/uploads/og/vmc-quick-sizing-guide-480x252.png": {
+    "hash": "18958305bda46f7365ebfa435f2d64e3",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/vmc-quick-sizing-guide-480x252.webp",
+    "avif": "wp-content/uploads/og/vmc-quick-sizing-guide-480x252.avif"
+  },
+  "wp-content/uploads/og/category-mikrotik-480x252.png": {
+    "hash": "49c80ee74e8dabeb24c8ad05e7f69cb5",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-mikrotik-480x252.webp",
+    "avif": "wp-content/uploads/og/category-mikrotik-480x252.avif"
+  },
+  "wp-content/uploads/og/my-home-office-setup-upgrades-480x252.png": {
+    "hash": "4cfbe8c32ff73a333dd39a381dc4a1a6",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/my-home-office-setup-upgrades-480x252.webp",
+    "avif": "wp-content/uploads/og/my-home-office-setup-upgrades-480x252.avif"
+  },
+  "wp-content/uploads/og/category-truenas-scale-480x252.png": {
+    "hash": "5790a8c5b95d52de095e238115bb33cb",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-truenas-scale-480x252.webp",
+    "avif": "wp-content/uploads/og/category-truenas-scale-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-optane-480x252.png": {
+    "hash": "a761a65c056cd6ffe2ae379f63f5bdef",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-optane-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-optane-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vmware-page-2-480x252.png": {
+    "hash": "13becb3f72479bffa44a12f348693af1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vmware-page-2-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vmware-page-2-480x252.avif"
+  },
+  "wp-content/uploads/og/multihost-holodeck-vcf-480x252.png": {
+    "hash": "629d531802fb0fa82aa3c23f1b988a1a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/multihost-holodeck-vcf-480x252.webp",
+    "avif": "wp-content/uploads/og/multihost-holodeck-vcf-480x252.avif"
+  },
+  "wp-content/uploads/og/category-synology-480x252.png": {
+    "hash": "76044cae729c72836d81eec12dbfb8bd",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-synology-480x252.webp",
+    "avif": "wp-content/uploads/og/category-synology-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-homelab-480x252.png": {
+    "hash": "219ee60ae010319568342738cbb43ca8",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-homelab-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-homelab-480x252.avif"
+  },
+  "wp-content/uploads/og/configuring-a-zen-internet-and-city-fibre-connection-with-a-3rd-party-router-480x252.png": {
+    "hash": "72bac972a5ac3db68f74203f6b9bbecf",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/configuring-a-zen-internet-and-city-fibre-connection-with-a-3rd-party-router-480x252.webp",
+    "avif": "wp-content/uploads/og/configuring-a-zen-internet-and-city-fibre-connection-with-a-3rd-party-router-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-node-480x252.png": {
+    "hash": "4eb4b49a49f8399a63839f3146bcbf30",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-node-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-node-480x252.avif"
+  },
+  "wp-content/uploads/og/category-vmware-vcf-480x252.png": {
+    "hash": "4b67dd78c16fc9cef6b2c412e32792f4",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-vmware-vcf-480x252.webp",
+    "avif": "wp-content/uploads/og/category-vmware-vcf-480x252.avif"
+  },
+  "wp-content/uploads/og/lab-update-part-1-compute-480x252.png": {
+    "hash": "6e2a35e17ff6e5a3c310cf0afb0e002c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/lab-update-part-1-compute-480x252.webp",
+    "avif": "wp-content/uploads/og/lab-update-part-1-compute-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-lambda-480x252.png": {
+    "hash": "98238212ea489df61b2e61e7ed29bb45",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-lambda-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-lambda-480x252.avif"
+  },
+  "wp-content/uploads/og/category-vmware-page-2-480x252.png": {
+    "hash": "4c4d0a2f6bb30125fe04d3f2f01114bf",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-vmware-page-2-480x252.webp",
+    "avif": "wp-content/uploads/og/category-vmware-page-2-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-postgresql-480x252.png": {
+    "hash": "68e3b5f49ccfa3c416e000fbde30bc5b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-postgresql-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-postgresql-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-semaphore-480x252.png": {
+    "hash": "b3fdff7873ac1d45be50fb4209cf450a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-semaphore-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-semaphore-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-sre-480x252.png": {
+    "hash": "550a8b2d00cb00f8267b1f341b88fc26",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-sre-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-sre-480x252.avif"
+  },
+  "wp-content/uploads/og/category-kubernetes-480x252.png": {
+    "hash": "d27e09c05c92744b2e4ed593ba13b427",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-kubernetes-480x252.webp",
+    "avif": "wp-content/uploads/og/category-kubernetes-480x252.avif"
+  },
+  "wp-content/uploads/og/category-cloudflare-480x252.png": {
+    "hash": "9e3206854194a833d2f761135d75b396",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-cloudflare-480x252.webp",
+    "avif": "wp-content/uploads/og/category-cloudflare-480x252.avif"
+  },
+  "wp-content/uploads/og/page-5-480x252.png": {
+    "hash": "b0f9904db36393675bea10a72b8128b1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/page-5-480x252.webp",
+    "avif": "wp-content/uploads/og/page-5-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-certifications-480x252.png": {
+    "hash": "71f813df19e621ece6b73549892cf230",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-certifications-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-certifications-480x252.avif"
+  },
+  "wp-content/uploads/og/new-vmc-host-i7i-metal-24xl-480x252.png": {
+    "hash": "9f86fa549bda5ae5f19f96bf19c96895",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/new-vmc-host-i7i-metal-24xl-480x252.webp",
+    "avif": "wp-content/uploads/og/new-vmc-host-i7i-metal-24xl-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-octopus-480x252.png": {
+    "hash": "3904100de655f6e4c7d0e9977c4e945a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-octopus-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-octopus-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-truenas-scale-480x252.png": {
+    "hash": "5790a8c5b95d52de095e238115bb33cb",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-truenas-scale-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-truenas-scale-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-infrastructure-480x252.png": {
+    "hash": "ce1212936794500da019afe6c283844c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-infrastructure-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-infrastructure-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-git-480x252.png": {
+    "hash": "d0e8fa499dae20369b091c52e316ca62",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-git-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-git-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-qdrant-480x252.png": {
+    "hash": "87a1500f5ac8aaebbb0526a4daf35d98",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-qdrant-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-qdrant-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-homebrew-480x252.png": {
+    "hash": "eb0e6df2d8677737d311e8b641bd0403",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-homebrew-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-homebrew-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-synology-480x252.png": {
+    "hash": "76044cae729c72836d81eec12dbfb8bd",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-synology-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-synology-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vlan911-480x252.png": {
+    "hash": "7444b74005d1668774261183122e33db",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vlan911-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vlan911-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-nvidia-480x252.png": {
+    "hash": "566a7ffe96a03fa57619b0ee6b4b4d09",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-nvidia-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-nvidia-480x252.avif"
+  },
+  "wp-content/uploads/og/cloudflare-workers-limits-of-the-free-tier-480x252.png": {
+    "hash": "fab0be91ac42cca5fc57566bed9595f1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/cloudflare-workers-limits-of-the-free-tier-480x252.webp",
+    "avif": "wp-content/uploads/og/cloudflare-workers-limits-of-the-free-tier-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-langfuse-480x252.png": {
+    "hash": "066d2d1eb410f0e28884357d8c62a816",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-langfuse-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-langfuse-480x252.avif"
+  },
+  "wp-content/uploads/og/time-in-a-vmc-environment-480x252.png": {
+    "hash": "6e4467fd7c5d2982c7414586a9359455",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/time-in-a-vmc-environment-480x252.webp",
+    "avif": "wp-content/uploads/og/time-in-a-vmc-environment-480x252.avif"
+  },
+  "wp-content/uploads/og/category-vmware-480x252.png": {
+    "hash": "9b346290c8f7f362ada7cef94cd4e2b6",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-vmware-480x252.webp",
+    "avif": "wp-content/uploads/og/category-vmware-480x252.avif"
+  },
+  "wp-content/uploads/og/warp-the-intelligent-terminal-480x252.png": {
+    "hash": "d120563e6894c50762d1bcaf99235093",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/warp-the-intelligent-terminal-480x252.webp",
+    "avif": "wp-content/uploads/og/warp-the-intelligent-terminal-480x252.avif"
+  },
+  "wp-content/uploads/og/octopus-agile-battery-solar-calculator-480x252.png": {
+    "hash": "d362ab80f72e6ec8bb6cc11ad4204ab6",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/octopus-agile-battery-solar-calculator-480x252.webp",
+    "avif": "wp-content/uploads/og/octopus-agile-battery-solar-calculator-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-supermicro-480x252.png": {
+    "hash": "c494545343b92949b348f9df562fb121",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-supermicro-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-supermicro-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-mikrotik-480x252.png": {
+    "hash": "49c80ee74e8dabeb24c8ad05e7f69cb5",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-mikrotik-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-mikrotik-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-workers-480x252.png": {
+    "hash": "ef761a00f9cde0f897a9cac2d965a909",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-workers-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-workers-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-architecture-480x252.png": {
+    "hash": "75d622410ee596b5a68a7c277f00b80d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-architecture-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-architecture-480x252.avif"
+  },
+  "wp-content/uploads/og/category-nutanix-480x252.png": {
+    "hash": "882d0aa186747eedacd788eb378cedc5",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-nutanix-480x252.webp",
+    "avif": "wp-content/uploads/og/category-nutanix-480x252.avif"
+  },
+  "wp-content/uploads/og/category-vexpert-480x252.png": {
+    "hash": "3fb37da9772ce77fc2ddf3e0d965402e",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-vexpert-480x252.webp",
+    "avif": "wp-content/uploads/og/category-vexpert-480x252.avif"
+  },
+  "wp-content/uploads/og/i3en-480x252.png": {
+    "hash": "cea08b4596aea98fe8172610e8415bd0",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/i3en-480x252.webp",
+    "avif": "wp-content/uploads/og/i3en-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vcf-480x252.png": {
+    "hash": "4b67dd78c16fc9cef6b2c412e32792f4",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vcf-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vcf-480x252.avif"
+  },
+  "wp-content/uploads/og/page-7-480x252.png": {
+    "hash": "b0f9904db36393675bea10a72b8128b1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/page-7-480x252.webp",
+    "avif": "wp-content/uploads/og/page-7-480x252.avif"
+  },
+  "wp-content/uploads/og/page-6-480x252.png": {
+    "hash": "b0f9904db36393675bea10a72b8128b1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/page-6-480x252.webp",
+    "avif": "wp-content/uploads/og/page-6-480x252.avif"
+  },
+  "wp-content/uploads/og/vmc-host-deepdive-480x252.png": {
+    "hash": "de454b8f6af52241bb710bc7da0c0c6b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/vmc-host-deepdive-480x252.webp",
+    "avif": "wp-content/uploads/og/vmc-host-deepdive-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vcf-offline-depot-480x252.png": {
+    "hash": "d001daf742656f410390d251c949b187",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vcf-offline-depot-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vcf-offline-depot-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vsphere-480x252.png": {
+    "hash": "59c6b72862538fce8b1434cfe9784cb7",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vsphere-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vsphere-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-aws-480x252.png": {
+    "hash": "82aa641c8f66de9980f9b9ecc091a496",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-aws-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-aws-480x252.avif"
+  },
+  "wp-content/uploads/og/vmc-480x252.png": {
+    "hash": "e50561052c246bf4f4616574455042e1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/vmc-480x252.webp",
+    "avif": "wp-content/uploads/og/vmc-480x252.avif"
+  },
+  "wp-content/uploads/og/analytics-in-a-privacy-focused-world-480x252.png": {
+    "hash": "47d0189c313f63c2a31fd2065abb37bf",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/analytics-in-a-privacy-focused-world-480x252.webp",
+    "avif": "wp-content/uploads/og/analytics-in-a-privacy-focused-world-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-cpu-480x252.png": {
+    "hash": "c5ca5d7b4cec73851aa9a22feb1131ac",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-cpu-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-cpu-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-nvme-480x252.png": {
+    "hash": "c4a44fb691715aa8c7a04636baabcff0",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-nvme-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-nvme-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-reference-480x252.png": {
+    "hash": "37217c323fd6f00538b2e86177f25fcc",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-reference-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-reference-480x252.avif"
+  },
+  "wp-content/uploads/og/vsan-cluster-shutdown-480x252.png": {
+    "hash": "891be91d43b0e52631e77ef088ba9467",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/vsan-cluster-shutdown-480x252.webp",
+    "avif": "wp-content/uploads/og/vsan-cluster-shutdown-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-i7i-480x252.png": {
+    "hash": "b805b1853cc63149a6064f8a7cb692f4",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-i7i-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-i7i-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-self-hosted-480x252.png": {
+    "hash": "aa102560e367e292cf4867daa9b8b84c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-self-hosted-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-self-hosted-480x252.avif"
+  },
+  "wp-content/uploads/og/new-nodes-480x252.png": {
+    "hash": "d46ab4170607785563e61ecb5bbad74b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/new-nodes-480x252.webp",
+    "avif": "wp-content/uploads/og/new-nodes-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-ingress-480x252.png": {
+    "hash": "37a755b139f92742bb7a437ba0a82cc6",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-ingress-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-ingress-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-multihost-480x252.png": {
+    "hash": "7a60863ce9f09a376a14330983bf0432",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-multihost-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-multihost-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-holodeck-480x252.png": {
+    "hash": "11a547dbdd87b71fe9d8b6ef0ba0575f",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-holodeck-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-holodeck-480x252.avif"
+  },
+  "wp-content/uploads/og/category-containers-480x252.png": {
+    "hash": "25e8b5a30711763719261f254e2f125c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-containers-480x252.webp",
+    "avif": "wp-content/uploads/og/category-containers-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-plausible-480x252.png": {
+    "hash": "f7ac7825b664ae3d5d4b394b12244417",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-plausible-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-plausible-480x252.avif"
+  },
+  "wp-content/uploads/og/about-james-kilby-solution-architect-480x252.png": {
+    "hash": "40a0b4f8e3a1c6b03cd9746f2a86d717",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/about-james-kilby-solution-architect-480x252.webp",
+    "avif": "wp-content/uploads/og/about-james-kilby-solution-architect-480x252.avif"
+  },
+  "wp-content/uploads/og/vgpu-setup-in-my-homelab-480x252.png": {
+    "hash": "741ede1e7a11e7f243baeb8877483b69",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/vgpu-setup-in-my-homelab-480x252.webp",
+    "avif": "wp-content/uploads/og/vgpu-setup-in-my-homelab-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-unmap-480x252.png": {
+    "hash": "209c89569026381b4db0c3575ad9545a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-unmap-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-unmap-480x252.avif"
+  },
+  "wp-content/uploads/og/category-aws-480x252.png": {
+    "hash": "82aa641c8f66de9980f9b9ecc091a496",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-aws-480x252.webp",
+    "avif": "wp-content/uploads/og/category-aws-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-bash-480x252.png": {
+    "hash": "c1b7399eae898a4b615f7fecfe538495",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-bash-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-bash-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-n8n-480x252.png": {
+    "hash": "1569d222587d2c119b471cd56c213ea9",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-n8n-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-n8n-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-wfh-480x252.png": {
+    "hash": "7af414f91d74f0cdcc5a5003d8156903",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-wfh-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-wfh-480x252.avif"
+  },
+  "wp-content/uploads/og/category-docker-480x252.png": {
+    "hash": "1357f35f6a416f6ae7f248992bc48d08",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-docker-480x252.webp",
+    "avif": "wp-content/uploads/og/category-docker-480x252.avif"
+  },
+  "wp-content/uploads/og/advanced-deploy-vmware-vsphere-7-x-3v0-22-21n-480x252.png": {
+    "hash": "ba1450a6f32a504fea26a3abf9a8c3eb",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/advanced-deploy-vmware-vsphere-7-x-3v0-22-21n-480x252.webp",
+    "avif": "wp-content/uploads/og/advanced-deploy-vmware-vsphere-7-x-3v0-22-21n-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-github-actions-480x252.png": {
+    "hash": "cdda099e66bd441d7408e347e168c8b3",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-github-actions-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-github-actions-480x252.avif"
+  },
+  "wp-content/uploads/og/lab-update-part-3-network-480x252.png": {
+    "hash": "d152d539ff3438afc82374a1710f04d8",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/lab-update-part-3-network-480x252.webp",
+    "avif": "wp-content/uploads/og/lab-update-part-3-network-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-content-library-480x252.png": {
+    "hash": "87048bb8858fc014bb44de2774097013",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-content-library-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-content-library-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-unifi-480x252.png": {
+    "hash": "325e085a2d8b14560b8371c09457e000",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-unifi-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-unifi-480x252.avif"
+  },
+  "wp-content/uploads/og/automated-vcf-9-offline-depot-480x252.png": {
+    "hash": "6f2c9a2e98657698850f5f05eca7ec33",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/automated-vcf-9-offline-depot-480x252.webp",
+    "avif": "wp-content/uploads/og/automated-vcf-9-offline-depot-480x252.avif"
+  },
+  "wp-content/uploads/og/category-hosting-480x252.png": {
+    "hash": "e67a76730f746706ab0a5cee856bfeef",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-hosting-480x252.webp",
+    "avif": "wp-content/uploads/og/category-hosting-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vmc-480x252.png": {
+    "hash": "2fad7b82aeb4490c9f5e1c36f32b9551",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vmc-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vmc-480x252.avif"
+  },
+  "wp-content/uploads/og/category-storage-480x252.png": {
+    "hash": "bc6c6289d267aff6adee37922ac25216",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-storage-480x252.webp",
+    "avif": "wp-content/uploads/og/category-storage-480x252.avif"
+  },
+  "wp-content/uploads/og/lab-update-part-5-desired-workloads-480x252.png": {
+    "hash": "0acb474dd0f4f088762f1bedfb0dc384",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/lab-update-part-5-desired-workloads-480x252.webp",
+    "avif": "wp-content/uploads/og/lab-update-part-5-desired-workloads-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-hosting-480x252.png": {
+    "hash": "e67a76730f746706ab0a5cee856bfeef",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-hosting-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-hosting-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-zoom-480x252.png": {
+    "hash": "b9adece34d9ce6a1ea08ce399dbecfa1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-zoom-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-zoom-480x252.avif"
+  },
+  "wp-content/uploads/og/lab-480x252.png": {
+    "hash": "c2df09811e5c552d32d43ac76a5a1d8f",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/lab-480x252.webp",
+    "avif": "wp-content/uploads/og/lab-480x252.avif"
+  },
+  "wp-content/uploads/og/category-personal-480x252.png": {
+    "hash": "bf7e958a7a106aab8c25fed6793f53c3",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-personal-480x252.webp",
+    "avif": "wp-content/uploads/og/category-personal-480x252.avif"
+  },
+  "wp-content/uploads/og/index.html-480x252.png": {
+    "hash": "65715bded10d8bf38f531d2b02f0e3fb",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/index.html-480x252.webp",
+    "avif": "wp-content/uploads/og/index.html-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-storage-480x252.png": {
+    "hash": "bc6c6289d267aff6adee37922ac25216",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-storage-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-storage-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-nutanix-480x252.png": {
+    "hash": "882d0aa186747eedacd788eb378cedc5",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-nutanix-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-nutanix-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-iac-480x252.png": {
+    "hash": "c40fb9e29bd424aeff696083971808fb",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-iac-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-iac-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-zfs-480x252.png": {
+    "hash": "5221c59f8868460301db21b58021bb5b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-zfs-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-zfs-480x252.avif"
+  },
+  "wp-content/uploads/og/category-homelab-480x252.png": {
+    "hash": "219ee60ae010319568342738cbb43ca8",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-homelab-480x252.webp",
+    "avif": "wp-content/uploads/og/category-homelab-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-ai-480x252.png": {
+    "hash": "e540747116307adfc3fe8dc66e1867bf",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-ai-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-ai-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-blog-480x252.png": {
+    "hash": "681e43f64a08198327475a40d5121cbb",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-blog-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-blog-480x252.avif"
+  },
+  "wp-content/uploads/og/cloudflare-480x252.png": {
+    "hash": "49218941385046683fe1677a2272e56b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/cloudflare-480x252.webp",
+    "avif": "wp-content/uploads/og/cloudflare-480x252.avif"
+  },
+  "wp-content/uploads/og/runecast-remediation-scripts-480x252.png": {
+    "hash": "655638269c045f81ff58b7d55efaa543",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/runecast-remediation-scripts-480x252.webp",
+    "avif": "wp-content/uploads/og/runecast-remediation-scripts-480x252.avif"
+  },
+  "wp-content/uploads/og/holodeck-cpu-fixes-480x252.png": {
+    "hash": "25027c1b6adccacecd4ece89510e1767",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/holodeck-cpu-fixes-480x252.webp",
+    "avif": "wp-content/uploads/og/holodeck-cpu-fixes-480x252.avif"
+  },
+  "wp-content/uploads/og/category-ansible-480x252.png": {
+    "hash": "1b2f601e15c8c8beab151aa73ff575f6",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-ansible-480x252.webp",
+    "avif": "wp-content/uploads/og/category-ansible-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-nas-480x252.png": {
+    "hash": "d33d468f7c7f0130b6fb0d5b0989bec6",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-nas-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-nas-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-disk-expand-480x252.png": {
+    "hash": "bf7822c3a10276ac83d97d56ba928d4d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-disk-expand-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-disk-expand-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vcap-480x252.png": {
+    "hash": "4f8d6cadba63978506d919a0886fb245",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vcap-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vcap-480x252.avif"
+  },
+  "wp-content/uploads/og/category-unifi-480x252.png": {
+    "hash": "325e085a2d8b14560b8371c09457e000",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-unifi-480x252.webp",
+    "avif": "wp-content/uploads/og/category-unifi-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-epic-480x252.png": {
+    "hash": "9030330c71b0273edfc9690bc2cc506c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-epic-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-epic-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-brew-480x252.png": {
+    "hash": "0149b002ff55e1b8aa0987fc1490b8c5",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-brew-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-brew-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-ollama-480x252.png": {
+    "hash": "4d4444de971232f1061348ef499b7541",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-ollama-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-ollama-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-searxng-480x252.png": {
+    "hash": "de7cfbab4896a7ceba9618efb66cf7bb",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-searxng-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-searxng-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-runecast-480x252.png": {
+    "hash": "a444ec927e460d3d48bfdc02bb6c11e9",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-runecast-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-runecast-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-ubuntu-480x252.png": {
+    "hash": "696f37e3f8c1e565d269db1cbc2151f7",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-ubuntu-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-ubuntu-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-rnli-480x252.png": {
+    "hash": "20e9aa5a30e45b38df1fc8757e06f2aa",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-rnli-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-rnli-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vmware-480x252.png": {
+    "hash": "9b346290c8f7f362ada7cef94cd4e2b6",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vmware-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vmware-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vpn-480x252.png": {
+    "hash": "cd0286f8597b61442db3d1540b6dd5a5",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vpn-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vpn-480x252.avif"
+  },
+  "wp-content/uploads/og/whats-in-my-backpack-480x252.png": {
+    "hash": "6ec52408626421579dc713e38e79cacf",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/whats-in-my-backpack-480x252.webp",
+    "avif": "wp-content/uploads/og/whats-in-my-backpack-480x252.avif"
+  },
+  "wp-content/uploads/og/monitoring-vmc-part-1-480x252.png": {
+    "hash": "aedb765d97bfc1acfe087b4f7c49f26b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/monitoring-vmc-part-1-480x252.webp",
+    "avif": "wp-content/uploads/og/monitoring-vmc-part-1-480x252.avif"
+  },
+  "wp-content/uploads/og/category-veeam-480x252.png": {
+    "hash": "90c005c36ca84928fa4d4c98002a11d7",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-veeam-480x252.webp",
+    "avif": "wp-content/uploads/og/category-veeam-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-vexpert-480x252.png": {
+    "hash": "3fb37da9772ce77fc2ddf3e0d965402e",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-vexpert-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-vexpert-480x252.avif"
+  },
+  "wp-content/uploads/og/web-development-480x252.png": {
+    "hash": "10f2697a5f6333b872a2b02cd09cf382",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/web-development-480x252.webp",
+    "avif": "wp-content/uploads/og/web-development-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-https-480x252.png": {
+    "hash": "a4c44b060364f380a7f175b70a80f2eb",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-https-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-https-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-automation-480x252.png": {
+    "hash": "bc08ba312dab922a93d25202b46cc29d",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-automation-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-automation-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-blogging-480x252.png": {
+    "hash": "9aa102388997b100cfdf891202c9c423",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-blogging-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-blogging-480x252.avif"
+  },
+  "wp-content/uploads/og/category-vmware-page-3-480x252.png": {
+    "hash": "51405f631117e59d261e12396c065ef9",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-vmware-page-3-480x252.webp",
+    "avif": "wp-content/uploads/og/category-vmware-page-3-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-wireguard-480x252.png": {
+    "hash": "5669cdaa0612c8b0371d54095314b356",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-wireguard-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-wireguard-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-containers-480x252.png": {
+    "hash": "25e8b5a30711763719261f254e2f125c",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-containers-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-containers-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-trim-480x252.png": {
+    "hash": "3ed5700785b5109d259701789f445833",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-trim-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-trim-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-tunnel-480x252.png": {
+    "hash": "58e4409f972251f3de36a4a87bb80d22",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-tunnel-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-tunnel-480x252.avif"
+  },
+  "wp-content/uploads/og/money-saving-uk-version-480x252.png": {
+    "hash": "85d8d96ca74321d09b330d3ae002f732",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/money-saving-uk-version-480x252.webp",
+    "avif": "wp-content/uploads/og/money-saving-uk-version-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-starlink-480x252.png": {
+    "hash": "e82e24771a4a15b97c7c45b69b53c149",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-starlink-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-starlink-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-artificial-intelligence-480x252.png": {
+    "hash": "c3d5343078bb0204faf19834f5a33e7b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-artificial-intelligence-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-artificial-intelligence-480x252.avif"
+  },
+  "wp-content/uploads/og/vmc-host-errors-480x252.png": {
+    "hash": "993e5b9dfc5c3cb8b95fa3eeb2bf1aba",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/vmc-host-errors-480x252.webp",
+    "avif": "wp-content/uploads/og/vmc-host-errors-480x252.avif"
+  },
+  "wp-content/uploads/og/category-vsphere-480x252.png": {
+    "hash": "59c6b72862538fce8b1434cfe9784cb7",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-vsphere-480x252.webp",
+    "avif": "wp-content/uploads/og/category-vsphere-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-privacy-480x252.png": {
+    "hash": "5471314dce8dfc92353c128159e6050f",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-privacy-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-privacy-480x252.avif"
+  },
+  "wp-content/uploads/og/page-4-480x252.png": {
+    "hash": "b0f9904db36393675bea10a72b8128b1",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/page-4-480x252.webp",
+    "avif": "wp-content/uploads/og/page-4-480x252.avif"
+  },
+  "wp-content/uploads/og/lab-storage-480x252.png": {
+    "hash": "a56046dd207fb4dbf9aca25cba592a1a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/lab-storage-480x252.webp",
+    "avif": "wp-content/uploads/og/lab-storage-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-smart-home-480x252.png": {
+    "hash": "a06db8842f41c926d0f34a51bfd9741a",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-smart-home-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-smart-home-480x252.avif"
+  },
+  "wp-content/uploads/og/homelab-software-480x252.png": {
+    "hash": "f43b022d0bf6c633ea025f7eb4745182",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/homelab-software-480x252.webp",
+    "avif": "wp-content/uploads/og/homelab-software-480x252.avif"
+  },
+  "wp-content/uploads/og/managing-my-homelab-with-semaphoreui-480x252.png": {
+    "hash": "955d5ffabb1446dc5cd72daa6d3f644b",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/managing-my-homelab-with-semaphoreui-480x252.webp",
+    "avif": "wp-content/uploads/og/managing-my-homelab-with-semaphoreui-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-cache-480x252.png": {
+    "hash": "7f5711e63acdac837752ae39bfb247b2",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-cache-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-cache-480x252.avif"
+  },
+  "wp-content/uploads/og/category-apple-480x252.png": {
+    "hash": "fa6da1ebb3300d4ffa558a7614ccbc31",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/category-apple-480x252.webp",
+    "avif": "wp-content/uploads/og/category-apple-480x252.avif"
+  },
+  "wp-content/uploads/og/aws-for-beginners1-480x252.png": {
+    "hash": "32f77540bf31dba5e8ec9469474e1156",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/aws-for-beginners1-480x252.webp",
+    "avif": "wp-content/uploads/og/aws-for-beginners1-480x252.avif"
+  },
+  "wp-content/uploads/og/tag-packer-480x252.png": {
+    "hash": "2d1ee6fcc1df9a5c1d876071b3de4d98",
+    "optimized_at": "",
+    "optimized_size": 0,
+    "timestamp": 0,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/og/tag-packer-480x252.webp",
+    "avif": "wp-content/uploads/og/tag-packer-480x252.avif"
   }
 }
