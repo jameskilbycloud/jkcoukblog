@@ -417,3 +417,37 @@ class TestFixJsonldAbsoluteIds:
                      + json.dumps({'@graph': [toc]}) + '</script></head>')
         fixer.fix_jsonld_absolute_ids(soup, Path('x.html'))
         assert fixer.fix_jsonld_absolute_ids(soup, Path('x.html')) is False
+
+
+class TestAboutProfilePage:
+    ABOUT = 'https://jameskilby.co.uk/about-james-kilby-solution-architect/'
+    WEBPAGE = {'@type': 'WebPage', '@id': ABOUT + '#webpage', 'url': ABOUT}
+    ARTICLE = {'@type': 'Article', '@id': ABOUT + '#richSnippet', 'headline': 'About',
+               'mainEntityOfPage': {'@id': ABOUT + '#webpage'}}
+
+    def _page(self, tmp_path, rel):
+        import copy
+        path = tmp_path / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        graph = [dict(PERSON), copy.deepcopy(self.WEBPAGE), copy.deepcopy(self.ARTICLE)]
+        return _soup(f'<head>{_ld(graph)}</head>'), path
+
+    def test_about_becomes_profilepage(self, fixer, tmp_path):
+        soup, path = self._page(tmp_path, 'about-james-kilby-solution-architect/index.html')
+        assert fixer.fix_about_profilepage(soup, path) is True
+        graph = _graph(soup)
+        page = next(n for n in graph if n.get('@id') == self.ABOUT + '#webpage')
+        assert page['@type'] == 'ProfilePage'
+        assert page['mainEntity'] == {'@id': PERSON['@id']}
+        assert not any(n.get('@type') == 'Article' for n in graph)
+        assert any(n.get('@id') == PERSON['@id'] for n in graph)
+
+    def test_idempotent(self, fixer, tmp_path):
+        soup, path = self._page(tmp_path, 'about-james-kilby-solution-architect/index.html')
+        fixer.fix_about_profilepage(soup, path)
+        assert fixer.fix_about_profilepage(soup, path) is False
+
+    def test_other_pages_untouched(self, fixer, tmp_path):
+        soup, path = self._page(tmp_path, 'vmc/index.html')
+        assert fixer.fix_about_profilepage(soup, path) is False
+        assert any(n.get('@type') == 'Article' for n in _graph(soup))

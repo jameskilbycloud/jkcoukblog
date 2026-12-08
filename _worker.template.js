@@ -747,9 +747,17 @@ async function handlePlausibleScript(request) {
 }
 
 /**
- * Proxy POST /api/event → Plausible. Forwards the visitor IP via
- * X-Forwarded-For (Plausible needs it for GeoIP + unique-visitor hashing)
- * and the User-Agent (needed for the same hash). Never cached.
+ * Proxy POST /api/event → Plausible. Forwards the visitor IP (Plausible needs
+ * it for GeoIP, unique-visitor hashing and datacenter-bot filtering) and the
+ * User-Agent (needed for the same hash). Never cached.
+ *
+ * The IP goes in X-Plausible-IP, not just X-Forwarded-For: Plausible CE
+ * checks x-plausible-ip first, then cf-connecting-ip, then x-forwarded-for
+ * (lib/plausible_web/remote_ip.ex). PLAUSIBLE_ORIGIN is itself behind
+ * Cloudflare, so this subrequest arrives with a cf-connecting-ip holding the
+ * *Worker's* egress IP — with X-Forwarded-For alone, every visitor looked
+ * like one US Cloudflare address (Plausible showed 99.9% US, collapsed
+ * unique-visitor counts, and its bot filter couldn't see real IPs).
  */
 async function handlePlausibleEvent(request) {
   const headers = new Headers();
@@ -757,7 +765,10 @@ async function handlePlausibleEvent(request) {
   const ua = request.headers.get('User-Agent');
   if (ua) headers.set('User-Agent', ua);
   const clientIp = request.headers.get('CF-Connecting-IP');
-  if (clientIp) headers.set('X-Forwarded-For', clientIp);
+  if (clientIp) {
+    headers.set('X-Plausible-IP', clientIp);
+    headers.set('X-Forwarded-For', clientIp);
+  }
 
   const upstream = await fetch(`${PLAUSIBLE_ORIGIN}/api/event`, {
     method: 'POST',

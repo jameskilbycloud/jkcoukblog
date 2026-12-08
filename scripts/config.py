@@ -46,6 +46,13 @@ class Config:
     # in SERPs (pixel budget ≈ 580px ≈ 55-60 chars).
     HOMEPAGE_TITLE = "James Kilby — VMware, Homelab & Cloud Infrastructure Notes"
 
+    # The About page's URL path. scripts/fix_seo_issues.py:fix_about_profilepage
+    # marks it up as a schema.org ProfilePage whose mainEntity is the site's
+    # #person, instead of Rank Math's generic WebPage + Article. ProfilePage
+    # is Google's recommended type for a page about a person and helps it
+    # tie the "james kilby" name query to this page.
+    ABOUT_PAGE_PATH = '/about-james-kilby-solution-architect/'
+
     # X/Twitter handle for attribution meta tags. Applied at build time by
     # scripts/fix_seo_issues.py:fix_twitter_attribution to every page that
     # already emits a twitter:card. Both twitter:site (the site's handle)

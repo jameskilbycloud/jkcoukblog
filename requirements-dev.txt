@@ -10,3 +10,7 @@ pyspellchecker==0.9.1
 # Lint + tests (python-checks workflow; run locally with `ruff check` / `pytest`)
 ruff==0.17.6
 pytest==9.2.0
+
+# Google Search Console pulls (scripts/fetch_gsc.py; local SEO audits only)
+google-api-python-client==2.203.0
+google-auth==2.63.3

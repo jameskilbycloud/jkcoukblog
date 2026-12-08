@@ -485,8 +485,9 @@ class DeploymentValidator:
         # that get *generated after* this validator runs (stats and changelog
         # are emitted directly into public/ post-validate — verified manually
         # on production that the Plausible tag is present, so these warnings
-        # were spurious).
-        SKIP_PATTERNS = ('feed/', '/embed/', 'sitemap', 'stats/', 'changelog/')
+        # were spurious). 404.html deliberately has no script.js: it sends a
+        # "404" custom event instead of a pageview (generate_soft404_artefacts).
+        SKIP_PATTERNS = ('feed/', '/embed/', 'sitemap', 'stats/', 'changelog/', '404.html')
         html_files = [
             f for f in self.site_dir.glob('**/*.html')
             if not any(pat in str(f) for pat in SKIP_PATTERNS)

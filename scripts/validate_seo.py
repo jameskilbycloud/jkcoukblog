@@ -321,8 +321,9 @@ def validate_page(html_path: Path, public_dir: Path) -> list:
         issues.append(Issue('error', 'noindex-on-post',
                             f'robots="{robots_content}" on a post page — page will not be indexed',
                             html_path))
-    elif noindex and articles:
-        # A non-post page with Article schema is a content page (hub, About).
+    elif noindex and (articles or any(isinstance(n, dict) and 'ProfilePage' in _node_types(n) for n in ld_nodes)):
+        # A non-post page with Article schema is a content page (hub, About —
+        # About is a ProfilePage, see fix_seo_issues.fix_about_profilepage).
         # Noindexing one must be a listed decision, not a config typo.
         page_path = rel[:-len('index.html')] if rel.endswith('/index.html') else rel
         allow = getattr(Config, 'NOINDEX_CONTENT_ALLOWLIST', ()) if Config else ()
