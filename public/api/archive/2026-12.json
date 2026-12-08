@@ -1,0 +1,36 @@
+{
+  "year": 2026,
+  "month": 12,
+  "month_name": "December",
+  "posts": [
+    {
+      "slug": "unifi-wireguard-on-demand-vpn",
+      "title": "UniFi WireGuard On-Demand VPN",
+      "description": "How I set up a UniFi WireGuard VPN that auto-connects on iPhone and Mac with On-Demand, plus split DNS so internal names resolve anywhere.",
+      "date": "2026-12-04T23:11:33Z",
+      "modified": "2026-12-05T08:56:13Z",
+      "author": "James Kilby",
+      "url": "https://jameskilby.co.uk/2026/12/unifi-wireguard-on-demand-vpn/",
+      "markdown_url": "/markdown/posts/unifi-wireguard-on-demand-vpn.md",
+      "api_url": "/api/posts/unifi-wireguard-on-demand-vpn.json",
+      "categories": [
+        "Homelab",
+        "Networking",
+        "UniFi",
+        "Storage",
+        "Hosting",
+        "Ansible",
+        "VMware",
+        "VCF",
+        "Automation"
+      ],
+      "tags": [
+        null,
+        null,
+        null
+      ],
+      "image": "https://jameskilby.co.uk/wp-content/uploads/2026/12/unifi-wireguard-on-demand-diagram-1024x538.png",
+      "excerpt": "![Diagram: an iPhone and Mac with the WireGuard app's On-Demand mode connect over WireGuard \\(UDP 51820\\) to a UniFi gateway, which sends internal-domain DNS to the Active Directory DNS servers, other DNS to Cloudflare over HTTPS, and traffic to the home lab](https://jameskilby.co.uk/wp-content/uplo..."
+    }
+  ]
+}

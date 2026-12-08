@@ -1,0 +1,69 @@
+[
+  {
+    "date": "2026-12-08",
+    "timestamp": "2026-12-08 18:29:04 UTC",
+    "runs": 8,
+    "performance": 97,
+    "accessibility": 96,
+    "best_practices": 100,
+    "seo": 100,
+    "samples": [
+      {
+        "timestamp": "2026-12-08 14:05:38 UTC",
+        "performance": 98,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-08 15:17:19 UTC",
+        "performance": 98,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-08 16:34:57 UTC",
+        "performance": 98,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-08 16:47:31 UTC",
+        "performance": 97,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-08 17:23:07 UTC",
+        "performance": 97,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-08 18:07:24 UTC",
+        "performance": 97,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-08 18:07:24 UTC",
+        "performance": 97,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-08 18:29:04 UTC",
+        "performance": 97,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      }
+    ]
+  }
+]

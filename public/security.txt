@@ -1,0 +1,4 @@
+Contact: mailto:security@jameskilby.cloud
+Expires: 2027-12-08T18:35:37Z
+Preferred-Languages: en
+Canonical: https://jameskilby.co.uk/.well-known/security.txt
