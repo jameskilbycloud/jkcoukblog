@@ -1,0 +1,10 @@
+# URL prefixes scripts/check_links.py skips. Deliberate "go to your account"
+# instructions (they always land on a login page) and the site's own services.
+https://github.com/settings/
+https://octopus.energy/dashboard/
+https://dash.cloudflare.com/
+https://claude.ai
+https://Claude.ai
+https://plausible.jameskilby.cloud/
+https://jameskilby.co.uk/cdn-cgi/l/email-protection   # Cloudflare Email Obfuscation — fix in the CF dashboard, tracked separately
+https://web.archive.org/web/   # snapshots are immutable, and archive.org rate-limits link checkers hard
