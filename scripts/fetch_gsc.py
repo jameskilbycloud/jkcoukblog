@@ -209,7 +209,7 @@ def inspect_url(service, site_url, page_url):
     Raises the underlying HttpError (caller handles 429 backoff / 403).
     """
     body = {'inspectionUrl': page_url, 'siteUrl': site_url}
-    resp = service.urlInspection().index().inspect(body=body).execute()
+    resp = service.urlInspection().index().inspect(body=body).execute(num_retries=3)
     return resp.get('inspectionResult', {})
 
 

@@ -1,0 +1,4 @@
+{
+  "_comment": "301s served by the Worker (stamped in by scripts/stamp_worker_manifest.py). Source: path that 404s, without trailing slash. Target: a live page. Propose entries with scripts/report_404s.py; review in a PR.",
+  "redirects": {}
+}

@@ -33,6 +33,9 @@ from site_artifacts_builder import (
 # cut after the post-build artifacts group) lives in
 # content_schema_rewriter.py; see that module's docstring.
 from content_schema_rewriter import ContentSchemaRewriter
+# Pins modified dates to the last substantive text change (sitemap lastmod,
+# dateModified, byline) — see content_dates.py.
+from content_dates import ContentDateLedger
 # Header/footer brand chrome (logo lockup, search button/box, relocated
 # social icons, footer credit line) — fully stateless, see that module's
 # docstring.
@@ -432,6 +435,8 @@ class WordPressStaticGenerator:
         self.artifacts.create_security_headers()
         self.artifacts.create_robots_txt()
         self.artifacts.create_redirects_file()
+        # Before the sitemap: it reads the (possibly pinned) dates back off disk.
+        ContentDateLedger(self.output_dir, previous_dir='public').apply()
         self.artifacts.create_sitemap()
         self.artifacts.generate_rss_feed()
         self.artifacts.generate_search_index()
