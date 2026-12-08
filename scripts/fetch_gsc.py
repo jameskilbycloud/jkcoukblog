@@ -36,15 +36,17 @@ Setup:
        (see above) — without this every call 403s.
 
 Usage:
-    python3 scripts/fetch_gsc.py                       # url-prefix property, all sitemap URLs
+    python3 scripts/fetch_gsc.py                       # Domain property, all sitemap URLs
     python3 scripts/fetch_gsc.py --limit 200           # inspect only first 200 URLs (rate-limit friendly)
-    python3 scripts/fetch_gsc.py --site sc-domain:jameskilby.co.uk   # Domain property
+    python3 scripts/fetch_gsc.py --site https://jameskilby.co.uk/   # URL-prefix property
     python3 scripts/fetch_gsc.py --key /path/to/sa.json
     python3 scripts/fetch_gsc.py --out docs/seo/gsc/latest.json
 
 Site / property (--site or GSC_SITE), both are valid GSC property forms:
-    URL-prefix  https://jameskilby.co.uk/     (default — derived from config.py)
-    Domain      sc-domain:jameskilby.co.uk    (covers http/https + all subdomains)
+    Domain      sc-domain:jameskilby.co.uk    (default — derived from config.py;
+                                              covers http/https + all subdomains)
+    URL-prefix  https://jameskilby.co.uk/
+(The service account is granted on the Domain property; URL-prefix 403s.)
 Use whichever the service account was actually granted on; they are distinct
 properties in GSC and a grant on one does NOT imply the other.
 
@@ -477,9 +479,9 @@ def main(argv=None):
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
-        '--site', default=os.environ.get('GSC_SITE', DEFAULT_SITE),
-        help=(f'GSC property. URL-prefix (default: {DEFAULT_SITE}) '
-              f'or Domain property ({DEFAULT_DOMAIN_PROPERTY}). Env: GSC_SITE.'),
+        '--site', default=os.environ.get('GSC_SITE', DEFAULT_DOMAIN_PROPERTY),
+        help=(f'GSC property. Domain property (default: {DEFAULT_DOMAIN_PROPERTY}) '
+              f'or URL-prefix ({DEFAULT_SITE}). Env: GSC_SITE.'),
     )
     parser.add_argument(
         '--key', default=os.environ.get('GSC_SA_KEY', str(DEFAULT_KEY_PATH)),

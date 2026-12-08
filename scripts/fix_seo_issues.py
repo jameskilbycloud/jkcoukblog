@@ -41,6 +41,7 @@ try:
     SEO_META_DESC_MIN_CHARS = Config.SEO_META_DESC_MIN_CHARS
     SEO_META_DESC_MAX_CHARS = Config.SEO_META_DESC_MAX_CHARS
     NOINDEX_CONTENT_ALLOWLIST = tuple(getattr(Config, 'NOINDEX_CONTENT_ALLOWLIST', ()))
+    ABOUT_PAGE_PATH = getattr(Config, 'ABOUT_PAGE_PATH', None)
 except (ImportError, AttributeError):
     TARGET_DOMAIN = 'https://jameskilby.co.uk'
     HOMEPAGE_TITLE = None
@@ -58,6 +59,7 @@ except (ImportError, AttributeError):
     SEO_META_DESC_MIN_CHARS = 120
     SEO_META_DESC_MAX_CHARS = 160
     NOINDEX_CONTENT_ALLOWLIST = ()
+    ABOUT_PAGE_PATH = None
 
 # A WordPress author-archive URL used as a Person @id by Rank Math. The static
 # site never generates /author/ pages, so these ids point at a 404.
@@ -98,6 +100,7 @@ class SEOFixer:
         'fix_person_name',
         'fix_person_enrichment',
         'fix_organization_sameas',
+        'fix_about_profilepage',
         'fix_og_site_name',
         'fix_twitter_attribution',
         'fix_wordpress_host_leak',
@@ -1674,6 +1677,70 @@ class SEOFixer:
             self.issues_fixed += 1
             print(f"   🪪 Enriched Person entity (sameAs+jobTitle+knowsAbout+award): {file_path.name}")
         return blocks_modified > 0
+
+    def fix_about_profilepage(self, soup, file_path):
+        """Mark the About page up as a ProfilePage about the site's #person.
+
+        Rank Math gives every WP page a WebPage node plus an Article
+        (#richSnippet) node. An About page isn't an article; Google's
+        recommended type is ProfilePage with mainEntity → the Person, which
+        is what links the "james kilby" name query to this page (GSC: ~1.5k
+        impressions / 28 d at position 7 with ~1 click). So on
+        Config.ABOUT_PAGE_PATH only: WebPage → ProfilePage + mainEntity, and
+        drop the Article node that describes the same page. Idempotent.
+        """
+        if not ABOUT_PAGE_PATH:
+            return False
+        try:
+            rel = '/' + file_path.resolve().relative_to(self.public_dir.resolve()).as_posix()
+        except (ValueError, AttributeError):
+            return False
+        if re.sub(r'index\.html$', '', rel) != ABOUT_PAGE_PATH:
+            return False
+
+        def types(node):
+            t = node.get('@type')
+            return {t} if isinstance(t, str) else set(t or ())
+
+        def ref(value):
+            return value.get('@id') if isinstance(value, dict) else value
+
+        changed = False
+        for script in soup.find_all('script', type='application/ld+json'):
+            try:
+                data = json.loads(script.string or '')
+            except (json.JSONDecodeError, TypeError):
+                continue
+            graph = data.get('@graph') if isinstance(data, dict) else None
+            if not isinstance(graph, list):
+                continue
+            nodes = [n for n in graph if isinstance(n, dict)]
+            page = next((n for n in nodes if types(n) & {'WebPage', 'ProfilePage'}), None)
+            person = next((n for n in nodes if 'Person' in types(n) and n.get('@id')), None)
+            if not page or not person:
+                continue
+            script_changed = False
+            if page.get('@type') != 'ProfilePage':
+                page['@type'] = 'ProfilePage'
+                script_changed = True
+            if ref(page.get('mainEntity')) != person['@id']:
+                page['mainEntity'] = {'@id': person['@id']}
+                script_changed = True
+            page_id = page.get('@id')
+            kept = [n for n in graph if not (
+                isinstance(n, dict) and self._is_article_node(n)
+                and page_id and ref(n.get('mainEntityOfPage')) == page_id)]
+            if len(kept) != len(graph):
+                data['@graph'] = kept
+                script_changed = True
+            if script_changed:
+                script.string = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
+                changed = True
+
+        if changed:
+            self.issues_fixed += 1
+            print(f"   👤 About page marked up as ProfilePage: {file_path}")
+        return changed
 
     def fix_organization_sameas(self, soup, file_path):
         """Mirror Config.PERSON_SAME_AS onto Organization entities so that

@@ -29,6 +29,8 @@ import re
 import sys
 from pathlib import Path
 
+from config import Config
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_DIR = Path(
     sys.argv[1] if len(sys.argv) > 1 else REPO_ROOT / "public"
@@ -72,8 +74,16 @@ def write_404_html(public_dir: Path) -> Path:
 
     Kept deliberately small (~2KB) so Cloudflare's runtime doesn't have to
     stream a huge payload for every ghost URL. The page is noindex via
-    meta + X-Robots-Tag header (set by the Worker).
+    meta + X-Robots-Tag header (set by the Worker). No rel=canonical: a 404
+    has no canonical, and pointing it at the homepage mixes signals.
+
+    Analytics: the page sends one Plausible "404" custom event (Events API)
+    instead of loading script.js, which would record a *pageview* for the
+    missing URL — that put bot probes (/wp-login.php) and dead links (/2022/)
+    into the Top Pages report as if they were content. Filter the dashboard
+    by the "404" goal to see which missing URLs people actually hit.
     """
+    domain = Config.get_plausible_domain()
     body = """<!doctype html>
 <html lang="en-GB">
 <head>
@@ -81,7 +91,6 @@ def write_404_html(public_dir: Path) -> Path:
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,follow">
   <title>Not Found — James Kilby</title>
-  <link rel="canonical" href="https://jameskilby.co.uk/">
   <link rel="stylesheet" href="/assets/css/brutalist-theme.css" media="all">
   <style>
     body{background:#0a0a0a;color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;padding:2rem;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
@@ -93,7 +102,14 @@ def write_404_html(public_dir: Path) -> Path:
     ul{list-style:none;padding:0;margin:2rem 0 0}
     li{margin:.5rem 0}
   </style>
-  <script defer data-cfasync="false" data-domain="jameskilby.co.uk" src="/js/script.js"></script>
+  <script data-cfasync="false">
+    try {
+      var e = JSON.stringify({name: '404', url: location.href, domain: '__PLAUSIBLE_DOMAIN__', referrer: document.referrer || null});
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/api/event', new Blob([e], {type: 'application/json'})))) {
+        fetch('/api/event', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: e, keepalive: true});
+      }
+    } catch (_) {}
+  </script>
 </head>
 <body>
   <main>
@@ -107,7 +123,7 @@ def write_404_html(public_dir: Path) -> Path:
   </main>
 </body>
 </html>
-"""
+""".replace('__PLAUSIBLE_DOMAIN__', domain)
     out = public_dir / "404.html"
     out.write_text(body, encoding="utf-8")
     print(f"✅ 404.html written: {out} ({len(body)} bytes)")
