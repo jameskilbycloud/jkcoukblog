@@ -12,5 +12,5 @@ ruff==0.17.7
 pytest==9.2.0
 
 # Google Search Console pulls (scripts/fetch_gsc.py; local SEO audits only)
-google-api-python-client==2.203.0
+google-api-python-client==2.204.1
 google-auth==2.63.5
