@@ -1,0 +1,44 @@
+{
+  "assets/fonts/anton-v27-latin-400.woff2": {
+    "after": 11580,
+    "before": 130324,
+    "key": "2700ee58c8e5a992be10b39c54f63313",
+    "total_chars": 114,
+    "used_chars": 88
+  },
+  "assets/fonts/jetbrainsmono-v24-latin-400.woff2": {
+    "after": 17072,
+    "before": 112172,
+    "key": "f9acc03aba5255b90987d4cb60a241aa",
+    "total_chars": 140,
+    "used_chars": 113
+  },
+  "assets/fonts/jetbrainsmono-v24-latin-700.woff2": {
+    "after": 17500,
+    "before": 112092,
+    "key": "c31432e93e43c1b10e4b987b819afb31",
+    "total_chars": 124,
+    "used_chars": 5
+  },
+  "assets/fonts/spacegrotesk-v22-latin-400.woff2": {
+    "after": 11860,
+    "before": 69360,
+    "key": "7e9dc660ee912f31438a868e29d84b61",
+    "total_chars": 347,
+    "used_chars": 168
+  },
+  "assets/fonts/spacegrotesk-v22-latin-500.woff2": {
+    "after": 7804,
+    "before": 69416,
+    "key": "2d76366612f8d930dc683e9004e3ee48",
+    "total_chars": 106,
+    "used_chars": 29
+  },
+  "assets/fonts/spacegrotesk-v22-latin-700.woff2": {
+    "after": 7536,
+    "before": 69308,
+    "key": "b83e957cf17aa5ab40b9c44501f20ea8",
+    "total_chars": 118,
+    "used_chars": 91
+  }
+}
