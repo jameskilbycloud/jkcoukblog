@@ -1,94 +1,68 @@
 # TODO: jameskilby.co.uk
 
-The single open-work list for the site. Last reviewed 2026-10-29.
+The single open-work list for the site. Last reviewed 2026-12-17 against the live site, Search Console and Plausible.
 
 - Tick items here as they ship, and link the PR.
-- Evidence for the SEO items is in [`docs/seo/`](seo/). Item codes such as A1 or B3 refer to [`seo-recommendations-2026-10-19.md`](seo/seo-recommendations-2026-10-19.md); CR#n refers to [`seo-code-review-2026-10-20.md`](seo/seo-code-review-2026-10-20.md).
-- Superseded reports are in [`docs/archive/`](archive/). Do not work from them.
-- **Do not start another SEO audit until Phase 1 and 2 are done.** Three audits ran in October and nothing shipped between them.
+- Evidence is in [`docs/seo/`](seo/). Item codes such as S1 or A2 refer to [`site-audit-2026-12-08.md`](seo/site-audit-2026-12-08.md). The monthly numbers are in [`seo/monthly/`](seo/monthly/).
 
-## Where things stand (2026-10-29)
+## Where things stand (2026-12-17)
 
-| Signal | Value | Target |
-|---|---|---|
-| Clicks / impressions, 28 days to 2026-10-26 | 145 / 11,088 (19 Oct: 164 / 13,244) | Up |
-| `james kilby` search position | 9.3 | Top 3 |
-| Sitemap pages not indexed by Google | 13 of 81 | Fewer |
-| Cloudflare posts (4 posts, ~1,160 impressions) | 0 clicks | Above 0 |
+| Signal | 2026-12-08 audit | 2026-12-17 | Target |
+|---|---|---|---|
+| Clicks / impressions, last 28 days | 207 / 23.7k (to 6 Dec) | 230 / 26.0k (to 14 Dec) | Up |
+| `james kilby` search position | 7 (1,539 impressions, 1 click) | 7.1 (1,945 impressions, 1 click) | Top 3 |
+| Sitemap URLs indexed | 72 of 83 | 72 of 83 | More |
+| `/2018/03/cloudflare/` | 2,486 impressions, 2 clicks | 2,832 impressions, 2 clicks | Merged and redirected |
 
-Not indexed: lab-storage, and-now-for-something-completely-different, vmc-host-errors, my-first-pull, apple-content-caching, lab-update-part-1-compute, lab-update-part-3-network, web-development, homelab-bad-days-almost, runecast-remediation-scripts, analytics-in-a-privacy-focused-world, how-i-deploy-my-blog-as-a-static-website-with-github-actions-and-cloudflare, time-in-a-vmc-environment. Ten are under 400 words.
+Re-measure around 2026-01-05, four weeks after #259 deployed. Plausible's visitor and country numbers are comparable only from 2026-12-09 onwards.
+
+Shipped since 2026-12-08: #259 (Plausible visitor IPs, 404s tracked as an event, About page as `ProfilePage`), #261 (honest modified dates, redirects data file, monthly report), #262 (monthly link check). In WordPress: all 13 truncated descriptions rewritten, the `/vmc/` hub built out with a FAQ, About page links and photo added, and titles over 60 characters cut from about 25 to 9.
 
 ---
 
-## SEO Phase 1: WordPress quick wins (James, about 1 hour)
+## Search Console (James)
 
-- [ ] **About page (ID 3037):** set the Rank Math title to `About James Kilby – Cloud & VMware Solution Architect`. Keep the description to 155 characters or less, in UK spelling, and add alt text to the featured image. *(A1)*
-- [ ] **Display name:** Users → Profile → `James Kilby`. This fixes `twitter:data1`, which currently shows "James". *(A4)*
-- [ ] **Rewrite the title and description** on the high-impression pages that get few clicks. Lead with the searcher's problem; titles 60 characters or less, descriptions 120–155. *(GSC §4A, A5, A7)*
-  - [ ] ubuntu-disk-expansion-steps (712 impressions, 0.8% click rate at position 4.5)
-  - [ ] semaphoreui (1,200)
-  - [ ] ubiquiti-udm-beast (1,146)
-  - [ ] unifi-dhcp-option-43 (1,010)
-  - [ ] self-hosted-ai-stack (604, title too long)
-  - [ ] zen-internet (352, 76-character title)
-- [ ] **`/evs/`:** title 60 characters or less, description 155 or less (now 197), and an H1 that matches the title. *(A3)*
+- [ ] Request indexing of `/evs/`. Google still holds the June noindex: last crawl 2026-06-20.
+- [ ] Request indexing of `/2025/12/time-in-a-vmc-environment/` (Discovered, not indexed).
+- [ ] Optional: request indexing of `apple-content-caching` and `web-development`. Both are now "URL is unknown to Google".
 
-## SEO Phase 2: generator fixes (code), PR [#220](https://github.com/jameskilbycloud/jkcoukblog/pull/220)
+## Plausible (James)
 
-- [x] Merge #220 (merged and deployed 2026-10-31, verified live). It fixes:
-  - `/evs/` noindex *(B1, CR#1)*
-  - the author linked to the 404 `/author/admin/` *(B3, CR#2)*
-  - Article dates with no timezone, and stale sitemap lastmod *(B2, CR#3)*
-  - the duplicate `#organization` node *(B10, CR#6)*
-  - validator blind spots *(CR#7)*
-  - the duplicate noindex code *(CR#8)*
-- [ ] After deploy, in Search Console: resubmit `sitemap.xml` and request indexing of `/evs/` and the About page.
-- [x] Check `/evs/` is in `sitemap.xml` (it is, after the 2026-10-31 deploy).
-
-## SEO Phase 3: content decisions (James)
-
-- [ ] **Cloudflare posts:** merge into one main post (suggest the 2025 `how-i-deploy-my-blog…`, the newest and longest). 301-redirect `/2018/03/cloudflare/` and `how-i-moved…-cloudflare-pages` to it; redirects go in the worker. Refresh or merge `cloudflare-workers-limits-of-the-free-tier`.
-- [ ] **Lab update series:** merge parts 1, 3 and 5 into one current guide, or fold them into `/lab/`, and 301 the parts. *(A8)*
-- [ ] **Not-indexed posts:** decide expand, merge or leave for each one listed above. Diary posts are fine to leave. In URL Inspection, request indexing of `time-in-a-vmc-environment` and `web-development`.
-- [ ] **Expand thin pages that get traffic:** unifi-dhcp-option-43 (378 words) and ubuntu-disk-expansion-steps (185 words). Add steps, commands and troubleshooting, aiming for over 600 words.
-- [ ] **Alt text on screenshots**, worst first: starlink, portainer, self-hosting-ai-stack. *(A2)*
-- [ ] Remaining WordPress items: short descriptions *(A7)*, featured images on 6 posts *(A6)*, internal links that hit a redirect *(A9)*, `/vmc/` and `/homelab-software/` copy *(A10)*.
-
-## SEO Phase 4: second code PR (lower priority)
-
-- [ ] Stop inventing alt text from filenames; leave `alt=""` and report missing alt. *(B7, CR#4)*
-- [ ] 1200×630 share cards for posts whose featured image is under 1200 px wide (46 of 81). *(B4, CR#5)*
-- [ ] Article `image` fallback for the 6 posts without one. *(B5)*
-- [ ] About page as `ProfilePage` with `mainEntity: #person`. *(B9)*
-- [ ] Archive titles and descriptions, `og:type` on archives. *(B8)*
-- [ ] Code-review P2 items, when those files are next touched. *(CR#9–#13)*
-
-## Later / strategy
-
-- [ ] Index 2–3 big categories (Homelab, VMware, AI) as hubs, only after writing a real intro for each. *(B6, A11)*
-- [ ] Backlinks: vExpert and VMUG profiles, and community posts linking to the flagship guides. *(C5)*
-- [ ] Decide on AI crawler access in `robots.txt`. *(June audit M3)*
-- [ ] Optional `humans.txt`. *(June audit L2)*
+- [ ] Check that the `404` goal exists (Site settings → Goals → custom event `404`). The conversions report for 9–16 Dec is empty. *(A2)*
+- [ ] Optional: turn on outbound-link and file-download tracking. *(A4)*
 
 ## Cloudflare dashboard (James)
 
-- [ ] **Turn off Email Address Obfuscation** (jameskilby.co.uk → Security → Settings, or Scrape Shield). There are no contact addresses on the site; it only mangles code samples (`administrator@vsphere.local`, `slack-github-action@v1.23.0`, …) on 5 posts into `/cdn-cgi/l/email-protection` links that 404 for crawlers, and adds a render-blocking script. No rebuild needed. Verify: `curl -s https://jameskilby.co.uk/2025/09/managing-my-homelab-with-semaphoreui/ | grep -c email-protection` → `0`. *(audit 2026-11-12, T3)*
+- [ ] **Turn off Email Address Obfuscation** (Security → Settings, or Scrape Shield). It still rewrites code samples on 5 posts into `/cdn-cgi/l/email-protection` links that 404 for crawlers: monitoring-vmc-part-1, runecast-remediation-scripts, managing-my-homelab-with-semaphoreui, how-i-deploy-my-blog-as-a-static-website…, vsphere-power-management-driven-by-ansible. No rebuild needed. Verify: `curl -s https://jameskilby.co.uk/2025/09/managing-my-homelab-with-semaphoreui/ | grep -c email-protection` → `0`.
+
+## GitHub Pages (James)
+
+- [ ] Fix `https://jameskilbynet.github.io/AgileBatteryPredicter/example_report.html`, which returns 404. It's linked from the Octopus Agile calculator post.
+
+## WordPress content (James)
+
+- [ ] **Cloudflare posts:** fold `/2018/03/cloudflare/` (`is cloudflare free`) into a refreshed `cloudflare-workers-limits-of-the-free-tier`, then add the 301 to `data/redirects.json`. *(S1)*
+- [ ] **AI stack Part 1** (`my-self-hosted-ai-stack-a-technical-deep-dive`): it was at position 4.6 in early November and is now at 21.6. Refresh the tool and model versions and put a summary or diagram near the top. The 68-character title also needs cutting. *(S4)*
+- [ ] **`/lab/`:** it has 1,118 impressions at position 25, a 95% bounce rate and only 2 internal links in the body. Link the lab-update and hardware posts near the top. *(S5)*
+- [ ] **About page:** add a link to `/media/` and to 2–3 of the best posts. For the brand query, links from LinkedIn, GitHub and VMUG profiles to the About URL matter more than on-page changes. *(S2)*
+- [ ] **Lab update series:** merge parts 1, 3 and 5 (295, 177 and 216 words) into one current guide or into `/lab/`, then 301 the parts.
+- [ ] **Not-indexed posts:** lab-storage, veeamon2020, my-first-pull, analytics-in-a-privacy-focused-world, and the 2025/10 static-site post, which competes with other Cloudflare posts. Decide for each whether to expand, merge or leave it. Diary posts are fine to leave.
+- [ ] **Thin pages that get traffic:** ubuntu-disk-expansion-steps (199 words) and unifi-dhcp-option-43 (401 words). Aim for more than 600 words, with steps, commands and troubleshooting.
+- [ ] **Titles over 60 characters (9 left):** the worst is vsphere-power-management-driven-by-ansible at 74.
 
 ## Typo patches
 
-- [ ] **Reconcile `typo-patches.json` with the live site.** It still holds all 338 patches from 2026-06-01, but [`typo-patches-pending.md`](../typo-patches-pending.md) says 208 already landed. The apply workflow and script are gone, so work through the pending list by hand in WordPress (52 `NEVER_APPLIED` first), then delete the three `typo-patches*` files.
+- [ ] Work through [`typo-patches-pending.md`](../typo-patches-pending.md) by hand in WordPress. A check on 2026-12-17 found 74 of its 130 patches still unfixed on the live site. Delete the three `typo-patches*` files when it's done.
 
-## Docs
+## Code (lower priority)
 
-- [ ] Merge the three `STREAMDECK_*.md` files into one.
+- [ ] Stop inventing alt text from filenames: leave `alt=""` and report missing alt instead.
+- [ ] 1200×630 share cards for posts whose featured image is under 1200 px wide.
+- [ ] Article `image` fallback for posts without a featured image.
+- [ ] Archive titles and descriptions, and `og:type` on archives.
 
-## Measure
+## Later / strategy
 
-Re-run about 4 weeks after the Phase 1 and 2 deploy (around 2026-12-01). Run it outside the Claude Code sandbox; the proxy breaks the Google API TLS connection.
-
-```bash
-python3 -m venv venv && ./venv/bin/pip install google-api-python-client google-auth requests
-./venv/bin/python scripts/fetch_gsc.py --site sc-domain:jameskilby.co.uk --limit 100 --out docs/seo/gsc/gsc-full-YYYY-MM-DD.json
-```
-
-The raw JSON stays local (`docs/seo/gsc/` is gitignored because it holds real search queries). Update the "Where things stand" table above with the results.
+- [ ] Make 2–3 big categories (Homelab, VMware, AI) into indexed hubs, but only after writing a real intro for each.
+- [ ] Backlinks: vExpert and VMUG profiles, and community posts linking to the flagship guides.
+- [ ] Optional `humans.txt`.

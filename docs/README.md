@@ -25,16 +25,11 @@ Welcome to the jkcoukblog documentation! This site automatically converts a Word
 - [homelab-power-widget.md](homelab-power-widget.md) - Live homelab power-draw widget on /lab/
 
 ### Stream Deck Integration
-- [STREAMDECK_DEPLOY_SETUP.md](STREAMDECK_DEPLOY_SETUP.md) - Stream Deck deployment setup
-- [STREAMDECK_QUICK_REFERENCE.md](STREAMDECK_QUICK_REFERENCE.md) - Quick reference card
-- [STREAMDECK_README.md](STREAMDECK_README.md) - Stream Deck overview
+- [STREAMDECK.md](STREAMDECK.md) - One-button deploy from a Stream Deck
 
 ### SEO evidence
-- [seo/](seo/) - October 2026 SEO recommendations, code review, Search Console insights and link audit (the basis for TODO.md)
+- [seo/](seo/) - Dated site audits (Search Console + Plausible + live crawl) and the monthly reports in `seo/monthly/`; the latest audit is the basis for TODO.md
 - [Style/style-guide.md](Style/style-guide.md) - Blog voice, formatting and visual style
-
-### Archive
-- [archive/](archive/) - Superseded audits and recommendations; do not work from them
 
 ## 🚀 Quick Links
 
@@ -88,14 +83,11 @@ docs/
 ├── TESTING.md                                 # Testing procedures
 ├── CHANGELOG.md                               # /changelog/ page generator
 ├── PAGES_KV_SETUP.md                          # Cloudflare KV setup
-├── STREAMDECK_DEPLOY_SETUP.md                 # Stream Deck deployment setup
-├── STREAMDECK_QUICK_REFERENCE.md              # Stream Deck quick reference
-├── STREAMDECK_README.md                       # Stream Deck overview
+├── STREAMDECK.md                              # Stream Deck deploy button
 ├── homelab-power-widget.md                    # /lab/ power widget
 ├── Style/style-guide.md                       # Blog style guide
-├── seo/                                       # Current SEO evidence (Oct 2026)
-├── seo-audit-2026-06/seo-baseline.json        # Drift baseline (scripts/drift_baseline.py)
-└── archive/                                   # Superseded audits and recommendations
+├── seo/                                       # Dated audits + monthly/ reports
+└── seo-audit-2026-06/seo-baseline.json        # Drift baseline (scripts/drift_baseline.py)
 ```
 
 ## 🔗 External Resources
@@ -113,7 +105,7 @@ When updating documentation:
 2. Keep cross-references updated
 3. Test all commands and examples
 4. Update this hub if adding new documentation categories
-5. Move implementation-specific or historical docs to archive/ to keep the root clean
+5. Delete superseded docs rather than archiving them; git history keeps them
 
 ## 📝 Documentation Guidelines
 
