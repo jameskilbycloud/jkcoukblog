@@ -345,9 +345,9 @@ These scripts are for manual use during development or debugging.
 #### `streamdeck-deploy.sh` 🔧
 **Purpose:** Stream Deck integration for manual workflow trigger
 **What it does:** Triggers GitHub Actions workflow via Stream Deck button
-**Usage:** Configure as Stream Deck shell command
+**Usage:** Configure as a Stream Deck "Open" action; see [docs/STREAMDECK.md](../docs/STREAMDECK.md)
 **Requires:**
-- GitHub Personal Access Token
+- GitHub CLI (`gh`), authenticated
 - Stream Deck software
 
 ---

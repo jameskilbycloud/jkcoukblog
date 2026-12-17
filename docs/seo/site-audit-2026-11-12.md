@@ -1,7 +1,7 @@
 # Site + SEO audit: jameskilby.co.uk (2026-11-12)
 
 Read-only audit. Nothing was changed in WordPress, the worker or the build. It follows on from
-`seo-recommendations-2026-10-19.md` and the 2026-10-29 GSC pull, and only re-lists items from those
+`seo-recommendations-2026-10-19.md` (since removed; see git history) and the 2026-10-29 GSC pull, and only re-lists items from those
 reports that are still open.
 
 **How this was checked**

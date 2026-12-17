@@ -93,7 +93,6 @@ before deleting or editing them:
 | File | Lifecycle |
 |------|-----------|
 | `typo-patches.json`, `typo-patches.md`, `typo-patches-pending.md` | Typo fixes from the June 2026 audit. The workflow and script that applied them were removed (see git history for `scripts/apply_typo_patches.py`); the remaining fixes are made by hand in WordPress. Delete these files once the pending list is done. |
-| `docs/archive/site-audit-*.md` | Point-in-time audit reports (moved out of the repo root). Reference material only. |
 
 Content fixes belong in WordPress (the source of truth) when possible — the
 patch files exist for batch corrections applied via the REST API.

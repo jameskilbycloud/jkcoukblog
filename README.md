@@ -139,12 +139,9 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   ├── TESTING.md                         # Testing procedures
 │   ├── CHANGELOG.md                       # /changelog/ page generator
 │   ├── PAGES_KV_SETUP.md                  # Cloudflare KV setup
-│   ├── STREAMDECK_DEPLOY_SETUP.md         # Stream Deck integration
-│   ├── STREAMDECK_QUICK_REFERENCE.md      # Stream Deck quick reference card
-│   ├── STREAMDECK_README.md               # Stream Deck overview
+│   ├── STREAMDECK.md                      # Stream Deck deploy button
 │   ├── homelab-power-widget.md            # Live homelab power-draw widget on /lab/
-│   ├── seo/                               # Current SEO evidence (Oct 2026)
-│   └── archive/                           # Superseded audits
+│   └── seo/                               # Dated SEO audits + monthly/ reports
 ├── public/                                # Build output — gitignored; published to the `site` branch
 ├── workers/                               # Cloudflare Workers (deployed independently)
 │   ├── search-api.js                      # Search API endpoint
@@ -360,12 +357,9 @@ gh run rerun <run-id> --failed
 | [docs/TESTING.md](docs/TESTING.md) | Testing procedures and live site checks |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | How the public `/changelog/` page is generated |
 | [docs/PAGES_KV_SETUP.md](docs/PAGES_KV_SETUP.md) | Cloudflare KV setup |
-| [docs/STREAMDECK_DEPLOY_SETUP.md](docs/STREAMDECK_DEPLOY_SETUP.md) | Stream Deck integration |
-| [docs/STREAMDECK_QUICK_REFERENCE.md](docs/STREAMDECK_QUICK_REFERENCE.md) | Stream Deck quick reference |
-| [docs/STREAMDECK_README.md](docs/STREAMDECK_README.md) | Stream Deck overview |
+| [docs/STREAMDECK.md](docs/STREAMDECK.md) | Stream Deck deploy button |
 | [docs/homelab-power-widget.md](docs/homelab-power-widget.md) | Live homelab power-draw widget on `/lab/` |
-| [docs/seo/](docs/seo/) | Current SEO evidence (Oct 2026) |
-| [docs/archive/](docs/archive/) | Superseded audits; do not work from them |
+| [docs/seo/](docs/seo/) | Dated SEO audits and monthly reports |
 
 ---
 
