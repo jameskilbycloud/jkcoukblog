@@ -51,7 +51,7 @@ def deploy_steps():
 def _with_script_body(step):
     """The step with `run` replaced by its script's text when it delegates
     to scripts/ci/ (the longer bodies moved out of the workflow)."""
-    m = re.search(r'\$RUNNER_TEMP/ci/([\w.-]+\.sh)', step.get('run', ''))
+    m = re.search(r'scripts/ci/([\w.-]+\.sh)', step.get('run', ''))
     if not m:
         return step
     return {**step, 'run': (REPO_ROOT / 'scripts' / 'ci' / m.group(1)).read_text()}

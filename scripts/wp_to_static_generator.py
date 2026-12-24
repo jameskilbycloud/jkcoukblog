@@ -17,7 +17,7 @@ from urllib.parse import urljoin, urlparse, urlunparse
 from bs4 import BeautifulSoup
 import concurrent.futures
 from datetime import datetime
-from incremental_builder import IncrementalBuilder
+from incremental_builder import IncrementalBuilder, WordPressListingError
 # Post-build site artifact generation (sitemap, RSS, robots.txt, search
 # index, script/widget injection — everything that only reads finished HTML
 # back off disk) lives in site_artifacts_builder.py; see that module's
@@ -399,7 +399,7 @@ class WordPressStaticGenerator:
         urls = self.discovery.get_all_content_urls()
 
         # Discover all media assets via WordPress API
-        print("\\n🖼️  Media Asset Discovery:")
+        print("\n🖼️  Media Asset Discovery:")
         media_assets = self.discovery.get_all_media_assets()
 
         # Build the post index used by add_related_posts(). Must happen
@@ -408,22 +408,30 @@ class WordPressStaticGenerator:
         self.related_posts.build_post_index()
 
         # Download and process all content
-        print(f"\\n⬇️  Processing {len(urls)} URLs...")
+        print(f"\n⬇️  Processing {len(urls)} URLs...")
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
             results = list(executor.map(self.download_and_process_url, urls))
         
-        # Print results summary
+        # Print results summary. A 404 is WordPress saying the URL is gone
+        # (normal for a just-deleted post); anything else — 5xx, timeout,
+        # exception — means this build is missing content it should have.
         success_count = len([r for r in results if r.startswith('✅')])
-        failed_results = [r for r in results if not r.startswith('✅') and not r.startswith('⏭️')]
+        not_found = [r for r in results if '(404' in r]
+        failed_results = [r for r in results
+                          if not r.startswith(('✅', '⏭️')) and r not in not_found]
         error_count = len(failed_results)
-        print("\\n📊 Processing Results:")
+        print("\n📊 Processing Results:")
         print(f"   ✅ Success: {success_count}")
+        print(f"   ⚠️  Not found (404): {len(not_found)}")
         print(f"   ❌ Failed: {error_count}")
-        for fail in failed_results:
+        for fail in not_found + failed_results:
             print(f"      {fail}")
+        if failed_results and os.environ.get('GITHUB_ACTIONS'):
+            print(f"::warning title=WordPress fetch failures::{error_count} URL(s) "
+                  "failed to fetch; their previous build ships and the next build retries them")
         
         # Download assets
-        print("\\n📁 Asset Processing:")
+        print("\n📁 Asset Processing:")
         self.assets.download_assets()
         
         # Copy static assets (fonts, CSS, etc.)
@@ -457,7 +465,7 @@ class WordPressStaticGenerator:
         end_time = time.time()
         duration = end_time - start_time
         
-        print("\\n🎉 GENERATION COMPLETE!")
+        print("\n🎉 GENERATION COMPLETE!")
         print(f"Duration: {duration:.1f} seconds")
         print(f"Output directory: {self.output_dir}")
         
@@ -482,7 +490,13 @@ class WordPressStaticGenerator:
         # Finalize incremental build cache
         if self.incremental_builder:
             is_full_build = not self.incremental_builder.cache.get('last_build_time')
-            self.incremental_builder.finalize_build(is_full_build=is_full_build)
+            # Hold the watermark when anything failed: advancing it would
+            # tell the next build those posts are done, and they would stay
+            # stale until the next full rebuild.
+            self.incremental_builder.finalize_build(
+                is_full_build=is_full_build,
+                advance_watermark=error_count == 0,
+            )
             
             # Show cache statistics
             stats = self.incremental_builder.get_stats()
@@ -496,52 +510,42 @@ class WordPressStaticGenerator:
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python wp_to_static_generator.py <output_directory> [--deploy] [--no-incremental]")
-        print("Example: python wp_to_static_generator.py ./static-site-output")
+        print("Usage: python wp_to_static_generator.py <output_directory> [--no-incremental]")
+        print("Example: python wp_to_static_generator.py ./static-output")
         print("Options:")
         print("  --no-incremental    Force full build (ignore cache)")
         sys.exit(1)
-    
+
     output_dir = sys.argv[1]
-    deploy_flag = '--deploy' in sys.argv
     use_incremental = '--no-incremental' not in sys.argv
-    
-    # Import configuration
+
     from config import Config
-    
-    # Get authentication token from environment
-    AUTH_TOKEN = os.getenv('WP_AUTH_TOKEN')
-    
-    if not AUTH_TOKEN:
+
+    auth_token = os.getenv('WP_AUTH_TOKEN')
+    if not auth_token:
         print('❌ Error: WP_AUTH_TOKEN environment variable is required')
         print('   Set it with: export WP_AUTH_TOKEN="your_token_here"')
         sys.exit(1)
-    
-    # Create generator instance
+
     generator = WordPressStaticGenerator(
         wp_url=Config.WP_URL,
-        auth_token=AUTH_TOKEN,
+        auth_token=auth_token,
         output_dir=output_dir,
         target_domain=Config.TARGET_DOMAIN,
         use_incremental=use_incremental
     )
-    
-    # Generate static site
-    success = generator.generate_static_site()
-    
-    if success:
-        print("\\n💡 Next steps:")
-        print(f"1. Review the generated files in: {output_dir}")
-        print(f"2. Test locally: python -m http.server 8000 --directory {output_dir}")
-        print("3. Deploy to your hosting platform")
-        print("4. Verify old URLs redirect correctly")
-        
-        if deploy_flag:
-            print("\\n🚀 Deploy flag detected - implement your deployment logic here")
-            # You could add deployment logic here for Cloudflare, Netlify, etc.
-    else:
+
+    try:
+        ok = generator.generate_static_site()
+    except WordPressListingError as e:
+        # Listing what changed failed part-way; building from a partial list
+        # would silently skip posts (see IncrementalBuilder._fetch_paginated).
+        print(f"❌ Could not list WordPress content: {e}")
+        sys.exit(1)
+    if not ok:
         print("❌ Generation failed!")
         sys.exit(1)
+
 
 if __name__ == "__main__":
     main()

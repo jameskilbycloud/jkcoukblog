@@ -146,3 +146,77 @@ def test_should_rebuild_archives_accepts_legacy_naive_stamp(builder):
 
     builder.cache['last_full_build'] = '2020-01-01T00:00:00+00:00'
     assert builder.should_rebuild_archives() is True
+
+
+# --- WordPress listing: a partial list must never pass for a complete one ---
+
+class _Resp:
+    def __init__(self, status, body=None, total_pages=None):
+        self.status_code = status
+        self._body = body if body is not None else []
+        self.headers = {'X-WP-TotalPages': str(total_pages)} if total_pages else {}
+
+    def json(self):
+        return self._body
+
+
+class _Session:
+    """Serves one scripted response per page number."""
+
+    def __init__(self, pages):
+        self.pages = pages
+        self.requested = []
+
+    def get(self, url, params=None, timeout=None):
+        page = params['page']
+        self.requested.append(page)
+        resp = self.pages[page]
+        if isinstance(resp, Exception):
+            raise resp
+        return resp
+
+
+def test_fetch_paginated_stops_at_total_pages(builder):
+    session = _Session({1: _Resp(200, [{'id': 1}], 2), 2: _Resp(200, [{'id': 2}], 2)})
+    items = builder._fetch_paginated(session, 'https://wp/wp-json/wp/v2/posts', {})
+    assert [i['id'] for i in items] == [1, 2]
+    assert session.requested == [1, 2]
+
+
+def test_fetch_paginated_treats_400_past_the_end_as_done(builder):
+    session = _Session({1: _Resp(200, [{'id': 1}]), 2: _Resp(400)})
+    items = builder._fetch_paginated(session, 'https://wp/wp-json/wp/v2/posts', {})
+    assert [i['id'] for i in items] == [1]
+
+
+@pytest.mark.parametrize('failure', [_Resp(500), _Resp(403), TimeoutError('slow')])
+def test_fetch_paginated_raises_instead_of_returning_a_partial_list(builder, failure):
+    from incremental_builder import WordPressListingError
+
+    session = _Session({1: _Resp(200, [{'id': 1}]), 2: failure})
+    with pytest.raises(WordPressListingError):
+        builder._fetch_paginated(session, 'https://wp/wp-json/wp/v2/posts', {})
+
+
+def test_first_page_400_is_an_error_not_an_empty_site(builder):
+    from incremental_builder import WordPressListingError
+
+    with pytest.raises(WordPressListingError):
+        builder._fetch_paginated(_Session({1: _Resp(400)}), 'https://wp/x', {})
+
+
+def test_finalize_can_hold_the_watermark(builder):
+    builder.cache['last_build_time'] = '2026-01-01T00:00:00+00:00'
+    builder.mark_processed('/2026/01/post/', 'h', 'd')
+    builder.finalize_build(advance_watermark=False)
+
+    saved = json.loads(builder.cache_file.read_text())
+    assert saved['last_build_time'] == '2026-01-01T00:00:00+00:00'
+    assert '/2026/01/post/' in saved['posts']
+
+
+def test_finalize_advances_the_watermark_by_default(builder):
+    builder.cache['last_build_time'] = '2026-01-01T00:00:00+00:00'
+    builder.finalize_build()
+    saved = json.loads(builder.cache_file.read_text())
+    assert saved['last_build_time'] != '2026-01-01T00:00:00+00:00'

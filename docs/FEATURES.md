@@ -236,7 +236,7 @@ body::before {
 ```
 
 ### Performance Impact
-- **CSS file size**: about 68 KB uncompressed (before the build's unused-rule removal, minify and Brotli)
+- **CSS file size**: about 68 KB uncompressed (before the build's unused-rule removal and minify)
 - **Font loading**: 3 self-hosted families, 6 files, no third-party font requests
 - **Rendering**: No JavaScript required, pure CSS
 - **Mobile**: Optimized with responsive breakpoints

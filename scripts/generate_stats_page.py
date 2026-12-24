@@ -22,7 +22,7 @@ TARGET_DOMAIN = Config.TARGET_DOMAIN
 TARGET_HOST = TARGET_DOMAIN.replace('https://', '').replace('http://', '')
 PLAUSIBLE_HOST = Config.PLAUSIBLE_URL
 
-def get_lighthouse_scores():
+def get_lighthouse_scores(site_dir=Path('public')):
     """Latest Lighthouse scores: the real measurement if one exists this run,
     else the most recent real entry already recorded in history. Never
     fabricates numbers — see build_stats.get_lighthouse_scores for why."""
@@ -31,7 +31,7 @@ def get_lighthouse_scores():
         return real
 
     print("📊 No fresh measurement — falling back to Lighthouse history...")
-    history_file = Path('public/changelog/lighthouse-history.json')
+    history_file = Path(site_dir) / 'changelog' / 'lighthouse-history.json'
     if history_file.exists():
         try:
             with open(history_file, 'r') as f:
@@ -52,12 +52,12 @@ def get_lighthouse_scores():
         'seo': 0,
     }
 
-def get_build_metrics():
+def get_build_metrics(site_dir=Path('public')):
     """Get metrics about the static site build"""
     print("🔍 Gathering build metrics...")
     
     metrics = {}
-    public_dir = Path('public')
+    public_dir = Path(site_dir)
     
     if not public_dir.exists():
         return {
@@ -623,22 +623,29 @@ def generate_stats_html(lighthouse, build_metrics, git_stats):
     
     return html
 
-def main():
+def main(argv=None):
     """Main function to generate stats page"""
+    import argparse
+    parser = argparse.ArgumentParser(description='Generate the /stats/ page.')
+    parser.add_argument('output_dir', nargs='?', default='public',
+                        help='Built site directory (counted, and stats/ written into)')
+    args = parser.parse_args(argv)
+    site_dir = Path(args.output_dir)
+
     print("=" * 60)
     print("📊 Generating Stats Page")
     print("=" * 60)
-    
+
     # Gather all data
-    lighthouse = get_lighthouse_scores()
-    build_metrics = get_build_metrics()
+    lighthouse = get_lighthouse_scores(site_dir)
+    build_metrics = get_build_metrics(site_dir)
     git_stats = get_git_stats()
     
     # Generate HTML
     html = generate_stats_html(lighthouse, build_metrics, git_stats)
     
     # Write to file
-    output_dir = Path('public/stats')
+    output_dir = site_dir / 'stats'
     output_dir.mkdir(parents=True, exist_ok=True)
     
     output_file = output_dir / 'index.html'

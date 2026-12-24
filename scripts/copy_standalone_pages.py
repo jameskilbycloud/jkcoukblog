@@ -30,7 +30,7 @@ import shutil
 import sys
 from pathlib import Path
 
-SRC = Path(__file__).parent / "standalone"
+from site_layout import STANDALONE_SRC as SRC
 
 
 def copy_standalone_pages(output_dir):

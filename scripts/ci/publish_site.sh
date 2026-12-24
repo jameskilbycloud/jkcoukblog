@@ -6,9 +6,14 @@
 # can be linted and tested.
 set -e   # same as a default Actions run: step (bash -e)
 
+git config --local user.email "action@github.com"
+git config --local user.name "GitHub Action"
+
 # 1) Build state that stays on main: the image-optimisation cache is
 #    an input to the next build, not site output. Small, and only
-#    committed when it actually changed.
+#    committed when it actually changed. HEAD is the commit this run
+#    checked out; if main has moved on since, the push is rejected and
+#    the commit is rebased onto it.
 git add .image_optimization_cache/ .indexnow_key 2>/dev/null || true
 if [ -n "$(git diff --cached)" ]; then
   git commit -m "chore(build): update build caches - $(date '+%Y-%m-%d %H:%M:%S')"

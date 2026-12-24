@@ -15,10 +15,18 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
 
-from generate_changelog import _median, save_lighthouse_scores  # noqa: E402
+from generate_changelog import (  # noqa: E402
+    _median, load_lighthouse_history, save_lighthouse_scores,
+)
 
 
-def _scores(performance, ts='2026-08-09T10:00:00'):
+_RUN = iter(range(10_000))
+
+
+def _scores(performance, ts=None):
+    """One Lighthouse measurement; each call is a distinct run by default."""
+    if ts is None:
+        ts = f'2026-08-09T10:{next(_RUN) % 60:02d}:{next(_RUN) % 60:02d}'
     return {'timestamp': ts, 'performance': performance,
             'accessibility': 96, 'best_practices': 93, 'seo': 100}
 
@@ -92,3 +100,33 @@ def test_consumer_keys_are_preserved():
     for key in ('date', 'timestamp', 'performance', 'accessibility',
                 'best_practices', 'seo'):
         assert key in entry, f'consumers read {key!r} off the daily row'
+
+
+def test_the_same_measurement_is_counted_once():
+    """Every deploy re-reads data/lighthouse-latest.json; until the next
+    Lighthouse run replaces it, a redeploy must not add it again."""
+    run = _scores(93, ts='2026-08-09T10:00:00')
+    history = save_lighthouse_scores(run, [])
+    history = save_lighthouse_scores(run, history)
+    assert history[-1]['runs'] == 1
+
+
+def test_history_is_read_from_the_previous_site_first(tmp_path):
+    """A full rebuild starts from an empty output directory; the history has
+    to come from the published site or it restarts every weekly rebuild."""
+    previous, output = tmp_path / 'public', tmp_path / 'static-output'
+    (previous / 'changelog').mkdir(parents=True)
+    (previous / 'changelog' / 'lighthouse-history.json').write_text(
+        '[{"date": "2026-08-01", "performance": 90}]')
+    assert load_lighthouse_history(output, previous)[0]['date'] == '2026-08-01'
+
+
+def test_history_falls_back_to_the_output_dir(tmp_path):
+    (tmp_path / 'changelog').mkdir()
+    (tmp_path / 'changelog' / 'lighthouse-history.json').write_text('[{"date": "x"}]')
+    assert load_lighthouse_history(tmp_path, tmp_path / 'missing') == [{'date': 'x'}]
+
+
+def test_scores_are_written_under_the_output_dir(tmp_path):
+    save_lighthouse_scores(_scores(93), [], tmp_path / 'out')
+    assert (tmp_path / 'out' / 'changelog' / 'lighthouse-history.json').exists()

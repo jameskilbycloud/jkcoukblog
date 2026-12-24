@@ -32,12 +32,12 @@ try:
     from PIL import Image, features
 except ImportError:
     print("ERROR: Required packages not installed")
-    print("Run: pip install -r requirements-images.txt")
+    print("Run: pip install -r requirements.txt")
     sys.exit(1)
 
 if not features.check('avif'):
     print("ERROR: this Pillow build can't encode AVIF")
-    print("Install a Pillow >= 11.2 wheel from PyPI: pip install -r requirements-images.txt")
+    print("Install a Pillow >= 11.2 wheel from PyPI: pip install -r requirements.txt")
     sys.exit(1)
 
 from bs4 import BeautifulSoup
@@ -467,7 +467,12 @@ class ImageOptimizer:
                 images.extend(uploads_dir.rglob(f'*{ext}'))
                 images.extend(uploads_dir.rglob(f'*{ext.upper()}'))
 
-        return images
+        # Open Graph cards (generate_og_images.py) are only ever fetched as
+        # PNG by social crawlers. They're generated after this step, so only
+        # an incremental build (seeded from the last deploy) saw them here,
+        # and it encoded AVIF/WebP derivatives a full build never had.
+        og_dir = uploads_dir / 'og'
+        return [img for img in images if og_dir not in img.parents]
 
     # A full re-encode (--force) is thousands of images and runs for hours;
     # report progress so the log shows how far it got and how long is left.

@@ -5,7 +5,7 @@ Performance optimisations applied by the static site build pipeline.
 ## Table of Contents
 - [Image Optimisation](#image-optimisation)
 - [Image Lazy Loading & LCP Priority](#image-lazy-loading--lcp-priority)
-- [Brotli + Gzip Compression](#brotli--gzip-compression)
+- [Compression](#compression)
 - [Critical CSS Inlining](#critical-css-inlining)
 - [CSS Preload Hints](#css-preload-hints)
 - [DNS Prefetch & Preconnect](#dns-prefetch--preconnect)
@@ -100,43 +100,19 @@ This prevents layout-irrelevant images (logos, nav icons, sidebar thumbnails) fr
 
 ---
 
-## Brotli + Gzip Compression
+## Compression
 
-**Script:** `scripts/brotli_compress.py`
+Done by Cloudflare at the edge, not by the build. Cloudflare Pages compresses
+responses itself (Brotli for clients that accept it) and never serves a
+prebuilt `.br`/`.gz` file in place of the original, so the build no longer
+writes them. Checked on the live site: `search-index.json` is served as 43 KB
+of on-the-fly Brotli, while the quality-11 sidecar the build used to make was
+36 KB, and the sidecar itself was downloadable at its own URL
+(`/search-index.json.br`, `/_worker.js.br`).
 
-Pre-compression runs at build time so Cloudflare Pages can serve `.br` or `.gz` files directly — zero runtime CPU cost.
-
-### Compression Modes
-
-Brotli exposes two modes relevant to web assets:
-
-| Mode | Used for | Rationale |
-|------|----------|-----------|
-| `MODE_TEXT` | `.html`, `.css`, `.js`, `.md`, `.txt` | Optimised entropy model for UTF-8 prose and code |
-| `MODE_GENERIC` | `.json`, `.svg`, `.xml`, `.csv`, `.rss`, `.atom` | Structured/binary data; `MODE_TEXT` provides no benefit here |
-
-### Gzip Fallback
-
-A second compression pass produces `.gz` alongside every `.br` file, ensuring compatibility with clients that don't support Brotli (legacy browsers, some CDN edge nodes, curl without `--compressed-br`).
-
-```
-asset.html      ← original, served if neither encoding accepted
-asset.html.br   ← Brotli, primary (served to modern browsers)
-asset.html.gz   ← Gzip, fallback (served to legacy clients)
-```
-
-### Quality Settings
-
-| Algorithm | Quality | Notes |
-|-----------|---------|-------|
-| Brotli | 11 (default) | Maximum compression; slower build but zero runtime cost |
-| Gzip | 9 | Maximum compression |
-
-Both passes skip files where compression saves less than **5%** of the original size.
-
-### Minimum Size Threshold
-
-Files under **1 KB** are skipped — the header overhead of Brotli/Gzip outweighs any savings for tiny files.
+What the build does to make responses smaller is minification: CSS
+(`optimize_css.py`), HTML (`minify_html.py`, inside the transformer) and JS
+(`minify_js.py`).
 
 ---
 

@@ -19,10 +19,22 @@ from pathlib import Path
 from build_stats import get_lighthouse_scores, get_git_stats
 from config import Config
 
-def load_lighthouse_history():
-    """Load historical Lighthouse scores"""
-    history_file = Path('public/changelog/lighthouse-history.json')
-    if history_file.exists():
+HISTORY_REL = Path('changelog/lighthouse-history.json')
+
+
+def load_lighthouse_history(output_dir=Path('public'), previous_dir=None):
+    """Load historical Lighthouse scores.
+
+    Read from the previously published site when given: a full rebuild does
+    not seed the output directory, so reading only from there restarted the
+    history from zero every weekly full deploy.
+    """
+    for base in (previous_dir, output_dir):
+        if base is None:
+            continue
+        history_file = Path(base) / HISTORY_REL
+        if not history_file.exists():
+            continue
         try:
             with open(history_file, 'r') as f:
                 return json.load(f)
@@ -43,7 +55,7 @@ def _median(values):
     return ordered[mid] if n % 2 else round((ordered[mid - 1] + ordered[mid]) / 2)
 
 
-def save_lighthouse_scores(scores, history):
+def save_lighthouse_scores(scores, history, output_dir=Path('public')):
     """Save current Lighthouse scores to history (one entry per date, median of
     that day's runs).
 
@@ -71,7 +83,10 @@ def save_lighthouse_scores(scores, history):
     if prior and not samples:
         samples.append({'timestamp': prior.get('timestamp'),
                         **{k: prior[k] for k in SCORE_KEYS if k in prior}})
-    samples.append(sample)
+    # Every deploy re-reads the same data/lighthouse-latest.json until the
+    # next Lighthouse run replaces it; count each measurement once.
+    if not any(s.get('timestamp') == sample['timestamp'] for s in samples):
+        samples.append(sample)
 
     entry = {
         'date': today,
@@ -89,7 +104,7 @@ def save_lighthouse_scores(scores, history):
     history = [entry for entry in history if datetime.strptime(entry['date'], '%Y-%m-%d').timestamp() > cutoff_date]
 
     # Save to file
-    history_file = Path('public/changelog/lighthouse-history.json')
+    history_file = Path(output_dir) / HISTORY_REL
     history_file.parent.mkdir(parents=True, exist_ok=True)
     with open(history_file, 'w') as f:
         json.dump(history, f, indent=2)
@@ -611,8 +626,17 @@ def generate_changelog_html(lighthouse_scores, git_stats, changes):
     
     return html
 
-def main():
+def main(argv=None):
     """Main function to generate changelog"""
+    import argparse
+    parser = argparse.ArgumentParser(description='Generate the /changelog/ page.')
+    parser.add_argument('output_dir', nargs='?', default='public',
+                        help='Built site directory to write changelog/ into')
+    parser.add_argument('--previous', default=None,
+                        help='Previously published site, read for Lighthouse history')
+    args = parser.parse_args(argv)
+    output_root = Path(args.output_dir)
+
     print("=" * 60)
     print("📋 Generating Changelog Page")
     print("=" * 60)
@@ -623,9 +647,9 @@ def main():
     changes = get_recent_changes()
 
     # Load history; record the new measurement only when we actually have one.
-    history = load_lighthouse_history()
+    history = load_lighthouse_history(output_root, args.previous)
     if real_scores:
-        history = save_lighthouse_scores(real_scores, history)
+        history = save_lighthouse_scores(real_scores, history, output_root)
 
     # Choose what to render: the fresh measurement if present, else the most
     # recent real entry already in history, else a clearly-labelled placeholder
@@ -646,7 +670,7 @@ def main():
     html = generate_changelog_html(lighthouse_scores, git_stats, changes)
     
     # Write to file
-    output_dir = Path('public/changelog')
+    output_dir = output_root / 'changelog'
     output_dir.mkdir(parents=True, exist_ok=True)
     
     output_file = output_dir / 'index.html'

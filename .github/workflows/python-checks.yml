@@ -2,7 +2,9 @@ name: Python Checks
 
 # Lint + unit tests for the build scripts (Python, and the shell in
 # scripts/ci/ that deploy-static-site.yml runs). Separate from
-# quality-checks.yml, which checks the deployed site.
+# quality-checks.yml, which checks the deployed site. The Makefile and the
+# deploy workflows are in the path filter because tests/test_pipeline_order.py
+# and tests/test_raw_html_snapshot.py check their step order.
 on:
   push:
     branches: [main]
@@ -14,6 +16,9 @@ on:
       - 'tests/**'
       - 'requirements*.txt'
       - 'ruff.toml'
+      - 'Makefile'
+      - '.github/workflows/deploy-static-site.yml'
+      - '.github/workflows/force-full-deploy.yml'
       - '.github/workflows/python-checks.yml'
   pull_request:
     paths:
@@ -24,6 +29,9 @@ on:
       - 'tests/**'
       - 'requirements*.txt'
       - 'ruff.toml'
+      - 'Makefile'
+      - '.github/workflows/deploy-static-site.yml'
+      - '.github/workflows/force-full-deploy.yml'
       - '.github/workflows/python-checks.yml'
   workflow_dispatch:
 
@@ -35,10 +43,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
           cache: 'pip'

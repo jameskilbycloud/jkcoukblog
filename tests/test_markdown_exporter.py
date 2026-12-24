@@ -248,3 +248,19 @@ class TestExportSinglePost:
         assert 'description: "A summary."' in content
         assert 'Hello world.' in content
         assert content == flat.read_text(encoding='utf-8')
+
+
+def test_self_contained_pages_are_not_exported(tmp_path):
+    """An incremental build seeds the last deploy's /changelog/, /stats/ and
+    standalone tools; they are build reports and apps, not content."""
+    from markdown_exporter import MarkdownExporter
+
+    page = '<html><head><title>{0}</title></head><body><article><h1>{0}</h1><p>Body text.</p></article></body></html>'
+    for rel in ('about/index.html', 'changelog/index.html', 'stats/index.html'):
+        f = tmp_path / 'site' / rel
+        f.parent.mkdir(parents=True)
+        f.write_text(page.format(rel.split('/')[0]))
+    MarkdownExporter(tmp_path / 'site', tmp_path / 'md', 'https://jameskilby.co.uk')._export_pages()
+    exported = {p.parent.name for p in (tmp_path / 'md').rglob('index.md')}
+    assert 'about' in exported
+    assert not exported & {'changelog', 'stats'}

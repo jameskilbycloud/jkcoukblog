@@ -3,7 +3,7 @@
 Comprehensive post-optimization validation for static site deployment.
 
 This script validates that all optimization steps completed successfully:
-- Brotli compression integrity (.br files match originals)
+- _redirects stays under the Cloudflare Pages static-redirect limit
 - Modern image formats (AVIF/WebP exist and are valid)
 - Picture elements (correct structure and fallback order)
 - Minification (no broken HTML/CSS/JS)
@@ -17,7 +17,6 @@ import os
 import re
 import sys
 from pathlib import Path
-import brotli
 from PIL import Image
 from bs4 import BeautifulSoup
 import json
@@ -34,9 +33,17 @@ class DeploymentValidator:
         self.warnings = []
         self.stats = {}
 
-    # Directories that are regenerated post-validation (by generate_changelog.py
-    # and generate_stats_page.py), so their seeded content may be stale.
+    # Self-contained pages written from their own templates by
+    # generate_changelog.py and generate_stats_page.py, not WordPress pages:
+    # the WordPress-shaped checks below (comments, analytics, picture markup)
+    # don't apply to them.
     EXCLUDE_DIRS = ('changelog', 'stats')
+
+    # Cloudflare Pages (free plan) silently drops static redirects past rule
+    # #100. It happened once: 150+ rules, the alphabetical tail 404ing in GSC.
+    # Legacy/bulk redirects live in the Worker (data/redirects.json); keep
+    # headroom here.
+    MAX_REDIRECT_RULES = 90
 
     def find_files(self, extensions):
         """Find all files with given extensions, excluding post-deploy dirs."""
@@ -48,78 +55,26 @@ class DeploymentValidator:
                     files.append(f)
         return sorted(files)
 
-    def validate_brotli_files(self):
-        """
-        Verify Brotli compression integrity.
-
-        Checks:
-        1. All compressible files (>1KB) have .br variants
-        2. .br files are valid and can decompress
-        3. Decompressed content matches original
-        4. No orphaned .br files
-        """
-        print("📦 Validating Brotli compression...")
-
-        compressible_exts = ['.html', '.css', '.js', '.json', '.xml', '.svg']
-        compressible_files = self.find_files(compressible_exts)
-
-        # Filter files >1KB (same threshold as brotli_compress.py)
-        compressible_files = [f for f in compressible_files if f.stat().st_size > 1024]
-
-        brotli_found = 0
-        brotli_valid = 0
-        brotli_mismatch = 0
-
-        for file_path in compressible_files:
-            br_path = Path(str(file_path) + '.br')
-
-            if not br_path.exists():
-                # Not all files get compressed (need ≥5% reduction)
-                # This is a warning, not an error
-                continue
-
-            brotli_found += 1
-
-            # Verify .br is valid by decompressing
-            try:
-                with open(br_path, 'rb') as f:
-                    compressed = f.read()
-                decompressed = brotli.decompress(compressed)
-
-                # Verify content matches original
-                with open(file_path, 'rb') as f:
-                    original = f.read()
-
-                if decompressed != original:
-                    self.errors.append(
-                        f"Brotli mismatch: {br_path.relative_to(self.site_dir)} "
-                        f"doesn't match {file_path.relative_to(self.site_dir)}"
-                    )
-                    brotli_mismatch += 1
-                else:
-                    brotli_valid += 1
-
-            except Exception as e:
-                self.errors.append(
-                    f"Corrupt Brotli file: {br_path.relative_to(self.site_dir)} - {e}"
-                )
-
-        # Check for orphaned .br files
-        all_br_files = self.find_files(['.br'])
-        for br_file in all_br_files:
-            original_path = Path(str(br_file)[:-3])  # Remove .br extension
-            if not original_path.exists():
-                self.warnings.append(
-                    f"Orphaned Brotli file: {br_file.relative_to(self.site_dir)} "
-                    f"(no original file)"
-                )
-
-        self.stats['brotli_files_found'] = brotli_found
-        self.stats['brotli_files_valid'] = brotli_valid
-        self.stats['brotli_files_mismatch'] = brotli_mismatch
-
-        print(f"  ✓ Found {brotli_found} Brotli compressed files")
-        print(f"  ✓ {brotli_valid} valid, {brotli_mismatch} mismatches")
+    def validate_redirects_file(self):
+        """Fail when _redirects nears Cloudflare Pages' 100-rule limit."""
+        print("↪️  Validating _redirects...")
+        redirects = self.site_dir / '_redirects'
+        if not redirects.exists():
+            print("  ✓ No _redirects file (the Worker handles redirects)")
+            return
+        rules = [
+            line for line in redirects.read_text(encoding='utf-8').splitlines()
+            if line.strip() and not line.lstrip().startswith('#')
+        ]
+        self.stats['_redirects rules'] = len(rules)
+        if len(rules) > self.MAX_REDIRECT_RULES:
+            self.errors.append(
+                f"_redirects has {len(rules)} active rules (limit {self.MAX_REDIRECT_RULES}): "
+                "Cloudflare Pages drops rules past #100 without warning. Move "
+                "legacy/bulk redirects to data/redirects.json (stamped into the Worker)."
+            )
+        else:
+            print(f"  ✓ {len(rules)} active rule(s)")
 
     def validate_image_formats(self):
         """
@@ -751,7 +706,7 @@ class DeploymentValidator:
         print("🔍 Running comprehensive deployment validation...\n")
         print("="*80)
 
-        self.validate_brotli_files()
+        self.validate_redirects_file()
         self.validate_image_formats()
         self.validate_picture_elements()
         self.validate_minification()

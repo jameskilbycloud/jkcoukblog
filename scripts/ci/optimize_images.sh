@@ -33,14 +33,16 @@ python3 -u scripts/optimize_images.py ./static-output \
   "${FORCE_FLAG[@]}" \
   --json-output optimization-results.json \
   --cache-dir .image_optimization_cache || {
-  echo "⚠️  Image optimization failed (non-blocking)"
-  # Set defaults if optimization fails
+  # The step is continue-on-error: the build still ships (pages fall back
+  # to the original images), but exiting non-zero puts this failure in the
+  # "Report non-blocking step failures" list and the Slack card.
+  echo "⚠️  Image optimization failed"
   echo "PNG_COUNT=0" >> $GITHUB_ENV
   echo "JPG_COUNT=0" >> $GITHUB_ENV
   echo "OPTIMIZED_COUNT=0" >> $GITHUB_ENV
   echo "SKIPPED_COUNT=0" >> $GITHUB_ENV
   echo "SAVED_MB=0.0" >> $GITHUB_ENV
-  exit 0
+  exit 1
 }
 
 # Parse JSON results and extract metrics
@@ -99,7 +101,7 @@ if [ -f "optimization-results.json" ]; then
   echo "  - WebP: $WEBP_COUNT" >> $GITHUB_STEP_SUMMARY
   echo "- **Space Saved:** ${SAVED_MB} MB" >> $GITHUB_STEP_SUMMARY
   echo "- **Avg Time per Image:** ${AVG_TIME} ms" >> $GITHUB_STEP_SUMMARY
-  echo "- **Parallel Workers:** 4" >> $GITHUB_STEP_SUMMARY
+  echo "- **Parallel Workers:** $WORKERS" >> $GITHUB_STEP_SUMMARY
 else
   echo "⚠️  No optimization results found"
   echo "PNG_COUNT=0" >> $GITHUB_ENV
@@ -111,7 +113,7 @@ fi
 
 # Verify cache file was created and populated
 echo ""
-echo "💾 Cache file will be automatically saved by GitHub Actions"
+echo "💾 Image cache (git-tracked; committed to main by the publish step)"
 if [ -f ".image_optimization_cache/optimization_cache.json" ]; then
   CACHE_ENTRIES=$(python3 -c "import json; print(len(json.load(open('.image_optimization_cache/optimization_cache.json'))))" 2>/dev/null || echo "0")
   echo "  ✅ Cache file exists with $CACHE_ENTRIES entries"

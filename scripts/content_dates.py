@@ -18,8 +18,7 @@ when the date last moved, so many small edits eventually add up to a bump.
 Storage: the ledger is published with the site (LEDGER_NAME at the root).
 Every build starts with the previous site extracted into ./public (even
 full deploys, which only clear Actions caches), so it is read from there
-and written into the new output — no extra commit to main, and nothing for
-prepare_output.sh's `git reset --hard` to clobber.
+and written into the new output — no extra commit to main.
 
 Bootstrap: a URL missing from the ledger takes its date from SEED_PATH when
 present (written once by scripts/bootstrap_content_dates.py from WordPress

@@ -4,12 +4,14 @@
 # reproducibility risk). Dependabot (.github/dependabot.yml) raises bump PRs.
 requests==2.34.2
 beautifulsoup4==4.15.0
-brotli==1.2.1
 cssutils==2.15.0
 Pillow==13.0.0
 # fontTools is used by generate_og_images.py to unwrap woff2 → ttf
 # (PIL can't render woff2 directly). [woff] extra pulls brotli decompression.
 fonttools[woff]==4.69.1
+# brotli: pulled in by fonttools[woff] for woff2 decoding; pinned so the
+# transitive version doesn't float.
+brotli==1.2.1
 html2text==2025.4.15
 pyyaml==6.0.4
 # rjsmin minifies JS in scripts/minify_js.py. WP-Optimize's minify feature
@@ -18,5 +20,5 @@ pyyaml==6.0.4
 # fallback if the C extension doesn't build, so no toolchain requirement.
 rjsmin==1.3.0
 
-# Dev/CI-only deps are in requirements-dev.txt
-# Image optimisation extras are in requirements-images.txt
+# Dev/CI-only deps are in requirements-dev.txt; Playwright (UI smoke tests)
+# is in requirements-ui.txt.

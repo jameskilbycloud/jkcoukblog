@@ -16,6 +16,10 @@ from datetime import datetime, timedelta, timezone
 # The trailing slash is optional so both canonical and non-canonical forms are handled.
 _POST_URL_RE = re.compile(r'^/\d{4}/\d{2}/[^/]+')
 
+
+class WordPressListingError(RuntimeError):
+    """A WP REST collection could not be listed completely."""
+
 class IncrementalBuilder:
     # Files whose contents determine the generated HTML. The cache only says
     # "this WordPress content was already rendered" — if the code that renders
@@ -150,165 +154,74 @@ class IncrementalBuilder:
             stamp = stamp.astimezone()
         return (stamp - self.WATERMARK_OVERLAP).isoformat()
 
+    def _fetch_paginated(self, session, endpoint, params):
+        """Every item from a paginated WP REST collection.
+
+        Stops at the last page (an empty page, or the HTTP 400 WordPress
+        returns for a page number past the end). Any other failure raises
+        WordPressListingError instead of returning what was fetched so far:
+        a partial list is indistinguishable from "nothing else changed", and
+        finalize_build() would then advance the watermark past posts this
+        build never saw, so they stayed stale until the next full rebuild.
+        """
+        items = []
+        page = 1
+        while True:
+            try:
+                response = session.get(
+                    endpoint, params={**params, 'page': page}, timeout=30
+                )
+            except Exception as e:
+                raise WordPressListingError(f'{endpoint} page {page}: {e}') from e
+            if response.status_code == 400 and page > 1:
+                break  # rest_post_invalid_page_number: past the last page
+            if response.status_code != 200:
+                raise WordPressListingError(
+                    f'{endpoint} page {page}: HTTP {response.status_code}'
+                )
+            batch = response.json()
+            if not batch:
+                break
+            items.extend(batch)
+            total_pages = response.headers.get('X-WP-TotalPages')
+            if total_pages and total_pages.isdigit() and page >= int(total_pages):
+                break
+            page += 1
+        return items
+
+    def _is_first_build(self):
+        cached_count = len(self.cache.get('posts', {})) + len(self.cache.get('pages', {}))
+        return not self.cache.get('last_build_time') or cached_count == 0
+
+    def _changed_since_last_build(self, session, wp_url, kind):
+        """Published `kind` ('posts' or 'pages') modified since the last
+        build, or all of them on a first build."""
+        params = {'per_page': 100, 'status': 'publish'}
+        if not self._is_first_build():
+            params['modified_after'] = self._modified_after_param(
+                self.cache['last_build_time']
+            )
+        return self._fetch_paginated(session, f'{wp_url}/wp-json/wp/v2/{kind}', params)
+
     def get_changed_posts(self, session, wp_url):
-        """Get only posts modified since last build"""
-        last_build = self.cache.get('last_build_time')
-        cached_count = len(self.cache.get('posts', {})) + len(self.cache.get('pages', {}))
-
-        if not last_build or cached_count == 0:
+        """Posts modified since the last build (all posts on a first build)."""
+        if self._is_first_build():
             print("📦 First build - processing all posts")
-            return self._get_all_posts(session, wp_url)
-        
-        print(f"🔄 Incremental build - checking posts modified since {last_build}")
+        else:
+            print(f"🔄 Incremental build - checking posts modified since "
+                  f"{self.cache['last_build_time']}")
+        posts = self._changed_since_last_build(session, wp_url, 'posts')
+        if not self._is_first_build():
+            print(f"📊 Incremental build: {len(posts)} changed posts")
+        return posts
 
-        # Use WordPress API's modified_after parameter
-        params = {
-            'modified_after': self._modified_after_param(last_build),
-            'per_page': 100,
-            'status': 'publish'
-        }
-        
-        changed_posts = []
-        page = 1
-        
-        while True:
-            params['page'] = page
-            try:
-                response = session.get(
-                    f'{wp_url}/wp-json/wp/v2/posts',
-                    params=params,
-                    timeout=30
-                )
-                
-                if response.status_code != 200:
-                    if response.status_code == 400:
-                        # No more pages
-                        break
-                    print(f"⚠️  API error {response.status_code} on page {page}")
-                    break
-                
-                posts = response.json()
-                if not posts:
-                    break
-                
-                changed_posts.extend(posts)
-                page += 1
-                
-            except Exception as e:
-                print(f"⚠️  Error fetching changed posts: {e}")
-                break
-        
-        print(f"📊 Incremental build: {len(changed_posts)} changed posts")
-        
-        # If no changes, we still might need to rebuild archives/pages
-        if len(changed_posts) == 0:
-            print("✨ No post changes detected")
-        
-        return changed_posts
-    
-    def _get_all_posts(self, session, wp_url):
-        """Get all posts (for first build)"""
-        all_posts = []
-        page = 1
-        
-        while True:
-            try:
-                response = session.get(
-                    f'{wp_url}/wp-json/wp/v2/posts',
-                    params={'per_page': 100, 'page': page, 'status': 'publish'},
-                    timeout=30
-                )
-                
-                if response.status_code != 200:
-                    break
-                
-                posts = response.json()
-                if not posts:
-                    break
-                
-                all_posts.extend(posts)
-                page += 1
-                
-            except Exception as e:
-                print(f"⚠️  Error fetching posts: {e}")
-                break
-        
-        return all_posts
-    
     def get_changed_pages(self, session, wp_url):
-        """Get only pages modified since last build"""
-        last_build = self.cache.get('last_build_time')
-        cached_count = len(self.cache.get('posts', {})) + len(self.cache.get('pages', {}))
+        """Pages modified since the last build (all pages on a first build)."""
+        pages = self._changed_since_last_build(session, wp_url, 'pages')
+        if pages and not self._is_first_build():
+            print(f"📊 Incremental build: {len(pages)} changed pages")
+        return pages
 
-        if not last_build or cached_count == 0:
-            return self._get_all_pages(session, wp_url)
-
-        params = {
-            'modified_after': self._modified_after_param(last_build),
-            'per_page': 100,
-            'status': 'publish'
-        }
-        
-        changed_pages = []
-        page = 1
-        
-        while True:
-            params['page'] = page
-            try:
-                response = session.get(
-                    f'{wp_url}/wp-json/wp/v2/pages',
-                    params=params,
-                    timeout=30
-                )
-                
-                if response.status_code != 200:
-                    break
-                
-                pages = response.json()
-                if not pages:
-                    break
-                
-                changed_pages.extend(pages)
-                page += 1
-                
-            except Exception as e:
-                print(f"⚠️  Error fetching changed pages: {e}")
-                break
-        
-        if changed_pages:
-            print(f"📊 Incremental build: {len(changed_pages)} changed pages")
-        
-        return changed_pages
-    
-    def _get_all_pages(self, session, wp_url):
-        """Get all pages (for first build)"""
-        all_pages = []
-        page = 1
-        
-        while True:
-            try:
-                response = session.get(
-                    f'{wp_url}/wp-json/wp/v2/pages',
-                    params={'per_page': 100, 'page': page, 'status': 'publish'},
-                    timeout=30
-                )
-                
-                if response.status_code != 200:
-                    break
-                
-                pages = response.json()
-                if not pages:
-                    break
-                
-                all_pages.extend(pages)
-                page += 1
-                
-            except Exception as e:
-                print(f"⚠️  Error fetching pages: {e}")
-                break
-        
-        return all_pages
-    
     def mark_processed(self, url, content_hash, modified_date):
         """Mark content as processed (thread-safe — called from worker threads)"""
         cache_type = self._get_cache_type(url)
@@ -341,14 +254,24 @@ class IncrementalBuilder:
         except (ValueError, TypeError):
             return True
     
-    def finalize_build(self, is_full_build=False):
+    def finalize_build(self, is_full_build=False, advance_watermark=True):
         """Mark build complete and save cache.
 
         Stamps the build START time (see __init__), not now() — anything
         modified in WordPress after fetching began, including during the
         build itself, stays newer than the watermark and is picked up by
         the next incremental run.
+
+        advance_watermark=False keeps the previous watermark: used when some
+        URLs failed to fetch, so the next build asks WordPress for the same
+        window again instead of skipping the posts this one missed.
         """
+        if not advance_watermark:
+            self._save_cache()
+            print(f"💾 Build cache saved to {self.cache_file} "
+                  f"(watermark held at {self.cache.get('last_build_time') or 'none'})")
+            return
+
         self.cache['last_build_time'] = self._build_started_at.isoformat()
 
         if is_full_build:

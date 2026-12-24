@@ -73,13 +73,15 @@ jobs:
     # deployment; clear it so visitors get the restored version.
     - name: Purge KV HTML cache
       continue-on-error: true
+      env:
+        CACHE_PURGE_TOKEN: ${{ secrets.CACHE_PURGE_TOKEN }}
       run: |
-        if [ -z "${{ secrets.CACHE_PURGE_TOKEN }}" ]; then
+        if [ -z "$CACHE_PURGE_TOKEN" ]; then
           echo "ℹ️  CACHE_PURGE_TOKEN not set — KV cache entries expire on their own TTL"
           exit 0
         fi
         curl -sf -X POST "https://jameskilby.co.uk/.purge?all=true" \
-          -H "X-Purge-Token: ${{ secrets.CACHE_PURGE_TOKEN }}" | jq -r '"🗑️  Purged \(.count // 0) KV entries"'
+          -H "X-Purge-Token: $CACHE_PURGE_TOKEN" | jq -r '"🗑️  Purged \(.count // 0) KV entries"'
 
     - name: Generate summary
       run: |
@@ -93,7 +95,7 @@ jobs:
 
     - name: Notify Slack on Success
       if: success()
-      uses: slackapi/slack-github-action@v4.1.0
+      uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
       with:
         webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
         webhook-type: incoming-webhook
@@ -139,7 +141,7 @@ jobs:
 
     - name: Notify Slack on Failure
       if: failure()
-      uses: slackapi/slack-github-action@v4.1.0
+      uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
       with:
         webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
         webhook-type: incoming-webhook

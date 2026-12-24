@@ -1,6 +1,6 @@
 # WordPress to Static Site Automation
 
-🚀 **Automated WordPress to Static Site Generator** with AI spell-checking, SEO optimisations, Brotli+Gzip compression, AVIF/WebP image conversion, and Cloudflare Pages deployment via GitHub Actions.
+🚀 **Automated WordPress to Static Site Generator** with AI spell-checking, SEO optimisations, AVIF/WebP image conversion, and Cloudflare Pages deployment via GitHub Actions.
 
 📚 **[Complete Documentation Hub →](docs/README.md)**
 
@@ -13,11 +13,10 @@ This repository contains a complete automation pipeline that:
 - ✅ **Applies AI spell-checking** via Ollama (non-blocking, incremental)
 - ✅ **Optimises images** to AVIF/WebP with `<picture>` elements and intelligent caching
 - ✅ **Transforms HTML in a single pass** — SEO fixes, `<picture>` conversion, performance hints, critical CSS inlining, and minification in one parse cycle per file
-- ✅ **Compresses assets** with Brotli (primary) + Gzip (fallback), pre-encoded at build time
 - ✅ **Generates extras** — per-post Open Graph images, `llms.txt`, Markdown export + JSON API, subsetted self-hosted fonts
 - ✅ **Validates content** — SEO, accessibility, JSON-LD, og:image, security headers, plus Playwright UI smoke tests
 - ✅ **Deploys to Cloudflare Pages** from a dedicated `site` branch, with a selective KV HTML cache purge after deploy
-- ✅ **Submits to IndexNow** after each deploy so crawlers see fresh content immediately
+- ✅ **Submits changed pages to IndexNow** after each deploy so crawlers see fresh content immediately
 
 ## 🏗️ Architecture
 
@@ -40,7 +39,7 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   ├── workflows/
 │   │   ├── deploy-static-site.yml         # Main build + deploy pipeline
 │   │   ├── force-full-deploy.yml          # Full (non-incremental) rebuild trigger
-│   │   ├── python-checks.yml              # pytest + ruff on scripts/ and tests/ changes
+│   │   ├── python-checks.yml              # pytest, ruff, ShellCheck, Worker tests on code changes
 │   │   ├── quality-checks.yml             # Lighthouse + live site formatting tests (post-deploy + daily)
 │   │   ├── crux-field-data.yml            # Scheduled Chrome UX Report field-data capture
 │   │   ├── wordpress-backup.yml           # WordPress backup (1st + 15th of month)
@@ -50,7 +49,7 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   └── CODEOWNERS                         # Auto-assign PR reviewers
 ├── scripts/                               # Python & shell automation
 │   ├── ci/                                # Long deploy-workflow step bodies (generate, images,
-│   │                                      #   compress, prepare, publish to site, KV purge)
+│   │                                      #   publish to site, wait for Pages, KV purge)
 │   ├── wp_to_static_generator.py          # Core WordPress → static converter (orchestrator;
 │   │                                      #   wires the collaborators below, one per page/build)
 │   │   ├── site_artifacts_builder.py      #   sitemap/RSS/robots.txt, search index, script injection
@@ -84,15 +83,14 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   ├── minify_html.py                     # HTML minification (used by transformer)
 │   ├── minify_js.py                       # JavaScript minification
 │   ├── internal_links.py                  # Contextual internal links for orphan posts
-│   ├── brotli_compress.py                 # Brotli + Gzip pre-encoding
 │   ├── generate_og_images.py              # Per-post Open Graph image generation
 │   ├── generate_favicon.py                # Favicons generated from the locked JK logo
 │   ├── generate_llms_txt.py               # llms.txt generation for AI crawlers
 │   ├── generate_soft404_artefacts.py      # Soft-404 detection artefacts
 │   ├── copy_standalone_pages.py           # Copies self-contained tools (e.g. /vmc-analyzer/) into the build
+│   ├── site_layout.py                     # Which built pages are not WordPress pages (tools, changelog, stats, 404)
 │   ├── stamp_worker_manifest.py           # Stamps Advanced Mode Worker manifest
 │   ├── subset_fonts.py                    # Subsets the six self-hosted fonts to used characters
-│   ├── rewrite_vendored_urls.py           # Rewrites stale vendored-CDN URLs
 │   ├── content_validator.py               # SEO, JSON-LD, accessibility, security
 │   ├── validate_html.py                   # HTML structural validation
 │   ├── validate_deployment.py             # Post-optimisation deployment checks
@@ -112,14 +110,16 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   ├── generate_stats_page.py             # Generates Plausible stats embed page
 │   ├── generate_build_report.py           # Build metrics reporting
 │   ├── build_stats.py                     # Shared Lighthouse/git stats helpers (changelog + stats page)
-│   ├── convert_to_staging.py              # Converts URLs for staging deployment
+│   ├── finalize_output.py                 # Last build step: IndexNow key, security.txt, relative URLs
+│   ├── convert_to_staging.py              # Absolute → root-relative URLs (used by finalize_output.py)
 │   ├── ollama_spell_checker.py            # AI spell checker (Ollama/Llama)
 │   ├── wp_spell_check_and_fix.py          # WordPress spell check + auto-fix
 │   ├── manage_build_cache.py              # Build cache management tool
-│   ├── cf_kv_client.py                    # Shared Cloudflare Workers KV helpers (purge scripts)
+│   ├── cf_kv_client.py                    # Shared Cloudflare Workers KV helpers
+│   ├── upload_search_index.py             # Search index → Workers KV (post-deploy)
 │   ├── purge_html_kv_cache.py             # Bulk-delete html:* entries from KV
 │   ├── purge_soft404_kv_cache.py          # Ad-hoc soft-404 KV purge
-│   ├── restore_seeded_urls.py             # Restore seeded URLs after build
+│   ├── restore_seeded_urls.py             # Seeded HTML back to absolute URLs before validation
 │   ├── fix_duplicate_resource_hints.py    # Deduplicate preconnect/prefetch hints
 │   ├── purge_static_cache.sh              # Cloudflare edge cache purge
 │   └── streamdeck-deploy.sh               # Stream Deck deployment trigger
@@ -185,7 +185,7 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 export WP_AUTH_TOKEN="your_wordpress_auth_token_here"
 
 # Using Make
-make build          # Full pipeline: generate + optimize + validate
+make build          # Full pipeline: validate-source → generate → optimize → validate → finalize
 make generate       # Generate only
 make help           # Show all targets
 
@@ -197,45 +197,23 @@ python3 scripts/wp_to_static_generator.py ./static-output
 
 ## 🔄 Build Pipeline
 
-The `deploy-static-site.yml` workflow runs the main build job, then a non-blocking spell-check job:
+Every build step is a Makefile target, and `deploy-static-site.yml` runs them in
+the same order as `make build`:
 
-| # | Step | Notes |
-|---|------|-------|
-| 1 | Validate environment variables | Fails fast on missing secrets |
-| 2 | Restore the published site + build caches | `public/` from the `site` branch; `actions/cache` for the incremental build cache + raw pre-transform HTML snapshot |
-| 3 | Install system + Python dependencies | `jq` + `bc` from apt if missing; `pip install -r requirements.txt` (Pillow encodes AVIF/WebP itself — no image CLIs) |
-| 4 | Validate CSP (Utterances, Plausible, Credly) | `test_csp.py` — fails build if the CSP would block them |
-| 5 | Validate `_redirects` size | Fails the build if it would exceed the Cloudflare Pages free-plan limit |
-| 6 | Validate WordPress source health | Pre-flight check before generation |
-| 7 | Generate static site | `wp_to_static_generator.py` — incremental (WP `modified_after`) or full build; HTML, assets, sitemap, search index |
-| 8 | Export to Markdown + Markdown API | `markdown_exporter.py`, `markdown_api.py` — `/markdown/` and `/api/` paths |
-| 9 | Generate llms.txt | `generate_llms_txt.py` |
-| 10 | Content quality validation | `content_validator.py` — non-blocking |
-| 11 | Optimise images | AVIF + WebP, 4 parallel workers (all cores on a full re-encode), BLAKE2b cache |
-| 12 | Optimise CSS | Remove unused selectors + minify |
-| 13 | Single-pass HTML transformer | `html_transformer.py` — SEO fixes, `<img>` → `<picture>`, performance hints, critical CSS inlining, and HTML minification in one parse cycle per file |
-| 14 | Internal links for orphan posts | `internal_links.py` — post-transform pass + verification |
-| 14a | Copy standalone pages | `copy_standalone_pages.py` — self-contained tools such as `/vmc-analyzer/` |
-| 15 | Soft-404 artefacts + worker stamp | `generate_soft404_artefacts.py`, `stamp_worker_manifest.py` |
-| 16 | Generate per-post Open Graph images | `generate_og_images.py` |
-| 17 | Subset fonts | `subset_fonts.py` — Anton, JetBrains Mono and Space Grotesk (six files) subset to the characters the site uses |
-| 18 | Rewrite stale vendored-CDN URLs | `rewrite_vendored_urls.py` |
-| 19 | Minify JavaScript | `minify_js.py` |
-| 20 | Brotli + Gzip compression | `.br` (primary) + `.gz` (fallback) for all text assets |
-| 21 | Interactive UI smoke tests | Playwright (`test_interactive_ui.py`) |
-| 22 | Validate HTML, deployment + SEO | `validate_html.py`, `validate_deployment.py`, `validate_seo.py` in parallel — Brotli integrity, AVIF/WebP presence, picture structure, sitemap not shrunk vs the previous build |
-| 23 | SEO drift check | `drift_baseline.py` — non-blocking; catches silent regressions on unattended auto-deploys |
-| 24 | Prepare output + changelog/stats | Copies to `public/`, generates changelog and stats pages, recompresses |
-| 25 | Commit and push to git | Build caches → main; `public/` → `site` branch (force-push), which triggers the Cloudflare Pages deploy |
-| 26 | Upload search index to Workers KV | `wrangler kv key put` |
-| 27 | Purge changed HTML from KV cache | Waits for the Pages deploy of the pushed commit, then wipes the changed `html:*` entries |
-| 28 | Purge static assets from Cloudflare | Edge cache purge via Cloudflare API |
-| 29 | Submit URLs to IndexNow | Runs after deployment so crawlers see fresh content (Google's sitemap-ping endpoint was retired in 2024 — IndexNow + Search Console now cover discovery) |
-| 30 | Report non-blocking step failures | Collects every `continue-on-error` step's outcome so a degraded-but-deployed build isn't silently green |
-| 31 | Trigger Lighthouse quality checks | Explicit `workflow_dispatch` of `quality-checks.yml` — a push with the default `GITHUB_TOKEN` can't trigger it itself (GitHub loop prevention) |
-| 32 | Notify Slack | Success or failure notification |
-| 33 | Clean up on failure | Removes `./static-output` if build failed |
-| — | AI spell check | Separate job after the build (`needs: build-and-deploy`), Ollama/Llama, `continue-on-error` — never blocks the deploy |
+| Stage | What happens |
+|-------|--------------|
+| 0. Restore | Previous site from the `site` branch, incremental build cache, raw pre-transform HTML snapshot |
+| 1. Pre-flight | CSP check · WordPress source health |
+| 2. Generate | WordPress → `./static-output` (incremental) · Markdown export, `/api/`, `llms.txt` |
+| 3. Optimise | Images → internal links → CSS → single-pass HTML transform → standalone/changelog/stats pages → OG images → path manifest + Worker → font subset → JS minify |
+| 4. Validate | Playwright UI smoke tests · HTML, deployment, SEO and content-leak checks · SEO drift |
+| 5. Finalize | IndexNow key, `security.txt`, relative URLs — the last write |
+| 6. Publish | Build caches → `main`; `public/` → `site` (Cloudflare Pages deploys it) |
+| 7. Post-deploy | Wait for Pages · search index → KV · KV and edge cache purge · IndexNow (changed pages) · Lighthouse · Slack |
+
+A separate, non-blocking job spell-checks recently changed posts afterwards.
+The step-by-step table, with what blocks a deploy and what doesn't, is in
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#build-and-deploy-workflow).
 
 ## ✨ Features
 
@@ -246,12 +224,6 @@ The `deploy-static-site.yml` workflow runs the main build job, then a non-blocki
 - `fetchpriority="high"` on the first `<main>`/`<article>` image (LCP candidate)
 - `loading="lazy"` + `decoding="async"` on all other images
 - Per-post Open Graph images generated at build time
-
-### 🗜️ Compression
-- **Brotli** (quality 11, `MODE_TEXT` for HTML/CSS/JS, `MODE_GENERIC` for JSON/SVG/XML)
-- **Gzip** fallback (level 9) for clients that don't support Brotli
-- Pre-encoded at build time — zero runtime CPU cost
-- Minimum 5% size reduction threshold before writing compressed file
 
 ### ⚡ Performance
 - Single-pass HTML transformer — one BeautifulSoup parse/serialise cycle per file instead of 5–6 separate passes

@@ -35,6 +35,7 @@ from convert_images_to_picture import ImageToPictureConverter
 from extract_critical_css import CriticalCSSExtractor
 from minify_html import minify_html
 from wordpress_cleanup import WordPressCleanup, strip_wp_sourceurl
+from site_layout import self_contained_pages
 
 
 class HTMLTransformer:
@@ -72,6 +73,11 @@ class HTMLTransformer:
         html_files = [f for f in html_files if not any(
             pattern in str(f) for pattern in ['feed/', 'sitemap']
         )]
+        # ...and the self-contained pages. Their seeded copies from the last
+        # deploy would otherwise be transformed here only to be overwritten
+        # by `make pages` / `make site-manifest` a few steps later.
+        skip = self_contained_pages(self.public_dir)
+        html_files = [f for f in html_files if f not in skip]
 
         if not html_files:
             print("⚠️  No HTML files found to transform")

@@ -150,16 +150,7 @@ These scripts run automatically as part of the `.github/workflows/deploy-static-
 
 ---
 
-### Compression & Validation
-
-#### `brotli_compress.py` ✅
-**Purpose:** Brotli pre-compression for static files
-**What it does:** Creates `.br` compressed versions of HTML, CSS, JS files
-**Usage:** `python3 scripts/brotli_compress.py`
-**Benefits:**
-- Cloudflare serves pre-compressed files
-- 20-30% better compression than gzip
-- Faster page loads
+### Validation
 
 #### `validate_html.py` ✅
 **Purpose:** Final HTML validation post-optimization
@@ -176,7 +167,7 @@ These scripts run automatically as part of the `.github/workflows/deploy-static-
 **What it does:** Validates all build artifacts before deployment
 **Usage:** `python3 scripts/validate_deployment.py <site-directory>`
 **Validates:**
-- Brotli compression integrity
+- `_redirects` under the Cloudflare Pages 100-rule limit
 - Image format variants (AVIF/WebP)
 - Picture element structure
 - Minification success
@@ -225,33 +216,32 @@ These scripts run automatically as part of the `.github/workflows/deploy-static-
 
 ### URL & Metadata
 
-#### `convert_to_staging.py` ✅
-**Purpose:** Convert absolute to relative URLs
-**What it does:** Replaces absolute URLs with relative URLs for staging environments
-**Usage:** `python3 scripts/convert_to_staging.py`
-**Use case:** Testing on staging domain without breaking links
+#### `finalize_output.py` ✅
+**Purpose:** The last write to the build before publishing (`make finalize`)
+**What it does:** Writes the IndexNow key file and `security.txt`, then rewrites absolute `https://jameskilby.co.uk/` URLs to root-relative ones (`convert_to_staging.py`), keeping canonical, Open Graph and JSON-LD URLs absolute
+**Usage:** `python3 scripts/finalize_output.py ./static-output`
 
 #### `generate_changelog.py` ✅
-**Purpose:** Generate changelog page
-**What it does:** Creates a changelog page with deployment statistics
-**Usage:** `python3 scripts/generate_changelog.py`
-**Output:** Generates `/changelog/` page with build history
+**Purpose:** Generate the `/changelog/` page (`make pages`)
+**What it does:** Deployment statistics, recent commits and Lighthouse history. The history is read from the previously published site (`--previous`), so a full rebuild doesn't reset it
+**Usage:** `python3 scripts/generate_changelog.py ./static-output --previous ./public`
 
 #### `generate_stats_page.py` ✅
-**Purpose:** Generate stats page with Plausible embed
-**What it does:** Creates a statistics page with embedded Plausible Analytics dashboard
-**Usage:** `PLAUSIBLE_SHARE_LINK=<token> python3 scripts/generate_stats_page.py`
-**Output:** Generates `/stats/` page with analytics iframe
+**Purpose:** Generate the `/stats/` page with the Plausible embed (`make pages`)
+**Usage:** `PLAUSIBLE_SHARE_LINK=<token> python3 scripts/generate_stats_page.py ./static-output`
 
 ---
 
 ### SEO & Search
 
 #### `submit_indexnow.py` ✅
-**Purpose:** Submit URLs to IndexNow (Bing/Yandex)
-**What it does:** Submits changed URLs to search engines via IndexNow API
-**Usage:** `INDEXNOW_KEY=<key> python3 scripts/submit_indexnow.py`
-**Benefits:** Faster search engine indexing of new/updated content
+**Purpose:** Submit pages to IndexNow (Bing/Yandex)
+**What it does:** The deploy passes `--only` with the HTML files that changed in the published commit; without it every indexable page is submitted. Noindex pages and the 404 body are never submitted
+**Usage:** `python3 scripts/submit_indexnow.py public [--only changed-html.txt]`
+
+#### `upload_search_index.py` ✅
+**Purpose:** Upload `search-index.json` to the `SEARCH_INDEX` KV namespace (post-deploy)
+**Usage:** `CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… KV_SEARCH_INDEX_ID=… python3 scripts/upload_search_index.py public/search-index.json`
 
 ---
 
@@ -367,10 +357,12 @@ These scripts are for manual use during development or debugging.
 The order the ✅ CI/CD scripts run in, and which steps are blocking, is in
 [docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md#build-and-deploy-workflow). In short:
 CSP and WordPress pre-flight checks → generate → Markdown/`llms.txt` →
-images → CSS → single-pass HTML transform (`html_transformer.py`, which runs
-the SEO, `<picture>`, performance, critical-CSS and minify passes) → extras →
-Brotli/Gzip → validation → publish to the `site` branch → KV/CDN purge and
-IndexNow.
+images → internal links → CSS → single-pass HTML transform
+(`html_transformer.py`, which runs the SEO, `<picture>`, performance,
+critical-CSS and minify passes) → standalone/changelog/stats pages → OG images
+→ path manifest + Worker → fonts → JS → validation → finalize
+(`finalize_output.py`) → publish to the `site` branch → KV/CDN purge and
+IndexNow. Each step is a Makefile target; `make help` lists them.
 
 ## Common Tasks
 

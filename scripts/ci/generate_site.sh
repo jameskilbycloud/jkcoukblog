@@ -14,6 +14,12 @@ if [ ! -f "scripts/wp_to_static_generator.py" ]; then
   exit 1
 fi
 
+# The self-hosted runner keeps its workspace between runs. A cancelled or
+# killed run can leave ./static-output behind (the failure cleanup never
+# ran), and seeding with rsync on top of it would carry its files into this
+# build. Always start from nothing.
+rm -rf ./static-output
+
 # Incremental build: if a previous build cache exists, seed ./static-output/
 # from public/ so unchanged posts stay in place, then let the generator
 # fetch only posts modified since the last run (WP REST API modified_after).
@@ -22,7 +28,8 @@ fi
 if [ -f ".build-cache.json" ] && [ -d "public" ]; then
   echo "⚡ Incremental build cache found — seeding static-output from previous build..."
   mkdir -p ./static-output
-  # Copy all files except Brotli/Gzip variants (regenerated after post-processing)
+  # .br/.gz: sidecars from builds before pre-compression was dropped
+  # (Cloudflare Pages never served them); don't carry them forward.
   rsync -a --exclude='*.br' --exclude='*.gz' public/ ./static-output/
   SEEDED_FILES=$(find ./static-output -type f | wc -l | xargs)
   LAST_BUILD=$(python3 -c "import json; d=json.load(open('.build-cache.json')); print(d.get('last_build_time','unknown'))" 2>/dev/null || echo "unknown")
@@ -47,7 +54,7 @@ if [ -f ".build-cache.json" ] && [ -d "public" ]; then
   fi
   echo ""
   # Restore absolute URLs in seeded HTML so the HTML validator sees the same
-  # URL format as a full build (convert_to_staging.py runs AFTER validation,
+  # URL format as a full build (finalize_output.py runs AFTER validation,
   # converting absolute → relative; seeded files already have relative URLs).
   # Without this, old posts linking to deleted tags (e.g. /tag/storage/) would
   # fail link validation when seeded — but pass in a full build (absolute URLs
