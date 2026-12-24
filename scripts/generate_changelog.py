@@ -166,40 +166,41 @@ def get_recent_changes():
     # Look back far enough that the 30 shown survive filtering out the
     # pipeline commits (Lighthouse alone records one most days).
     result = subprocess.run([
-        'git', 'log', '--pretty=format:%H|%ci|%s|%b', '-200'
+        'git', 'log', f'--pretty=format:{GIT_LOG_FORMAT}', '-200'
     ], capture_output=True, text=True)
-    
+
     if result.returncode != 0:
         return []
-    
+
     changes = []
-    for line in result.stdout.strip().split('\n'):
-        if not line:
+    for commit_hash, date, subject, body in parse_git_log(result.stdout):
+        if is_pipeline_commit(subject):
             continue
-            
-        parts = line.split('|', 3)
-        if len(parts) >= 3:
-            commit_hash, date, subject = parts[0], parts[1], parts[2]
-            body = parts[3] if len(parts) > 3 else ''
-            
-            if is_pipeline_commit(subject):
-                continue
-            
-            # Parse date
-            commit_date = datetime.fromisoformat(date.split()[0])
-            
-            # Categorize the commit
-            category = categorize_commit(subject, body)
-            
-            changes.append({
-                'hash': commit_hash[:7],
-                'date': commit_date.strftime('%Y-%m-%d'),
-                'subject': subject,
-                'body': body,
-                'category': category
-            })
-    
+
+        changes.append({
+            'hash': commit_hash[:7],
+            'date': datetime.fromisoformat(date.split()[0]).strftime('%Y-%m-%d'),
+            'subject': subject,
+            'body': body,
+            'category': categorize_commit(subject, body),
+        })
+
     return changes
+
+
+# Unit separator between fields, record separator after each commit: commit
+# bodies span lines and can contain any printable character (a body line with
+# a '|' used to be parsed as a commit with an empty date and crash the build).
+GIT_LOG_FORMAT = '%H%x1f%ci%x1f%s%x1f%b%x1e'
+
+
+def parse_git_log(output):
+    """(hash, date, subject, body) for each record GIT_LOG_FORMAT produced."""
+    for record in output.split('\x1e'):
+        fields = record.strip('\n').split('\x1f')
+        if len(fields) == 4 and fields[0]:
+            yield fields[0], fields[1], fields[2], fields[3].strip()
+
 
 def generate_changelog_html(lighthouse_scores, git_stats, changes):
     """Generate the changelog HTML page"""
