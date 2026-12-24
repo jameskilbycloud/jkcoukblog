@@ -42,13 +42,9 @@ LEGACY_REDIRECT_MARKER_END = "# --- END legacy-permalink redirects (generated) -
 YEAR_MONTH_SLUG_RE = re.compile(r"^/(\d{4})/(\d{2})/([^/]+)/?$")
 
 
-# Pages the deploy workflow writes into public/ AFTER this manifest is built
-# ("Generate changelog, stats, and recompress" step). Incremental builds hid
-# the gap — they seed from the previous site, which already has them — but
-# every full build (config/generator change, force-full-deploy, the Sunday
-# run) shipped a manifest without them, and the Worker's soft-404 guard
-# served /stats/ and /changelog/ as 404s until the next incremental deploy.
-LATE_GENERATED_PATHS = ("/changelog", "/stats")
+# HTML files that are not content: the 404 body is served by the Worker for
+# unknown paths, so listing it would make /404 a "known" page served with 200.
+NON_CONTENT_HTML = frozenset({"404.html"})
 
 
 def collect_content_paths(public_dir: Path) -> list[str]:
@@ -56,10 +52,16 @@ def collect_content_paths(public_dir: Path) -> list[str]:
 
     Normalised form: no trailing slash except '/'. Includes both '/foo' and
     '/foo/' semantics at lookup time (see isKnownContentPath in the Worker).
+
+    Runs after every page is on disk — `make pages` (standalone tools,
+    /changelog/, /stats/) comes before `make site-manifest`, an order
+    tests/test_pipeline_order.py enforces — so it only needs to read the tree.
     """
-    paths: set[str] = set(LATE_GENERATED_PATHS)
+    paths: set[str] = set()
     for html in public_dir.rglob("*.html"):
         rel = html.relative_to(public_dir)
+        if rel.as_posix() in NON_CONTENT_HTML:
+            continue
         if rel.name == "index.html":
             if rel.parent == Path("."):
                 paths.add("/")

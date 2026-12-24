@@ -155,3 +155,22 @@ class TestHoistHeadMetas:
         soup = self._soup('<style>a{}</style><meta charset="utf-8">')
         assert HTMLTransformer._hoist_head_metas(soup) is True
         assert self._leading(soup, 1) == ['<meta charset="utf-8"/>']
+
+
+def test_self_contained_pages_are_left_alone(tmp_path):
+    """Seeded copies of pages written later (standalone tools, changelog,
+    stats, 404) must not be transformed only to be overwritten."""
+    from html_transformer import HTMLTransformer
+    from site_layout import STANDALONE_SRC as SRC, self_contained_pages
+
+    for rel in ('404.html', 'changelog/index.html', 'stats/index.html'):
+        assert tmp_path / rel in self_contained_pages(tmp_path)
+    for tool in SRC.rglob('*.html'):
+        assert tmp_path / tool.relative_to(SRC) in self_contained_pages(tmp_path)
+
+    original = '<html><head><title>t</title></head><body>  <p>x</p>  </body></html>'
+    page = tmp_path / 'changelog' / 'index.html'
+    page.parent.mkdir()
+    page.write_text(original)
+    HTMLTransformer(public_dir=tmp_path, skip_images=True).process_all_files()
+    assert page.read_text() == original

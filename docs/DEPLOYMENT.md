@@ -4,10 +4,12 @@ How the site gets from WordPress to `jameskilby.co.uk`: the build-and-deploy
 workflow, where the built site lives, the Cloudflare Worker in front of it, and
 how to roll back. The workflow file itself
 (`.github/workflows/deploy-static-site.yml`) is the source of truth — every
-step carries a comment explaining why it exists. The six longest step bodies
-live in `scripts/ci/` (`generate_site.sh`, `optimize_images.sh`, `compress.sh`,
-`prepare_output.sh`, `publish_site.sh`, `kv_purge.sh`); the workflow snapshots
-that directory right after checkout and runs them from the snapshot.
+step carries a comment explaining why it exists. Every build step is a
+**Makefile target** (`make derived`, `make optimize-css`, …), so `make build`
+runs the same commands in the same order locally; the order is pinned by
+`tests/test_pipeline_order.py`. The longer step bodies live in `scripts/ci/`
+(`generate_site.sh`, `optimize_images.sh`, `publish_site.sh`,
+`wait_for_pages_deploy.sh`, `kv_purge.sh`).
 
 ## Table of Contents
 - [Overview](#overview)
@@ -74,14 +76,19 @@ it (`needs: build-and-deploy`, so it doesn't compete for the runner) and is
 
 | Stage | Steps | Blocking? |
 |-------|-------|-----------|
-| Set up | Validate secrets (only `WP_AUTH_TOKEN` is required) · checkout · **restore `public/` from the `site` branch** · restore the incremental build cache and raw HTML snapshot (Actions cache) · install `jq` + `bc` (apt only if missing) · install Python deps (skipped when `requirements.txt` is unchanged) | Yes |
-| Pre-flight | CSP check (`test_csp.py` — Utterances, Plausible, Credly) · `_redirects` under the Pages free-plan limit · WordPress source health (`validate_wordpress_source.py`) | Yes |
-| Generate | `wp_to_static_generator.py` into `./static-output`, seeded from the restored `public/` so only posts modified since the last build are re-fetched · save raw snapshot | Yes |
-| Extras | Markdown export + `/api/` JSON · `llms.txt` · content quality report (`content_validator.py`) | Content report is non-blocking |
-| Optimise | Images to AVIF/WebP (`optimize_images.py`, cached) · CSS unused-rule removal + minify · single-pass HTML transformer (`html_transformer.py`: SEO fixes, `<picture>`, perf hints, critical CSS, minify) · internal links for orphan posts · standalone pages (`copy_standalone_pages.py`) · soft-404 artefacts + Worker stamp · per-post OG images · font subset (six self-hosted files) · vendored-URL rewrite · JS minify · Brotli + Gzip | Soft-404/Worker stamp and vendored-URL rewrite block; images block only on a step timeout (an encoder error is logged and the deploy continues); the rest are non-blocking — a failed pass ships that file unoptimised and is listed by "Report non-blocking step failures" |
-| Validate | Playwright UI smoke tests · `validate_html.py`, `validate_deployment.py`, `validate_seo.py` in parallel (sitemap compared with the previous build's) · SEO drift check | Validators yes; Playwright blocks on a failed UI test (not on browser setup problems); drift is non-blocking |
-| Publish | Move `static-output` → `public/`, write `security.txt`, convert to relative URLs · changelog + stats pages, recompress · **commit build caches to `main` (if changed) and force-push `public/` to `site`** · save the incremental build cache (only after a successful publish, so a failed run never marks unpublished posts as built) | Yes, except changelog/stats |
-| Post-deploy | Search index → Workers KV · wait for the Pages deployment of the pushed `site` commit, then purge the changed pages from the KV HTML cache (purge-all above 30 pages) · purge changed static assets from the CDN · IndexNow · report non-blocking failures · dispatch `quality-checks.yml` · Slack | Non-blocking |
+| 0. Restore | Check secrets (only `WP_AUTH_TOKEN` is required) · checkout · **restore `public/` from the `site` branch** · restore the incremental build cache and raw HTML snapshot (Actions cache) · install `jq`/`bc`/`make`/`rsync` (apt only if missing) · install Python deps (skipped when `requirements.txt` is unchanged) | Yes |
+| 1. Pre-flight | `make test-csp` (Utterances, Plausible, Credly) · `make validate-source` (WordPress source health) | Yes |
+| 2. Generate | `scripts/ci/generate_site.sh`: `wp_to_static_generator.py` into a fresh `./static-output`, seeded from the restored `public/` so only posts modified since the last build are re-fetched · save raw snapshot · `make derived` (markdown, `/api/`, `llms.txt`) · content quality report | Content report is non-blocking |
+| 3. Optimise | In this order (the Makefile's `optimize` target explains each dependency): images → AVIF/WebP · internal links for orphan posts (before CSS pruning, which must see the class they add) · CSS unused-rule removal + minify · single-pass HTML transformer · standalone tools, `/changelog/`, `/stats/` · per-post OG images · path manifest + 404 + stamped `_worker.js` · font subset · JS minify | Path manifest/Worker blocks; the rest are non-blocking — a failed pass ships that file unoptimised and is listed by "Report non-blocking step failures" |
+| 4. Validate | Playwright UI smoke tests · `validate-html`, `validate-deployment` (incl. `_redirects` under the Pages 100-rule limit), `validate-seo` (sitemap compared with the previous build's), `validate-leaks` in parallel · SEO drift check | Validators yes; Playwright blocks on a failed UI test (not on browser setup problems); drift is non-blocking |
+| 5. Finalize | `make finalize`: IndexNow key file, `security.txt`, absolute → relative URLs. The last write to the site; runs after validation because the validators expect the absolute URLs a fresh build produces | Yes |
+| 6. Publish | Move `static-output` → `public/` · **commit build caches to `main` (if changed) and force-push `public/` to `site`** · save the incremental build cache (only after a successful publish, so a failed run never marks unpublished posts as built) | Yes |
+| 7. Post-deploy | Wait for the Pages deployment of the pushed `site` commit · search index → Workers KV · purge the changed pages from the KV HTML cache (purge-all above 30 pages) · purge changed static assets from the CDN · submit changed pages to IndexNow · report non-blocking failures · dispatch `quality-checks.yml` · Slack | Non-blocking; skipped when Pages reports the deployment failed |
+
+There is no pre-compression stage. Cloudflare compresses responses at the edge
+and Pages never serves `.br`/`.gz` sidecars in their place. The build used to
+write them anyway, and they were only reachable as separate downloads (including
+`/_worker.js.br`, the Worker's source).
 
 Changed pages are found by diffing the new `site` commit against the one the
 build started from, so an incremental build with one edited post purges only
@@ -108,7 +115,7 @@ full rebuild.
 ## Cloudflare Pages Advanced Mode Worker
 
 **Source:** `_worker.template.js`. The build stamps it into `public/_worker.js`
-("Generate soft-404 artefacts and stamp Advanced Mode Worker"). When
+(`make site-manifest`, "Path manifest, 404 page and Advanced Mode Worker"). When
 `_worker.js` exists, Pages runs it for every request.
 
 | Feature | Detail |

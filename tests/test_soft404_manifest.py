@@ -1,11 +1,24 @@
-from generate_soft404_artefacts import LATE_GENERATED_PATHS, collect_content_paths
+from generate_soft404_artefacts import collect_content_paths
 
 
-def test_late_generated_pages_in_manifest_on_a_full_build(tmp_path):
-    # A full build: no seeded stats/changelog in the output yet.
-    (tmp_path / 'index.html').write_text('<html></html>')
-    (tmp_path / 'lab').mkdir()
-    (tmp_path / 'lab' / 'index.html').write_text('<html></html>')
-    paths = collect_content_paths(tmp_path)
-    assert {'/', '/lab', '/stats', '/changelog'} <= set(paths)
-    assert set(LATE_GENERATED_PATHS) == {'/stats', '/changelog'}
+def _page(root, rel):
+    f = root / rel
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text('<html></html>')
+
+
+def test_manifest_lists_every_page_on_disk(tmp_path):
+    # make pages runs before make site-manifest, so changelog/stats are on
+    # disk by the time the manifest is built, even on a full build.
+    for rel in ('index.html', 'lab/index.html', 'stats/index.html',
+                'changelog/index.html'):
+        _page(tmp_path, rel)
+    assert collect_content_paths(tmp_path) == ['/', '/changelog', '/lab', '/stats']
+
+
+def test_404_body_is_not_a_content_path(tmp_path):
+    # Seeded from the previous build, 404.html is on disk when the manifest
+    # is built; listing it would make the Worker serve /404 with a 200.
+    _page(tmp_path, 'index.html')
+    _page(tmp_path, '404.html')
+    assert collect_content_paths(tmp_path) == ['/']

@@ -58,8 +58,8 @@ make optimize-html     # <picture> markup, via the single-pass transformer
 Options: `--quality` (default 85), `--workers` (default 4), `--skip-html`,
 `--force`, `--json-output`, `--cache-dir`. Run `python3 scripts/optimize_images.py --help`.
 
-Requirements: `pip install -r requirements-images.txt` (Pillow, which encodes
-AVIF natively). The script exits if Pillow can't encode AVIF.
+Requirements: `pip install -r requirements.txt` (its Pillow encodes AVIF
+natively). The script exits if Pillow can't encode AVIF.
 
 ## Troubleshooting
 
@@ -73,8 +73,8 @@ old one is still served, it's the CDN/KV cache: see "Site shows old content" in
 [DEPLOYMENT.md](DEPLOYMENT.md#troubleshooting).
 
 **`ERROR: Required packages not installed`** or **`can't encode AVIF`** —
-`pip install -r requirements-images.txt` (a PyPI Pillow wheel).
+`pip install -r requirements.txt` (a PyPI Pillow wheel).
 
 ## Related Documentation
-- [OPTIMIZATION.md](OPTIMIZATION.md) — compression, CSS and JS
+- [OPTIMIZATION.md](OPTIMIZATION.md) — CSS, JS, critical CSS and compression
 - [DEPLOYMENT.md](DEPLOYMENT.md) — where this sits in the pipeline

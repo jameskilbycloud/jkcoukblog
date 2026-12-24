@@ -143,8 +143,9 @@ wordpress.jameskilby.cloud         (Self-Hosted Runner)       (public/ only)    
 2. **HTML Processing**: Download pages → BeautifulSoup parsing → URL replacement → Asset extraction
 3. **Asset Management**: Concurrent downloads of CSS, JS, images, fonts
 4. **Transformations**: Embed processing, WordPress cleanup, analytics injection
-5. **Optimization**: AVIF/WebP, CSS, single-pass HTML transform, Brotli/Gzip, URL conversion
-6. **Deployment**: force-push `public/` to the `site` branch → Cloudflare Pages auto-deploy (see [DEPLOYMENT.md](DEPLOYMENT.md))
+5. **Optimization**: AVIF/WebP, internal links, CSS, single-pass HTML transform, self-contained pages, OG images, Worker manifest, fonts, JS
+6. **Validation + finalize**: validators on the absolute-URL build, then IndexNow key, `security.txt` and relative URLs
+7. **Deployment**: force-push `public/` to the `site` branch → Cloudflare Pages auto-deploy (see [DEPLOYMENT.md](DEPLOYMENT.md))
 
 ---
 

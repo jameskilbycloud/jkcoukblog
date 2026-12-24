@@ -30,8 +30,10 @@ on:
         default: ''
         type: string
   schedule:
-    # Run daily at 3 AM UTC to track performance trends
-    - cron: '0 3 * * *'
+    # Daily trend point. 05:00, not 03:00: the weekly full rebuild starts at
+    # 03:00 on Sundays and purges the KV cache, and measuring mid-rebuild
+    # recorded cold-cache outliers. Each deploy also dispatches this run.
+    - cron: '0 5 * * *'
 
 jobs:
   lighthouse:
@@ -45,19 +47,11 @@ jobs:
       contents: write
     if: |
       github.event_name == 'schedule' ||
-      github.event_name == 'push' ||
-      github.event_name == 'pull_request' ||
       (github.event_name == 'workflow_dispatch' && github.event.inputs.run_lighthouse == 'true')
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Wait for deployment
-        if: github.event_name == 'push'
-        run: |
-          echo "⏳ Waiting 2 minutes for Cloudflare Pages to deploy..."
-          sleep 120
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Check if config files exist
         id: check_configs
@@ -84,7 +78,7 @@ jobs:
       # blocking the main thread on lower-powered devices.
       - name: Run Lighthouse CI — DESKTOP (with configs)
         if: steps.check_configs.outputs.budget_exists == 'true' && steps.check_configs.outputs.config_exists == 'true'
-        uses: treosh/lighthouse-ci-action@v13
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # v13
         with:
           urls: |
             https://jameskilby.co.uk
@@ -101,7 +95,7 @@ jobs:
           steps.check_configs.outputs.config_exists == 'true' &&
           hashFiles('.github/lighthouse/budget-mobile.json') != '' &&
           hashFiles('.github/lighthouse/lighthouse-config-mobile.json') != ''
-        uses: treosh/lighthouse-ci-action@v13
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # v13
         with:
           urls: |
             https://jameskilby.co.uk
@@ -114,7 +108,7 @@ jobs:
 
       - name: Run Lighthouse CI (without configs — fallback)
         if: steps.check_configs.outputs.budget_exists == 'false' || steps.check_configs.outputs.config_exists == 'false'
-        uses: treosh/lighthouse-ci-action@v13
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # v13
         with:
           urls: |
             https://jameskilby.co.uk
@@ -306,7 +300,7 @@ jobs:
         # scheduled ones, and those posted nothing at all. Every run reports
         # now, including the deploy pipeline's explicit dispatch.
         if: always() && steps.lighthouse_results.outputs.has_results == 'true'
-        uses: slackapi/slack-github-action@v4.1.0
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
           webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
           webhook-type: incoming-webhook
@@ -394,7 +388,7 @@ jobs:
 
       - name: Notify Slack with daily metrics
         if: github.event_name == 'schedule' && steps.lighthouse_results.outputs.has_results == 'true'
-        uses: slackapi/slack-github-action@v4.1.0
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
           webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
           webhook-type: incoming-webhook
@@ -456,16 +450,14 @@ jobs:
     timeout-minutes: 15
     if: |
       github.event_name == 'schedule' ||
-      github.event_name == 'push' ||
-      github.event_name == 'pull_request' ||
       (github.event_name == 'workflow_dispatch' && github.event.inputs.run_formatting == 'true')
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
     - name: Setup Python
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: '3.11'
         cache: 'pip'
@@ -479,14 +471,13 @@ jobs:
 
     - name: Determine test URL
       id: url
+      env:
+        # Via env, not ${{ }} in the script: test_post is free text.
+        TEST_URL: ${{ github.event.inputs.test_url }}
+        TEST_POST: ${{ github.event.inputs.test_post }}
       run: |
-        # Use input URL if provided, otherwise default to production
-        if [ -n "${{ github.event.inputs.test_url }}" ]; then
-          echo "url=${{ github.event.inputs.test_url }}" >> $GITHUB_OUTPUT
-        else
-          echo "url=https://jameskilby.co.uk" >> $GITHUB_OUTPUT
-        fi
-        echo "test_post=${{ github.event.inputs.test_post }}" >> $GITHUB_OUTPUT
+        echo "url=${TEST_URL:-https://jameskilby.co.uk}" >> "$GITHUB_OUTPUT"
+        echo "test_post=${TEST_POST//$'\n'/}" >> "$GITHUB_OUTPUT"
 
     - name: Test live site (main URL)
       id: test_main
@@ -524,14 +515,16 @@ jobs:
     - name: Test post page (if specified)
       id: test_post
       if: steps.url.outputs.test_post != ''
+      env:
+        TEST_POST: ${{ steps.url.outputs.test_post }}
       run: |
-        echo "🚀 Testing post page: ${{ steps.url.outputs.test_post }}..."
+        echo "🚀 Testing post page: $TEST_POST..."
 
         # Run the test and capture output. See test_main for the rationale on
         # `|| TEST_EXIT_CODE=$?` — keeps `set -e` from skipping the cat below.
         OUTPUT_FILE="test_output_post.txt"
         TEST_EXIT_CODE=0
-        python3 scripts/test_live_site_formatting.py --url "${{ steps.url.outputs.test_post }}" > "$OUTPUT_FILE" 2>&1 || TEST_EXIT_CODE=$?
+        python3 scripts/test_live_site_formatting.py --url "$TEST_POST" > "$OUTPUT_FILE" 2>&1 || TEST_EXIT_CODE=$?
 
         # Save output for later use
         cat "$OUTPUT_FILE"
@@ -549,6 +542,10 @@ jobs:
 
     - name: Create GitHub Step Summary
       if: always()
+      env:
+        TEST_POST: ${{ steps.url.outputs.test_post }}
+        MAIN_EXIT: ${{ steps.test_main.outputs.EXIT_CODE || 1 }}
+        POST_EXIT: ${{ steps.test_post.outputs.EXIT_CODE || 1 }}
       run: |
         echo "# 🧪 Live Site Formatting Test Results" >> $GITHUB_STEP_SUMMARY
         echo "" >> $GITHUB_STEP_SUMMARY
@@ -561,23 +558,23 @@ jobs:
         echo "- **Errors:** ${{ steps.test_main.outputs.ERRORS }}" >> $GITHUB_STEP_SUMMARY
         echo "- **Warnings:** ${{ steps.test_main.outputs.WARNINGS }}" >> $GITHUB_STEP_SUMMARY
 
-        if [ "${{ steps.test_main.outputs.EXIT_CODE }}" -eq 0 ]; then
+        if [ "$MAIN_EXIT" -eq 0 ]; then
           echo "- **Status:** ✅ All tests passed" >> $GITHUB_STEP_SUMMARY
         else
           echo "- **Status:** ❌ Some tests failed" >> $GITHUB_STEP_SUMMARY
         fi
 
         # Post page results (if tested)
-        if [ -n "${{ steps.url.outputs.test_post }}" ]; then
+        if [ -n "$TEST_POST" ]; then
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "## 📄 Post Page Test" >> $GITHUB_STEP_SUMMARY
-          echo "**URL:** ${{ steps.url.outputs.test_post }}" >> $GITHUB_STEP_SUMMARY
+          echo "**URL:** $TEST_POST" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "- **Tests Passed:** ${{ steps.test_post.outputs.PASSED }}" >> $GITHUB_STEP_SUMMARY
           echo "- **Errors:** ${{ steps.test_post.outputs.ERRORS }}" >> $GITHUB_STEP_SUMMARY
           echo "- **Warnings:** ${{ steps.test_post.outputs.WARNINGS }}" >> $GITHUB_STEP_SUMMARY
 
-          if [ "${{ steps.test_post.outputs.EXIT_CODE }}" -eq 0 ]; then
+          if [ "$POST_EXIT" -eq 0 ]; then
             echo "- **Status:** ✅ All tests passed" >> $GITHUB_STEP_SUMMARY
           else
             echo "- **Status:** ❌ Some tests failed" >> $GITHUB_STEP_SUMMARY
@@ -592,6 +589,9 @@ jobs:
       if: always()
       env:
         SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        TEST_POST: ${{ steps.url.outputs.test_post }}
+        MAIN_ERRORS: ${{ steps.test_main.outputs.ERRORS || 0 }}
+        MAIN_WARNINGS: ${{ steps.test_main.outputs.WARNINGS || 0 }}
       run: |
         # Check if Slack webhook is configured
         if [ -z "$SLACK_WEBHOOK_URL" ]; then
@@ -614,16 +614,16 @@ jobs:
 
         # Build error/warning list
         ERROR_LIST=""
-        if [ "${{ steps.test_main.outputs.ERRORS }}" -gt 0 ]; then
+        if [ "$MAIN_ERRORS" -gt 0 ]; then
           ERROR_LIST="${ERROR_LIST}• ${{ steps.test_main.outputs.ERRORS }} error(s) found\n"
         fi
-        if [ "${{ steps.test_main.outputs.WARNINGS }}" -gt 0 ]; then
+        if [ "$MAIN_WARNINGS" -gt 0 ]; then
           ERROR_LIST="${ERROR_LIST}• ${{ steps.test_main.outputs.WARNINGS }} warning(s) found\n"
         fi
 
         # Add post page results if tested
         POST_SECTION=""
-        if [ -n "${{ steps.url.outputs.test_post }}" ]; then
+        if [ -n "$TEST_POST" ]; then
           POST_STATUS="${{ steps.test_post.outputs.EXIT_CODE }}"
           if [ "$POST_STATUS" -eq 0 ]; then
             POST_ICON="✅"
@@ -637,7 +637,7 @@ jobs:
             \"type\": \"section\",
             \"text\": {
               \"type\": \"mrkdwn\",
-              \"text\": \"*📄 Post Page Test:* $POST_ICON\n${{ steps.url.outputs.test_post }}\n• Tests: ${{ steps.test_post.outputs.PASSED }}\n• Errors: ${{ steps.test_post.outputs.ERRORS }}\n• Warnings: ${{ steps.test_post.outputs.WARNINGS }}\"
+              \"text\": \"*📄 Post Page Test:* $POST_ICON\n$TEST_POST\n• Tests: ${{ steps.test_post.outputs.PASSED }}\n• Errors: ${{ steps.test_post.outputs.ERRORS }}\n• Warnings: ${{ steps.test_post.outputs.WARNINGS }}\"
             }
           }"
         fi

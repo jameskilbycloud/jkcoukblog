@@ -1,9 +1,11 @@
 # WordPress to Static Site — Build Pipeline
-# Usage: make build       (full pipeline)
-#        make generate    (generate only)
-#        make optimize    (optimize only)
-#        make validate    (all validation)
-#        make help        (show targets)
+#
+# The pipeline is defined here once. .github/workflows/deploy-static-site.yml
+# calls these targets step by step, so a local `make build` runs the same
+# commands, with the same arguments, in the same order as a deploy.
+#
+#   make build       full pipeline (validate-source → generate → optimize → validate → finalize)
+#   make help        list targets
 
 SHELL := /bin/bash
 STATIC_DIR ?= ./static-output
@@ -11,24 +13,30 @@ STATIC_DIR ?= ./static-output
 # static-output too and only moves it to public/ at publish time; public/ is
 # gitignored (the published site lives on the site branch — see fetch-site).
 OUTPUT_DIR ?= $(STATIC_DIR)
+# The previously published site (CI restores it from the site branch; locally
+# `make fetch-site`). Optional: read for the sitemap-shrink check and the
+# Lighthouse history, never written.
+PREVIOUS_DIR ?= ./public
 WORKERS ?= 4
 
-.PHONY: help build generate optimize validate validate-source test-csp \
-        spell-check deploy-local clean install install-dev purge-kv-cache \
-        purge-kv-cache-dry-run crux drift drift-snapshot fetch-site lint test \
-        validate-content validate-html validate-deployment validate-leaks optimize-images \
-        optimize-css optimize-html internal-links minify-js compress \
-        indexnow changelog stats
+.PHONY: help build install install-dev \
+        generate generate-site derived \
+        optimize optimize-images internal-links optimize-css optimize-html \
+        pages og-images site-manifest subset-fonts minify-js \
+        validate validate-source test-csp validate-content validate-html \
+        validate-deployment validate-seo validate-leaks drift drift-snapshot \
+        finalize lint test indexnow crux spell-check fetch-site deploy-local \
+        purge-kv-cache purge-kv-cache-dry-run clean
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
-		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
+		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-22s\033[0m %s\n", $$1, $$2}'
 
 # ─── Full Pipeline ────────────────────────────────────────────────
 
-build: validate-source generate optimize validate ## Full build pipeline (generate + optimize + validate)
+build: validate-source generate optimize validate finalize ## Full build pipeline
 	@echo ""
-	@echo "✅ Full build complete!"
+	@echo "✅ Full build complete: $(OUTPUT_DIR) is ready to publish"
 
 # ─── Installation ─────────────────────────────────────────────────
 
@@ -38,95 +46,119 @@ install: ## Install Python dependencies
 install-dev: ## Install all dependencies (including CI/dev tools)
 	pip install -r requirements.txt -r requirements-dev.txt
 
-# ─── Generation ───────────────────────────────────────────────────
+# ─── 1. Generation ────────────────────────────────────────────────
 
-generate: ## Generate static site from WordPress
+generate: generate-site derived ## Generate the site from WordPress (requires WP_AUTH_TOKEN)
+
+generate-site: ## WordPress REST → static HTML (CI runs scripts/ci/generate_site.sh, which seeds first)
 	python3 scripts/wp_to_static_generator.py $(STATIC_DIR)
-	python3 scripts/markdown_exporter.py $(STATIC_DIR) $(STATIC_DIR)/markdown https://jameskilby.co.uk
-	python3 scripts/markdown_api.py $(STATIC_DIR)/markdown $(STATIC_DIR)/api
-	python3 scripts/generate_llms_txt.py $(STATIC_DIR)/markdown $(STATIC_DIR) --with-full
 
-# ─── Validation ───────────────────────────────────────────────────
+derived: ## Markdown export, /api/ JSON and llms.txt from the generated pages
+	python3 scripts/markdown_exporter.py $(OUTPUT_DIR) $(OUTPUT_DIR)/markdown
+	python3 scripts/markdown_api.py $(OUTPUT_DIR)/markdown $(OUTPUT_DIR)/api
+	python3 scripts/generate_llms_txt.py $(OUTPUT_DIR)/markdown $(OUTPUT_DIR) --with-full
 
-validate-source: ## Validate WordPress source health
+# ─── 2. Optimisation ──────────────────────────────────────────────
+#
+# Order matters; each step relies on the ones before it:
+#   optimize-images  AVIF/WebP first: optimize-html's <picture> markup points at them.
+#   internal-links   Adds markup (and its CSS class) to posts, so it runs before
+#                    optimize-css prunes selectors that no page uses.
+#   optimize-css     Prunes + minifies stylesheets; optimize-html inlines and
+#                    extracts critical CSS from the pruned result.
+#   optimize-html    One parse per page: SEO, <picture>, perf hints, critical CSS, minify.
+#   pages            Self-contained pages that must bypass optimize-html
+#                    (standalone tools, /changelog/, /stats/).
+#   og-images        Needs final titles (optimize-html's SEO pass can change them).
+#   site-manifest    path-manifest.json + _worker.js: needs every page to exist.
+#   subset-fonts     Needs the final text of every page.
+#   minify-js        Last writer of .js files.
+
+optimize: optimize-images internal-links optimize-css optimize-html pages og-images site-manifest subset-fonts minify-js ## Run all optimisation steps in order
+
+optimize-images: ## Encode AVIF/WebP (FORCE=1 re-encodes everything)
+	python3 scripts/optimize_images.py $(OUTPUT_DIR) --workers $(WORKERS) --skip-html $(if $(FORCE),--force)
+
+internal-links: ## Contextual inbound link for each orphan post
+	python3 scripts/internal_links.py $(OUTPUT_DIR)
+
+optimize-css: ## Remove unused selectors and minify CSS
+	python3 scripts/optimize_css.py $(OUTPUT_DIR)
+
+optimize-html: ## Single-pass HTML transform (SEO + pictures + perf + critical CSS + minify)
+	python3 scripts/html_transformer.py $(OUTPUT_DIR)
+
+pages: ## Standalone tools, /changelog/ and /stats/ (stats embed needs PLAUSIBLE_SHARE_LINK)
+	python3 scripts/copy_standalone_pages.py $(OUTPUT_DIR)
+	python3 scripts/generate_changelog.py $(OUTPUT_DIR) $(if $(wildcard $(PREVIOUS_DIR)),--previous $(PREVIOUS_DIR))
+	python3 scripts/generate_stats_page.py $(OUTPUT_DIR)
+
+og-images: ## Per-post Open Graph images for pages on the fallback image
+	python3 scripts/generate_og_images.py $(OUTPUT_DIR)
+
+site-manifest: ## path-manifest.json, 404.html and the stamped _worker.js
+	python3 scripts/generate_soft404_artefacts.py $(OUTPUT_DIR)
+	python3 scripts/stamp_worker_manifest.py $(OUTPUT_DIR)
+
+subset-fonts: ## Subset self-hosted fonts to the glyphs the site uses
+	python3 scripts/subset_fonts.py $(OUTPUT_DIR)
+
+minify-js: ## Minify JavaScript (the Worker is excluded)
+	python3 scripts/minify_js.py $(OUTPUT_DIR)
+
+# ─── 3. Validation ────────────────────────────────────────────────
+
+validate: test-csp validate-html validate-deployment validate-seo validate-leaks ## Run all blocking validation checks
+
+validate-source: ## Validate WordPress source health (requires WP_AUTH_TOKEN)
 	python3 scripts/validate_wordpress_source.py
 
-test-csp: ## Validate CSP headers for all third-party services
+test-csp: ## CSP must allow Utterances, Plausible, Credly
 	python3 scripts/test_csp.py
 
-validate-content: ## Run content quality checks (non-blocking)
+validate-content: ## Content quality report (non-blocking)
 	-python3 scripts/content_validator.py $(OUTPUT_DIR)
 
-validate-html: ## Validate final HTML structure
+validate-html: ## HTML structure, internal links and assets
 	python3 scripts/validate_html.py $(OUTPUT_DIR)
 
-validate-deployment: ## Post-optimisation deployment validation
+validate-deployment: ## Images, <picture>, minification, Worker stamp, budgets, _redirects
 	python3 scripts/validate_deployment.py $(OUTPUT_DIR)
+
+validate-seo: ## SEO gate (and fail if the sitemap shrank >10% vs PREVIOUS_DIR)
+	python3 scripts/validate_seo.py $(OUTPUT_DIR) $(if $(wildcard $(PREVIOUS_DIR)/sitemap.xml),--baseline-sitemap $(PREVIOUS_DIR)/sitemap.xml)
 
 validate-leaks: ## Fail on WordPress leftovers or denylisted words in the build
 	python3 scripts/validate_content_leaks.py $(OUTPUT_DIR)
 
-validate: test-csp validate-html validate-deployment validate-leaks ## Run all validation checks
-
-# ─── Lint + Unit Tests (mirrors .github/workflows/python-checks.yml) ──
-
-lint: ## Ruff lint over scripts/ and tests/
-	ruff check scripts/ tests/
-
-test: ## Run the pytest unit test suite
-	pytest tests/ -v
-
-# ─── Optimisation ─────────────────────────────────────────────────
-
-optimize-images: ## Encode AVIF/WebP (FORCE=1 re-encodes everything); <picture> markup is done by optimize-html
-	python3 scripts/optimize_images.py $(OUTPUT_DIR) --workers $(WORKERS) --skip-html $(if $(FORCE),--force)
-
-optimize-css: ## Optimise CSS files (remove unused + minify)
-	python3 scripts/optimize_css.py $(OUTPUT_DIR)
-	python3 scripts/optimize_css.py $(OUTPUT_DIR) --minify-only
-
-optimize-html: ## Optimise HTML (single-pass: SEO + pictures + perf + critical CSS + minify)
-	python3 scripts/html_transformer.py $(OUTPUT_DIR)
-
-internal-links: ## Contextual internal links for orphan posts (post-transform, over final output)
-	python3 scripts/internal_links.py $(OUTPUT_DIR)
-
-minify-js: ## Minify JS (WP-Optimize minify is disabled; nothing else does this)
-	python3 scripts/minify_js.py $(OUTPUT_DIR)
-
-compress: ## Brotli + Gzip pre-compression
-	python3 scripts/brotli_compress.py $(OUTPUT_DIR)
-
-# internal-links runs AFTER optimize-html: it operates on the final, transformed
-# output so its links can't be dropped by the incremental-skip / raw-snapshot /
-# transform interactions that silently reverted the earlier in-generator pass.
-# minify-js must precede compress so the .br/.gz sidecars are built from the
-# minified bytes rather than the originals.
-optimize: optimize-images optimize-css optimize-html internal-links minify-js compress ## Run all optimisation steps
-
-# ─── Post-Deploy ──────────────────────────────────────────────────
-
-indexnow: ## Submit changed URLs to IndexNow
-	python3 scripts/submit_indexnow.py $(OUTPUT_DIR)
-
-changelog: ## Generate changelog page
-	python3 scripts/generate_changelog.py $(OUTPUT_DIR)
-
-stats: ## Generate stats page (requires PLAUSIBLE_SHARE_LINK)
-	python3 scripts/generate_stats_page.py $(OUTPUT_DIR)
-
-# ─── SEO Monitoring ───────────────────────────────────────────────
-
-crux: ## Fetch real Core Web Vitals field data from CrUX (requires CRUX_API_KEY)
-	python3 scripts/fetch_crux_metrics.py --out data/crux-latest.json
-
-drift: ## Check the built site for SEO drift against the committed baseline
+drift: ## SEO drift against the committed baseline (non-blocking in CI)
 	python3 scripts/drift_baseline.py --check $(OUTPUT_DIR)
 
 drift-snapshot: ## Re-baseline SEO signals from the built site (commit the result)
 	python3 scripts/drift_baseline.py --snapshot $(OUTPUT_DIR)
 
-# ─── Spell Check ──────────────────────────────────────────────────
+# ─── 4. Finalize ──────────────────────────────────────────────────
+
+finalize: ## IndexNow key, security.txt, relative URLs — the last write before publishing
+	python3 scripts/finalize_output.py $(OUTPUT_DIR)
+
+# ─── Lint + Unit Tests (mirrors .github/workflows/python-checks.yml) ──
+
+lint: ## Ruff + ShellCheck
+	ruff check scripts/ tests/
+	shellcheck -S warning scripts/*.sh scripts/ci/*.sh
+
+test: ## pytest unit tests + Worker tests
+	pytest tests/ -v
+	node --test 'tests/worker/*.test.mjs'
+
+# ─── Post-Deploy / Monitoring ─────────────────────────────────────
+
+indexnow: ## Submit every indexable page to IndexNow (CI submits only changed pages)
+	python3 scripts/submit_indexnow.py $(OUTPUT_DIR)
+
+crux: ## Fetch real Core Web Vitals field data from CrUX (requires CRUX_API_KEY)
+	python3 scripts/fetch_crux_metrics.py --out data/crux-latest.json
 
 SPELL_POSTS ?= 3
 
@@ -145,8 +177,6 @@ deploy-local: ## Start local preview server on port 8080
 	@echo "Starting local server at http://localhost:8080"
 	python3 -m http.server 8080 --directory $(OUTPUT_DIR)
 
-# ─── Cleanup ──────────────────────────────────────────────────────
-
 purge-kv-cache: ## Bulk-delete all html:* entries from HTML_CACHE KV (requires CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID)
 	python3 scripts/purge_html_kv_cache.py
 
@@ -155,5 +185,5 @@ purge-kv-cache-dry-run: ## Preview what purge-kv-cache would delete (no changes)
 
 clean: ## Remove temporary build artifacts
 	rm -rf $(STATIC_DIR)
-	rm -f validation-report.json indexnow-submission.json
+	rm -f validation-report.json indexnow-submission.json wordpress-source-validation.json optimization-results.json
 	@echo "✅ Build artifacts cleaned"

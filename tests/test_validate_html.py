@@ -130,11 +130,15 @@ class TestValidateLinks:
         ''')
         assert v.validate_links(f) is True
 
-    def test_changelog_and_stats_paths_are_skipped(self, tmp_path):
-        """Those pages are generated after validation runs in the pipeline."""
+    def test_changelog_and_stats_links_are_checked_like_any_page(self, tmp_path):
+        """They used to be generated after validation and were exempt; now
+        `make pages` runs before it, so a missing one is a real broken link."""
         v = _validator(tmp_path)
         f = _write(tmp_path / 'index.html',
                    '<a href="/changelog/">log</a><a href="/stats/">stats</a>')
+        assert v.validate_links(f) is False
+        _write(tmp_path / 'changelog' / 'index.html', 'x')
+        _write(tmp_path / 'stats' / 'index.html', 'x')
         assert v.validate_links(f) is True
 
 

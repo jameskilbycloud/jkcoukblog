@@ -14,6 +14,9 @@ from datetime import datetime
 import html2text
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from site_layout import self_contained_pages  # noqa: E402
+
 class MarkdownExporter:
     def __init__(self, html_dir, markdown_dir, base_url):
         self.html_dir = Path(html_dir)
@@ -126,11 +129,13 @@ class MarkdownExporter:
         """Export standalone pages to markdown"""
         print("\n📄 Exporting pages...")
         
-        # Find top-level pages (not in year directories)
+        # Find top-level pages (not in year directories), skipping the
+        # standalone tools and build reports (see site_layout.py).
+        skip = self_contained_pages(self.html_dir)
         for item in self.html_dir.iterdir():
             if item.is_dir() and not item.name.isdigit():
                 index_file = item / 'index.html'
-                if index_file.exists():
+                if index_file.exists() and index_file not in skip:
                     try:
                         self._export_single_page(index_file, item)
                         self.stats['pages_exported'] += 1
@@ -525,7 +530,8 @@ def main():
     
     html_dir = sys.argv[1]
     markdown_dir = sys.argv[2]
-    base_url = sys.argv[3] if len(sys.argv) > 3 else 'https://jameskilby.co.uk'
+    from config import Config
+    base_url = sys.argv[3] if len(sys.argv) > 3 else Config.TARGET_DOMAIN
     
     if not Path(html_dir).exists():
         print(f"❌ Error: HTML directory '{html_dir}' does not exist")

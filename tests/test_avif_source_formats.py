@@ -40,7 +40,7 @@ def _optimize_images():
     try:
         import optimize_images
     except (ImportError, SystemExit):  # noqa: B014 - SystemExit is the real case
-        pytest.skip('needs a Pillow build with AVIF support (requirements-images.txt)')
+        pytest.skip('needs a Pillow build with AVIF support (requirements.txt)')
     return optimize_images
 
 
@@ -229,3 +229,17 @@ def test_force_reencodes_images_whose_derivatives_already_exist(tmp_path):
     assert not normal.should_optimize_image(d / 'shot.png')
     assert forced.should_optimize_image(d / 'shot.png')
     assert not forced.should_optimize_image(d / 'shot.avif')
+
+
+def test_og_cards_are_not_encoded(tmp_path):
+    """OG cards are fetched as PNG by crawlers; only incremental builds used
+    to see them here (seeded), so they got derivatives full builds lacked."""
+    from optimize_images import ImageOptimizer
+
+    uploads = tmp_path / 'wp-content' / 'uploads'
+    (uploads / 'og').mkdir(parents=True)
+    (uploads / '2026').mkdir()
+    (uploads / 'og' / 'card.png').write_bytes(b'')
+    (uploads / '2026' / 'photo.png').write_bytes(b'')
+    found = {p.name for p in ImageOptimizer(str(tmp_path)).find_all_images()}
+    assert found == {'photo.png'}

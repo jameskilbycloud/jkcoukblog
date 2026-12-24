@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared Cloudflare Workers KV helpers for the purge_*_kv_cache.py scripts.
+"""Shared Cloudflare Workers KV helpers (purge_*_kv_cache.py, upload_search_index.py).
 
 scripts/purge_html_kv_cache.py and scripts/purge_soft404_kv_cache.py both
 talk to the same Cloudflare API — list keys by prefix, then bulk-delete —
@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 CF_API_BASE = 'https://api.cloudflare.com/client/v4'
@@ -25,17 +26,25 @@ DEFAULT_HTML_CACHE_NAMESPACE_ID = '5528672ccf0644c9bd65e7de8b629189'
 BULK_DELETE_LIMIT = 10_000
 
 
-def cf_request(method: str, path: str, token: str, account_id: str, body=None):
-    """Make a Cloudflare API request and return parsed JSON."""
+def cf_request(method: str, path: str, token: str, account_id: str, body=None,
+               raw: bytes | None = None):
+    """Make a Cloudflare API request and return parsed JSON.
+
+    `body` is sent as JSON; `raw` as an opaque octet-stream (a KV value).
+    """
     url = f'{CF_API_BASE}/accounts/{account_id}{path}'
-    data = json.dumps(body).encode() if body is not None else None
+    if raw is not None:
+        data, content_type = raw, 'application/octet-stream'
+    else:
+        data = json.dumps(body).encode() if body is not None else None
+        content_type = 'application/json'
     req = urllib.request.Request(
         url,
         data=data,
         method=method,
         headers={
             'Authorization': f'Bearer {token}',
-            'Content-Type': 'application/json',
+            'Content-Type': content_type,
         },
     )
     try:
@@ -107,3 +116,13 @@ def bulk_delete(token: str, account_id: str, namespace_id: str, keys: list[str],
             sys.exit(1)
 
     return deleted
+
+
+def put_value(token: str, account_id: str, namespace_id: str, key: str,
+              value: bytes) -> None:
+    """Write one KV value (exits non-zero on failure, like the helpers above)."""
+    path = f'/storage/kv/namespaces/{namespace_id}/values/{urllib.parse.quote(key, safe="")}'
+    result = cf_request('PUT', path, token, account_id, raw=value)
+    if not result.get('success'):
+        print(f'❌ KV write failed: {result.get("errors")}', file=sys.stderr)
+        sys.exit(1)

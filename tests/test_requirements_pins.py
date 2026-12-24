@@ -1,9 +1,8 @@
 """Guard the dependency-pinning invariants.
 
-requirements-images.txt overlaps requirements.txt (Pillow, beautifulsoup4,
-requests) and the comment in each file says versions must match — this test
-makes that invariant checked instead of aspirational, and catches any
-unpinned (non-==) requirement sneaking back in.
+Every requirements file pins exactly (==), and a package that appears in
+more than one file pins the same version everywhere — checked here instead
+of left to a comment.
 """
 
 import re
@@ -13,7 +12,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 REQUIREMENT_FILES = (
     'requirements.txt',
-    'requirements-images.txt',
     'requirements-dev.txt',
     'requirements-ui.txt',
 )

@@ -20,16 +20,17 @@ Implications:
 
 ## Common commands
 
-The `Makefile` is the primary entry point — run `make help` to see all targets. Key ones:
+The `Makefile` is the primary entry point and the single definition of the pipeline: `deploy-static-site.yml` calls its targets step by step, so `make build` runs the same commands in the same order as a deploy. Run `make help` to see all targets. Key ones:
 
 ```bash
 make install         # pip install -r requirements.txt
 make install-dev     # also installs requirements-dev.txt
 
-make build           # full pipeline: validate-source → generate → optimize → validate
-make generate        # WP REST → static (writes to ./static-output by default)
-make optimize        # images (AVIF/WebP) → CSS → HTML → brotli/gzip
-make validate        # test-csp + validate-html + validate-deployment
+make build           # full pipeline: validate-source → generate → optimize → validate → finalize
+make generate        # WP REST → static, then markdown/API/llms.txt (writes to ./static-output by default)
+make optimize        # images → internal links → CSS → HTML → pages → OG → manifest/Worker → fonts → JS
+make validate        # test-csp + validate-html/-deployment/-seo/-leaks
+make finalize        # IndexNow key, security.txt, relative URLs — the last write before publishing
 make deploy-local    # serve ./static-output on :8080
 make fetch-site      # extract the live build (site branch) into ./public
 
@@ -37,7 +38,7 @@ make test-csp        # CSP must allow Utterances, Plausible, Credly — fails bu
 make spell-check     # AI spell check of the last 3 posts (SPELL_POSTS=n; needs WP_AUTH_TOKEN + OLLAMA_API_CREDENTIALS)
 ```
 
-`STATIC_DIR` defaults to `./static-output` and `OUTPUT_DIR` defaults to `STATIC_DIR`, so `make build` generates, optimises and validates the same directory. `public/` is gitignored — CI only moves `static-output` there at publish time. To work against the live build instead: `make fetch-site`, then pass `OUTPUT_DIR=./public`.
+`STATIC_DIR` defaults to `./static-output` and `OUTPUT_DIR` defaults to `STATIC_DIR`, so `make build` generates, optimises and validates the same directory. `PREVIOUS_DIR` (default `./public`) is the previously published site, read for the sitemap-shrink check and the Lighthouse history when it exists. `public/` is gitignored — CI only moves `static-output` there at publish time. To work against the live build instead: `make fetch-site`, then pass `OUTPUT_DIR=./public`.
 
 `WP_AUTH_TOKEN` is **required** for any target that hits WordPress (`generate`, `validate-source`). Without it, generation will fail. The protected WP instance also requires running on a self-hosted runner with a Cloudflare Access service token — running `make generate` from a generic machine without that token will not work.
 
@@ -45,7 +46,7 @@ make spell-check     # AI spell check of the last 3 posts (SPELL_POSTS=n; needs 
 
 Two layers:
 
-1. **Unit tests** in `tests/` run with pytest (`make test` or `pytest tests/`). They cover the pure logic: incremental cache, critical-CSS truncation, typo-patch matching, the `wp_session` factory, and config invariants. Linting is `make lint` (`ruff check scripts/ tests/`, config in `ruff.toml` — critical rules only, tighten as files get touched). Both run in CI via `.github/workflows/python-checks.yml` on changes to `scripts/`/`tests/`.
+1. **Unit tests** in `tests/` run with pytest (`make test` runs them plus the Worker's `node --test` suite). They cover the pure logic (incremental cache, critical-CSS truncation, the `wp_session` factory, config invariants) and pin the pipeline order: `tests/test_pipeline_order.py` checks that the Makefile and the deploy workflow run the build steps in dependency order. Linting is `make lint` (ruff, config in `ruff.toml` — critical rules only, tighten as files get touched — plus ShellCheck on `scripts/**.sh`). All of it runs in CI via `.github/workflows/python-checks.yml` on changes to `scripts/`, `tests/`, the Makefile or the deploy workflows.
 2. **Pipeline test scripts** in `scripts/test_*.py` are single-purpose, run individually, and exit non-zero on failure:
 
 ```bash
@@ -67,25 +68,30 @@ gh run rerun <run-id> --failed
 
 ### The pipeline (see `.github/workflows/deploy-static-site.yml`; stage-by-stage table in `docs/DEPLOYMENT.md`)
 
-The order matters and each stage assumes the previous one ran. If you modify a step, understand what consumes its output:
+The order matters and each stage assumes the previous one ran. The Makefile's `optimize` target documents why each optimisation step sits where it does, and `tests/test_pipeline_order.py` fails if the order breaks. If you modify a step, understand what consumes its output:
 
 0. **Restore** — `public/` is extracted from the `site` branch (`PREV_SITE_SHA`); the incremental build cache and raw pre-transform HTML snapshot come from the Actions cache.
-1. **Pre-flight** — CSP validation (`test_csp.py`) **fails the build** if the CSP would block Utterances, Plausible, or Credly badges. The CSP lives in the repo-root `_headers` file (the build stamps the same line into `_worker.js` for Worker-built responses) — run `make test-csp` before changing it; `_redirects` size check; WordPress source health.
-2. **Generate** (`wp_to_static_generator.py` → `./static-output`) — seeded from the restored `public/`, then only posts modified since the last build are re-fetched (`modified_after`). `incremental_builder.py` uses BLAKE2b hashes to skip unchanged content.
-3. **Markdown export + API** — `markdown_exporter.py` and `markdown_api.py` produce `/markdown/` and `/api/` paths the worker knows how to serve; then `llms.txt`.
-4. **Image optimisation** (`optimize_images.py`) — AVIF + WebP (4 parallel workers), cached in `.image_optimization_cache/optimization_cache.json`; derivatives from the previous build are reused.
-5. **CSS** — `optimize_css.py` removes unused selectors, then a minify pass.
-6. **HTML, single pass** (`html_transformer.py`) — one parse per file running the passes from `fix_seo_issues.py` (title length, meta description scoped to `<article>`/`<main>`, H1 dedup), `convert_images_to_picture.py` (`<img>` → `<picture>`), `enhance_html_performance.py` (LCP `fetchpriority`, lazy loading, preconnect), `extract_critical_css.py` (critical CSS for the still-async sheets: rules whose selectors match an element in the first screen — body start to ~100 elements into `<main>`, footer excluded — inlined as one `<style data-critical-for>` right before each sheet's `<link>` so cascade order matches the final page; 16 KB cap; runs after small WP sheets are inlined in full) and `minify_html.py`. Then internal links for orphan posts, standalone pages, soft-404 artefacts + Worker stamp, OG images, font subset, JS minify.
-7. **Compression** (`brotli_compress.py`) — pre-encodes `.br` (quality 11) and `.gz` (level 9) at build time. Only writes if reduction ≥ 5%. Runtime CPU cost is zero because Cloudflare serves the precompressed files.
-8. **Final validation** (`validate_html.py`, `validate_deployment.py`, `validate_seo.py`) — Brotli integrity, AVIF/WebP presence, picture structure, sitemap not shrunk vs the previous build.
-9. **Commit + push** — build caches to main; `public/` as a fresh parentless commit force-pushed (with lease) to `site`, which triggers the Cloudflare Pages deploy.
-10. **Post-deploy** — search index uploaded to Workers KV (`SEARCH_INDEX` namespace), selective KV cache purge for changed HTML pages, edge cache purge, IndexNow submission, Slack notify.
+1. **Pre-flight** — CSP validation (`test_csp.py`) **fails the build** if the CSP would block Utterances, Plausible, or Credly badges. The CSP lives in the repo-root `_headers` file (the build stamps the same line into `_worker.js` for Worker-built responses) — run `make test-csp` before changing it. Then WordPress source health.
+2. **Generate** (`scripts/ci/generate_site.sh` → `wp_to_static_generator.py` → `./static-output`) — starts from an empty directory, seeded from the restored `public/` plus the raw snapshot, then only posts modified since the last build are re-fetched (`modified_after`). `incremental_builder.py` uses BLAKE2b hashes to skip unchanged content. If any URL fails to fetch, the watermark is held so the next build retries it; if listing what changed fails, the build fails. Then `make derived`: `/markdown/`, `/api/` and `llms.txt`.
+3. **Optimise** (`make optimize`), in this order:
+   - **Images** (`optimize_images.py`) — AVIF + WebP (4 parallel workers), cached in `.image_optimization_cache/optimization_cache.json`; derivatives from the previous build are reused. OG cards are excluded.
+   - **Internal links** (`internal_links.py`) — one contextual link per orphan post. Before CSS: its `internal-related-link` class has to be on the page when unused rules are pruned.
+   - **CSS** (`optimize_css.py`) — removes unused selectors and minifies, in one pass.
+   - **HTML, single pass** (`html_transformer.py`) — one parse per file running the passes from `fix_seo_issues.py` (title length, meta description scoped to `<article>`/`<main>`, H1 dedup), `convert_images_to_picture.py` (`<img>` → `<picture>`), `enhance_html_performance.py` (LCP `fetchpriority`, lazy loading, preconnect), `extract_critical_css.py` (critical CSS for the still-async sheets: rules whose selectors match an element in the first screen — body start to ~100 elements into `<main>`, footer excluded — inlined as one `<style data-critical-for>` right before each sheet's `<link>` so cascade order matches the final page; 16 KB cap; runs after small WP sheets are inlined in full) and `minify_html.py`. Skips the self-contained pages listed by `site_layout.py`.
+   - **Self-contained pages** (`make pages`) — standalone tools, `/changelog/` (Lighthouse history read from the previous site), `/stats/`.
+   - **OG images**, then **path manifest + 404 + stamped `_worker.js`** (needs every page), **font subset** (needs every page's text), **JS minify**.
+4. **Validate** — Playwright UI smoke tests (a UI failure blocks), then `validate_html.py`, `validate_deployment.py` (AVIF/WebP, `<picture>`, Worker stamp, budgets, `_redirects` limit), `validate_seo.py` (sitemap not shrunk vs the previous build), `validate_content_leaks.py`; SEO drift (non-blocking).
+5. **Finalize** (`finalize_output.py`) — IndexNow key, `security.txt`, absolute → relative URLs. The last write: after validation, because the validators expect the absolute URLs a fresh build produces.
+6. **Publish** — `static-output` moves to `public/`; build caches commit to main; `public/` goes as a fresh parentless commit force-pushed (with lease) to `site`, which triggers the Cloudflare Pages deploy.
+7. **Post-deploy** — wait for the Pages deployment, then search index → Workers KV (`SEARCH_INDEX`), selective KV cache purge for changed HTML pages, edge cache purge, IndexNow for the changed pages, Slack.
 
-If you're touching anything in stages 4–7, run `make optimize OUTPUT_DIR=./static-output` after a `make generate` to verify locally.
+There is **no pre-compression stage**: Cloudflare compresses at the edge and Pages never serves `.br`/`.gz` sidecars in place of the original (they were only downloadable as separate files, `_worker.js.br` included). Don't reintroduce one.
+
+If you're touching anything in stage 3, run `make optimize` after a `make generate` to verify locally.
 
 ### Key cross-cutting pieces
 
-- **`scripts/ci/*.sh`** — the longer `deploy-static-site.yml` step bodies (generate, optimise images, compress, prepare output, publish to `site`, KV purge). The workflow copies `scripts/ci` to `$RUNNER_TEMP` right after checkout and runs them from there, so the `git reset --hard origin/main` in prepare-output can't swap in newer scripts mid-run. They read their inputs from the step's `env:`; shellcheck (warning level) runs on them in `python-checks.yml`, and `tests/test_ci_publish_site.py` exercises the publish/lease logic against throwaway repos.
+- **`scripts/ci/*.sh`** — the longer `deploy-static-site.yml` step bodies (generate, optimise images, publish to `site`, wait for the Pages deployment, KV purge). They read their inputs from the step's `env:`; shellcheck (warning level) runs on them in `python-checks.yml`, and `tests/test_ci_publish_site.py` exercises the publish/lease logic against throwaway repos. The workflow never resets the checkout mid-run: the build-cache commit is made on the checked-out commit and rebased onto main if main moved.
 - **`scripts/config.py`** — single source of truth for URLs/domains. Never hardcode `jameskilby.co.uk`, `wordpress.jameskilby.cloud`, `jkcoukblog.pages.dev`, `ollama.jameskilby.cloud`, or `plausible.jameskilby.cloud` anywhere else. Edit `Config` and import from it.
 - **`_worker.template.js`** — the Advanced Mode Worker. Gets copied to `public/_worker.js` during deploy. Owns: KV HTML cache (smart TTL — 5 min homepage, 15 min recent posts, 1 hr older; **absolute expiry**, view-count updates do not reset the clock), `/markdown/` and `/api/` routing, security headers, view tracking, selective purge.
 - **KV namespaces** — `HTML_CACHE` and `SEARCH_INDEX`. Bindings are configured in the Cloudflare Pages dashboard (Settings → Functions → KV namespace bindings) — `wrangler.toml` only documents the IDs for ad-hoc `wrangler kv:*` commands. The Advanced Mode Worker reads them via `env.HTML_CACHE` / `env.SEARCH_INDEX` at runtime.

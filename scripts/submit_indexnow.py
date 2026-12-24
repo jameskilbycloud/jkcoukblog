@@ -1,18 +1,29 @@
 #!/usr/bin/env python3
 """
 IndexNow Submission Script
-Submits all pages to search engines via IndexNow protocol
+Submits pages to search engines via the IndexNow protocol
 https://www.indexnow.org/
+
+The deploy passes --only with the HTML files that changed in the published
+commit: IndexNow is for telling engines what changed, and resubmitting every
+URL on every deploy is the pattern its docs ask senders to avoid. Without
+--only, every indexable page is submitted (manual/bootstrap use). The key
+file itself is published by finalize_output.py as part of the build.
+
+Usage:
+    python3 submit_indexnow.py public [--only changed-html.txt]
 """
 
-import os
+import argparse
+import re
 import sys
 import json
 import requests
-import hashlib
 import uuid
 from pathlib import Path
 from datetime import datetime, timezone
+
+from config import Config
 
 class IndexNowSubmitter:
     """Submit URLs to search engines using IndexNow protocol"""
@@ -54,48 +65,50 @@ class IndexNowSubmitter:
             print(f"   Saved to: {self.key_location}")
             return key
     
-    def create_key_file(self):
-        """
-        Create the key verification file that must be hosted at the root of your site
-        This file proves you own the domain
-        """
-        key_file = self.output_dir / f'{self.api_key}.txt'
-        key_file.write_text(self.api_key)
-        print(f"✅ Created key verification file: {key_file.name}")
-        print(f"   Accessible at: {self.site_domain}/{self.api_key}.txt")
-        # Note: the key UUID secret is persisted in .indexnow_key (repo root).
-        # The verification *file* lives only in output_dir (static-output/) which
-        # is the Cloudflare Pages publish directory — it must NOT be in the repo
-        # root, which Cloudflare Pages does not serve.
+    @staticmethod
+    def _url_path(relative_path):
+        """/a/b/ for a/b/index.html; None for pages that are not URLs to
+        announce (the 404 body, any other non-index .html file)."""
+        if relative_path.name != 'index.html':
+            return None
+        if relative_path.parent == Path('.'):
+            return '/'
+        return f'/{relative_path.parent.as_posix()}/'
 
-        return key_file
-    
-    def collect_urls(self):
-        """Collect all URLs from the static site"""
-        urls = []
-        
-        # Find all HTML files
-        for html_file in self.output_dir.rglob('*.html'):
-            relative_path = html_file.relative_to(self.output_dir)
-            
-            # Convert file path to URL path
-            if relative_path.name == 'index.html':
-                if relative_path.parent == Path('.'):
-                    url_path = '/'
-                else:
-                    url_path = f'/{relative_path.parent}/'
-            else:
-                url_path = f'/{relative_path.with_suffix("")}/'
-            
-            # Construct full URL
-            full_url = f'{self.site_domain}{url_path}'
-            urls.append(full_url)
-        
-        # Remove duplicates and sort
-        urls = sorted(set(urls))
+    @staticmethod
+    def _is_indexable(url_path, html_file):
+        if any(re.match(p, url_path) for p in Config.NOINDEX_PATH_PATTERNS):
+            return False
+        try:
+            head = html_file.read_text(encoding='utf-8', errors='replace')[:20000]
+        except OSError:
+            return False
+        return not re.search(r'<meta[^>]+name=["\']robots["\'][^>]*noindex', head, re.I)
+
+    def collect_urls(self, only=None):
+        """Indexable page URLs in the built site, or only the given files
+        (paths relative to output_dir, or with a leading public/)."""
+        if only is None:
+            html_files = list(self.output_dir.rglob('*.html'))
+        else:
+            html_files = []
+            for rel in only:
+                rel = rel.strip()
+                if rel.startswith('public/'):
+                    rel = rel[len('public/'):]
+                if rel.endswith('.html') and (self.output_dir / rel).is_file():
+                    html_files.append(self.output_dir / rel)
+
+        urls = set()
+        for html_file in html_files:
+            url_path = self._url_path(html_file.relative_to(self.output_dir))
+            if url_path and self._is_indexable(url_path, html_file):
+                urls.add(f'{self.site_domain}{url_path}')
+
+        urls = sorted(urls)
         print(f"📊 Collected {len(urls)} URLs to submit")
         return urls
-    
+
     def submit_urls(self, urls, batch_size=10000):
         """
         Submit URLs to IndexNow
@@ -230,7 +243,7 @@ class IndexNowSubmitter:
         
         print(f"\n📝 Submission log saved to: {log_path}")
     
-    def submit_all(self):
+    def submit_all(self, only=None):
         """Complete IndexNow submission workflow"""
         print("=" * 60)
         print("🔔 IndexNow URL Submission")
@@ -240,15 +253,11 @@ class IndexNowSubmitter:
         print(f"Key: {self.api_key[:8]}...{self.api_key[-4:]}")
         print("=" * 60)
         
-        # Create key verification file
-        self.create_key_file()
-        
-        # Collect URLs
-        urls = self.collect_urls()
-        
+        urls = self.collect_urls(only)
+
         if not urls:
-            print("❌ No URLs found to submit")
-            return False
+            print("ℹ️  No indexable URLs changed — nothing to submit")
+            return True
         
         # Submit to IndexNow
         results = self.submit_urls(urls)
@@ -277,31 +286,21 @@ class IndexNowSubmitter:
             return False
 
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: python submit_indexnow.py <output_directory>")
-        print("Example: python submit_indexnow.py ./static-output")
-        print("\nThis script will:")
-        print("  1. Generate or use existing IndexNow API key")
-        print("  2. Create key verification file")
-        print("  3. Collect all URLs from the static site")
-        print("  4. Submit URLs to search engines via IndexNow")
-        sys.exit(1)
-    
-    output_dir = sys.argv[1]
-    
-    # Configuration
-    SITE_DOMAIN = 'https://jameskilby.co.uk'
-    
-    # Create submitter instance
+    parser = argparse.ArgumentParser(description='Submit pages to IndexNow.')
+    parser.add_argument('output_dir', help='Built site directory (e.g. public)')
+    parser.add_argument('--only', metavar='FILE',
+                        help='File listing the changed HTML files to submit, one per line')
+    args = parser.parse_args()
+
+    only = None
+    if args.only:
+        only = Path(args.only).read_text(encoding='utf-8').splitlines()
+
     submitter = IndexNowSubmitter(
-        site_domain=SITE_DOMAIN,
-        output_dir=output_dir
+        site_domain=Config.TARGET_DOMAIN,
+        output_dir=args.output_dir,
     )
-    
-    # Submit all URLs
-    success = submitter.submit_all()
-    
-    sys.exit(0 if success else 1)
+    sys.exit(0 if submitter.submit_all(only) else 1)
 
 if __name__ == "__main__":
     main()

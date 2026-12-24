@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """
-Convert static site to use relative URLs for staging deployment
+Rewrite absolute https://<TARGET_DOMAIN>/ URLs in the built site to
+root-relative ones, so the same build works on jameskilby.co.uk and on the
+jkcoukblog.pages.dev preview host.
+
+Runs once, from finalize_output.py, after validation (the validators expect
+the absolute form a fresh build produces — see restore_seeded_urls.py).
+Canonical, Open Graph/Twitter and JSON-LD URLs are left absolute.
 """
-import os
 import re
+import sys
 from pathlib import Path
 from config import Config
 
@@ -131,9 +137,9 @@ def process_directory(directory):
     print("✅ Conversion complete!")
 
 if __name__ == "__main__":
-    public_dir = Path("public")
-    if not public_dir.exists():
-        print("❌ public/ directory not found!")
-        exit(1)
-    
-    process_directory(public_dir)
+    site_dir = Path(sys.argv[1] if len(sys.argv) > 1 else "public")
+    if not site_dir.is_dir():
+        print(f"❌ {site_dir} not found!")
+        sys.exit(1)
+
+    process_directory(site_dir)

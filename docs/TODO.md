@@ -52,7 +52,7 @@ Shipped since 2026-12-08: #259 (Plausible visitor IPs, 404s tracked as an event,
 
 ## Typo patches
 
-- [ ] Work through [`typo-patches-pending.md`](../typo-patches-pending.md) by hand in WordPress. A check on 2026-12-17 found 74 of its 130 patches still unfixed on the live site. Delete the three `typo-patches*` files when it's done.
+- [ ] Work through [`typo-patches-pending.md`](typo-patches/typo-patches-pending.md) by hand in WordPress. A check on 2026-12-17 found 74 of its 130 patches still unfixed on the live site. Delete `docs/typo-patches/` when it's done.
 
 ## Code (lower priority)
 

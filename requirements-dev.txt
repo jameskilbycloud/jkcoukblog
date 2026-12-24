@@ -2,7 +2,6 @@
 # Install with: pip install -r requirements-dev.txt
 #
 # Core dependencies are in requirements.txt
-# Image optimisation extras are in requirements-images.txt
 
 # Spell checking (CI spell-check workflow only)
 pyspellchecker==0.9.1
