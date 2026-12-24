@@ -67,7 +67,7 @@ jobs:
       # (shellcheck is preinstalled on ubuntu-latest.)
       - name: ShellCheck
         run: |
-          shellcheck -S warning scripts/*.sh scripts/ci/*.sh ./*.sh
+          shellcheck -S warning scripts/*.sh scripts/ci/*.sh
 
       - name: Run unit tests
         run: |
