@@ -176,6 +176,10 @@ def get_recent_changes():
     for commit_hash, date, subject, body in parse_git_log(result.stdout):
         if is_pipeline_commit(subject):
             continue
+        # The page is public: show the subject and the first body line only,
+        # as it always has. Full bodies carry internal detail (hostnames, file
+        # paths, quoted markup) that validate_content_leaks.py rightly rejects.
+        body = body.split('\n', 1)[0].strip()
 
         changes.append({
             'hash': commit_hash[:7],

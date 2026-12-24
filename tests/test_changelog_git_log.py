@@ -33,3 +33,17 @@ def test_multiline_bodies_with_pipes_parse_as_one_commit_each(tmp_path):
     assert date[:4].isdigit()
     assert body == '- `|| echo` hid failures\n- a | b | c\n\nmore'
     assert commits[1][3] == ''
+
+
+def test_only_the_first_body_line_reaches_the_public_page(tmp_path, monkeypatch):
+    import generate_changelog
+    _git(tmp_path, 'init', '-q')
+    _git(tmp_path, 'config', 'user.email', 'test@example.com')
+    _git(tmp_path, 'config', 'user.name', 'Test')
+    _git(tmp_path, 'commit', '-q', '--allow-empty', '-m',
+         'fix: strip the theme credit\n\nshort summary\n\nit linked to kadencewp.com')
+    monkeypatch.chdir(tmp_path)
+
+    [change] = generate_changelog.get_recent_changes()
+
+    assert change['body'] == 'short summary'
