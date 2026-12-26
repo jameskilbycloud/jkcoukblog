@@ -4,6 +4,7 @@ Incremental Builder - Only regenerate changed content
 Massive time savings by tracking what's already been built
 """
 
+import ast
 import json
 import hashlib
 import re
@@ -21,11 +22,14 @@ class WordPressListingError(RuntimeError):
     """A WP REST collection could not be listed completely."""
 
 class IncrementalBuilder:
-    # Files whose contents determine the generated HTML. The cache only says
-    # "this WordPress content was already rendered" — if the code that renders
-    # it changes, every cached page is potentially stale, so any change here
-    # invalidates the whole cache and forces a full rebuild.
-    FINGERPRINT_FILES = ('config.py', 'wp_to_static_generator.py')
+    # Code whose contents determine the generated HTML: the generator and
+    # every local module it imports, directly or not (config.py included).
+    # The cache only says "this WordPress content was already rendered" — if
+    # the code that renders it changes, every cached page is potentially
+    # stale, so any change here invalidates the whole cache and forces a full
+    # rebuild. Following the imports means a change to a helper module (the
+    # header/footer chrome, the head optimisations…) counts too.
+    FINGERPRINT_ROOT = 'wp_to_static_generator.py'
 
     # Overlap subtracted from the stored watermark when querying WordPress,
     # absorbing clock skew between the runner and the WP host. Re-fetching a
@@ -48,11 +52,36 @@ class IncrementalBuilder:
         self.cache = self._load_cache()
         self._check_environment_fingerprint()
 
+    @staticmethod
+    def generator_modules(script_dir, root):
+        """The root script plus every module in script_dir it imports, transitively."""
+        local = {p.stem for p in script_dir.glob('*.py')}
+        seen, todo = set(), [Path(root).stem]
+        while todo:
+            name = todo.pop()
+            if name in seen:
+                continue
+            seen.add(name)
+            try:
+                tree = ast.parse((script_dir / f'{name}.py').read_bytes())
+            except (OSError, SyntaxError):
+                continue
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    found = [alias.name for alias in node.names]
+                elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                    found = [node.module]
+                else:
+                    continue
+                todo += [f.split('.')[0] for f in found if f.split('.')[0] in local]
+        return sorted(f'{name}.py' for name in seen)
+
     def _environment_fingerprint(self):
         """Hash the generator code + config that shape the rendered output."""
         h = hashlib.blake2b(digest_size=16)
         script_dir = Path(__file__).resolve().parent
-        for name in self.FINGERPRINT_FILES:
+        for name in self.generator_modules(script_dir, self.FINGERPRINT_ROOT):
+            h.update(name.encode() + b'\0')
             try:
                 h.update((script_dir / name).read_bytes())
             except OSError:
@@ -60,13 +89,13 @@ class IncrementalBuilder:
         return h.hexdigest()
 
     def _check_environment_fingerprint(self):
-        """Invalidate the cache when config.py or the generator changed."""
+        """Invalidate the cache when the generator or a module it imports changed."""
         fingerprint = self._environment_fingerprint()
         cached = self.cache.get('environment_fingerprint')
         if cached != fingerprint:
             had_entries = bool(self.cache['posts'] or self.cache['pages'])
             if cached is not None or had_entries:
-                print("♻️  config.py / generator changed since last build — "
+                print("♻️  generator code changed since last build — "
                       "clearing build cache, this build will be full")
                 self.cache = self._empty_cache()
         self.cache['environment_fingerprint'] = fingerprint

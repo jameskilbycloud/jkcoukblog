@@ -3,6 +3,7 @@ thread-safety, and the config/generator fingerprint invalidation."""
 
 import json
 import threading
+from pathlib import Path
 
 import pytest
 
@@ -220,3 +221,25 @@ def test_finalize_advances_the_watermark_by_default(builder):
     builder.finalize_build()
     saved = json.loads(builder.cache_file.read_text())
     assert saved['last_build_time'] != '2026-01-01T00:00:00+00:00'
+
+
+def test_fingerprint_follows_the_generators_imports(tmp_path):
+    (tmp_path / 'wp_to_static_generator.py').write_text(
+        'import os\nfrom config import Config\nimport chrome\n')
+    (tmp_path / 'config.py').write_text('X = 1\n')
+    (tmp_path / 'chrome.py').write_text('from helpers.sub import y\nimport helpers\n')
+    (tmp_path / 'helpers.py').write_text('Z = 2\n')
+    (tmp_path / 'unrelated.py').write_text('import config\n')
+    assert IncrementalBuilder.generator_modules(tmp_path, 'wp_to_static_generator.py') == [
+        'chrome.py', 'config.py', 'helpers.py', 'wp_to_static_generator.py']
+
+
+def test_real_generator_closure_includes_its_helper_modules():
+    scripts = Path(__file__).resolve().parent.parent / 'scripts'
+    modules = IncrementalBuilder.generator_modules(scripts, IncrementalBuilder.FINGERPRINT_ROOT)
+    # header_footer_chrome.py renders the search box on every page: a change
+    # to it shipped to no cached page until it was part of the fingerprint.
+    for name in ('config.py', 'wp_to_static_generator.py', 'header_footer_chrome.py',
+                 'head_chrome_optimizations.py', 'asset_pipeline.py'):
+        assert name in modules
+    assert 'optimize_css.py' not in modules
