@@ -56053,5 +56053,485 @@
     "avif_created": true,
     "webp": "wp-content/uploads/2026/12/apple-menu-icon.webp",
     "avif": "wp-content/uploads/2026/12/apple-menu-icon.avif"
+  },
+  "wp-content/uploads/2026/12/credly-double-vcp-data-center-virtualization-network-virtualization-150x150.png": {
+    "hash": "ff5222c076f096370335366e5dec2a46",
+    "optimized_at": "2026-12-26T17:47:32.089733",
+    "optimized_size": 2804,
+    "timestamp": 1798307252.0897498,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-double-vcp-data-center-virtualization-network-virtualization-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-double-vcp-data-center-virtualization-network-virtualization-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-specialist-vsan-2020-150x150.png": {
+    "hash": "953195b953eb15040636ae53943ddf66",
+    "optimized_at": "2026-12-26T17:47:32.729844",
+    "optimized_size": 1992,
+    "timestamp": 1798307252.7298603,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-specialist-vsan-2020-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-specialist-vsan-2020-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-master-specialist-vmware-cloud-on-aws-2021.png": {
+    "hash": "b65a3a473028119db5697a9d00189d92",
+    "optimized_at": "2026-12-26T17:47:33.266863",
+    "optimized_size": 8542,
+    "timestamp": 1798307253.2668784,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-master-specialist-vmware-cloud-on-aws-2021.webp",
+    "avif": "wp-content/uploads/2026/12/credly-master-specialist-vmware-cloud-on-aws-2021.avif"
+  },
+  "wp-content/uploads/2026/12/credly-nutanix-certified-professional-multicloud-infrastructure-6-150x150.png": {
+    "hash": "88b59d4bf383102d5a323312dd242498",
+    "optimized_at": "2026-12-26T17:47:33.344684",
+    "optimized_size": 3926,
+    "timestamp": 1798307253.344699,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-nutanix-certified-professional-multicloud-infrastructure-6-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-nutanix-certified-professional-multicloud-infrastructure-6-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-foundation-administrator-2024.png": {
+    "hash": "548c048f2d9e7d89d50ec752c98661e4",
+    "optimized_at": "2026-12-26T17:47:33.359617",
+    "optimized_size": 8952,
+    "timestamp": 1798307253.3596306,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-foundation-administrator-2024.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-foundation-administrator-2024.avif"
+  },
+  "wp-content/uploads/2026/12/credly-nutanix-certified-professional-multicloud-infrastructure-5-150x150.png": {
+    "hash": "d07123b56648394d7dc28e5e43b4efd8",
+    "optimized_at": "2026-12-26T17:47:33.631825",
+    "optimized_size": 3412,
+    "timestamp": 1798307253.6318398,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-nutanix-certified-professional-multicloud-infrastructure-5-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-nutanix-certified-professional-multicloud-infrastructure-5-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-advanced-professional-data-center-virtualization-design-2024-150x150.png": {
+    "hash": "5e7a246f7d2059d063bf38b1716f3d1f",
+    "optimized_at": "2026-12-26T17:47:33.886955",
+    "optimized_size": 4766,
+    "timestamp": 1798307253.8869696,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-advanced-professional-data-center-virtualization-design-2024-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-advanced-professional-data-center-virtualization-design-2024-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2021-150x150.png": {
+    "hash": "f0907addb3aca3ff1ce3228bfcd2e5a5",
+    "optimized_at": "2026-12-26T17:47:34.018402",
+    "optimized_size": 2968,
+    "timestamp": 1798307254.0184236,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2021-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2021-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-2022.png": {
+    "hash": "9c813798ed4c509494c819452c1fcc96",
+    "optimized_at": "2026-12-26T17:47:34.089889",
+    "optimized_size": 8516,
+    "timestamp": 1798307254.0899045,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-2022.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-2022.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-foundation-architect-150x150.png": {
+    "hash": "aa484db3c2e5311fcce8291e7f9f0907",
+    "optimized_at": "2026-12-26T17:47:34.158356",
+    "optimized_size": 3012,
+    "timestamp": 1798307254.1583705,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-foundation-architect-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-foundation-architect-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-aws-certified-solutions-architect-associate-150x150.png": {
+    "hash": "3c262755e2dd14b06d060fd4a4aeaa9d",
+    "optimized_at": "2026-12-26T17:47:34.549703",
+    "optimized_size": 4066,
+    "timestamp": 1798307254.549718,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-aws-certified-solutions-architect-associate-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-aws-certified-solutions-architect-associate-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-veeam-certified-engineer-2020-vmce-2020-150x150.png": {
+    "hash": "af8935a442d1fe6ab092900bd2e9024f",
+    "optimized_at": "2026-12-26T17:47:34.663780",
+    "optimized_size": 4222,
+    "timestamp": 1798307254.6637945,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-veeam-certified-engineer-2020-vmce-2020-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-veeam-certified-engineer-2020-vmce-2020-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-veeam-certified-architect-v1-vmca-v1-150x150.png": {
+    "hash": "d92e3dded8b7e7623c540a41edfc021a",
+    "optimized_at": "2026-12-26T17:47:34.916847",
+    "optimized_size": 2442,
+    "timestamp": 1798307254.916862,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-veeam-certified-architect-v1-vmca-v1-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-veeam-certified-architect-v1-vmca-v1-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-master-specialist-vmware-cloud-on-aws-2019.png": {
+    "hash": "2c05d835f595ca81d724d8a4598eeae4",
+    "optimized_at": "2026-12-26T17:47:36.090866",
+    "optimized_size": 6512,
+    "timestamp": 1798307256.090882,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-master-specialist-vmware-cloud-on-aws-2019.webp",
+    "avif": "wp-content/uploads/2026/12/credly-master-specialist-vmware-cloud-on-aws-2019.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-implementation-expert-data-center-virtualization-2024.png": {
+    "hash": "a4a3341146a20efe122015a25decddf5",
+    "optimized_at": "2026-12-26T17:47:36.228925",
+    "optimized_size": 9728,
+    "timestamp": 1798307256.2289405,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-implementation-expert-data-center-virtualization-2024.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-implementation-expert-data-center-virtualization-2024.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-specialist-vsan-2020.png": {
+    "hash": "93f56cbc2ab6dd473426645aff0c5a91",
+    "optimized_at": "2026-12-26T17:47:36.504714",
+    "optimized_size": 4724,
+    "timestamp": 1798307256.504728,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-specialist-vsan-2020.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-specialist-vsan-2020.avif"
+  },
+  "wp-content/uploads/2026/12/credly-master-specialist-vmware-cloud-on-aws-2019-150x150.png": {
+    "hash": "068c948234afd5c54e7d95ecadcce9c6",
+    "optimized_at": "2026-12-26T17:47:36.651808",
+    "optimized_size": 2646,
+    "timestamp": 1798307256.6518233,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-master-specialist-vmware-cloud-on-aws-2019-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-master-specialist-vmware-cloud-on-aws-2019-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-professional-network-virtualization-2019.png": {
+    "hash": "3a8db721e1632c51786ddd16535e1882",
+    "optimized_at": "2026-12-26T17:47:36.721679",
+    "optimized_size": 6622,
+    "timestamp": 1798307256.7216933,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-professional-network-virtualization-2019.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-professional-network-virtualization-2019.avif"
+  },
+  "wp-content/uploads/2026/12/credly-nutanix-certified-professional-5-150x150.png": {
+    "hash": "91ac61d9a1d14ea560a7b83e4439c9cb",
+    "optimized_at": "2026-12-26T17:47:36.846857",
+    "optimized_size": 3144,
+    "timestamp": 1798307256.8468754,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-nutanix-certified-professional-5-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-nutanix-certified-professional-5-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-cloud-on-aws-software-defined-data-center-2019.png": {
+    "hash": "de32becba07ef351bbf0d311dd981228",
+    "optimized_at": "2026-12-26T17:47:38.695827",
+    "optimized_size": 7334,
+    "timestamp": 1798307258.6958423,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-cloud-on-aws-software-defined-data-center-2019.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-cloud-on-aws-software-defined-data-center-2019.avif"
+  },
+  "wp-content/uploads/2026/12/credly-veeam-certified-engineer-2020-vmce-2020.png": {
+    "hash": "f951dd502c3182e740801e41cbdd03ca",
+    "optimized_at": "2026-12-26T17:47:38.850038",
+    "optimized_size": 9154,
+    "timestamp": 1798307258.8500533,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-veeam-certified-engineer-2020-vmce-2020.webp",
+    "avif": "wp-content/uploads/2026/12/credly-veeam-certified-engineer-2020-vmce-2020.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-advanced-professional-data-center-virtualization-design-2024.png": {
+    "hash": "740e8969a0d085dac82eb47961375fd4",
+    "optimized_at": "2026-12-26T17:47:39.091880",
+    "optimized_size": 11418,
+    "timestamp": 1798307259.0918965,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-advanced-professional-data-center-virtualization-design-2024.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-advanced-professional-data-center-virtualization-design-2024.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2019-150x150.png": {
+    "hash": "cf2105b588f9be65901ac500ff28d65e",
+    "optimized_at": "2026-12-26T17:47:39.240306",
+    "optimized_size": 2758,
+    "timestamp": 1798307259.2403219,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2019-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2019-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-foundation-administrator-2024-150x150.png": {
+    "hash": "635539a1c7939cfc84d7dec0b5d61c68",
+    "optimized_at": "2026-12-26T17:47:39.436008",
+    "optimized_size": 3570,
+    "timestamp": 1798307259.4360244,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-foundation-administrator-2024-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-foundation-administrator-2024-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-advanced-professional-data-center-virtualization-deploy-2023.png": {
+    "hash": "a394db46265b606253ede9401faf3214",
+    "optimized_at": "2026-12-26T17:47:39.493759",
+    "optimized_size": 11686,
+    "timestamp": 1798307259.4937727,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-advanced-professional-data-center-virtualization-deploy-2023.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-advanced-professional-data-center-virtualization-deploy-2023.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-professional-network-virtualization-2019-150x150.png": {
+    "hash": "c0bfb1e9772c7fc52124b95573bfaedf",
+    "optimized_at": "2026-12-26T17:47:39.724690",
+    "optimized_size": 2784,
+    "timestamp": 1798307259.7247045,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-professional-network-virtualization-2019-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-professional-network-virtualization-2019-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-cloud-on-aws-software-defined-data-center-2019-150x150.png": {
+    "hash": "d558df4ca541522e01db329b82eb9999",
+    "optimized_at": "2026-12-26T17:47:40.297856",
+    "optimized_size": 3224,
+    "timestamp": 1798307260.2978706,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-cloud-on-aws-software-defined-data-center-2019-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-cloud-on-aws-software-defined-data-center-2019-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-veeam-certified-architect-v1-vmca-v1.png": {
+    "hash": "99535141a4c63dec87af0d696cb208cf",
+    "optimized_at": "2026-12-26T17:47:40.945188",
+    "optimized_size": 5712,
+    "timestamp": 1798307260.9452033,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-veeam-certified-architect-v1-vmca-v1.webp",
+    "avif": "wp-content/uploads/2026/12/credly-veeam-certified-architect-v1-vmca-v1.avif"
+  },
+  "wp-content/uploads/2026/12/credly-aws-certified-solutions-architect-associate.png": {
+    "hash": "c0523a4bd473e092fea1cc7be2a7bb9c",
+    "optimized_at": "2026-12-26T17:47:41.172001",
+    "optimized_size": 10334,
+    "timestamp": 1798307261.1720161,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-aws-certified-solutions-architect-associate.webp",
+    "avif": "wp-content/uploads/2026/12/credly-aws-certified-solutions-architect-associate.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2021.png": {
+    "hash": "02bbcb78b609b0946e43b792ca47736c",
+    "optimized_at": "2026-12-26T17:47:41.591874",
+    "optimized_size": 7844,
+    "timestamp": 1798307261.5918887,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2021.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2021.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2023.png": {
+    "hash": "57ce65503b6587616315d8a893f0cc2e",
+    "optimized_at": "2026-12-26T17:47:41.695919",
+    "optimized_size": 9652,
+    "timestamp": 1798307261.6959336,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2023.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2023.avif"
+  },
+  "wp-content/uploads/2026/12/credly-double-vcp-data-center-virtualization-network-virtualization.png": {
+    "hash": "5854b2ef6a4f2ed0f1bd83635f74759a",
+    "optimized_at": "2026-12-26T17:47:42.559735",
+    "optimized_size": 7210,
+    "timestamp": 1798307262.5597513,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-double-vcp-data-center-virtualization-network-virtualization.webp",
+    "avif": "wp-content/uploads/2026/12/credly-double-vcp-data-center-virtualization-network-virtualization.avif"
+  },
+  "wp-content/uploads/2026/12/credly-nutanix-certified-professional-5.png": {
+    "hash": "754e8a48a7d0c46ce8ced91df6da35ac",
+    "optimized_at": "2026-12-26T17:47:42.967021",
+    "optimized_size": 7366,
+    "timestamp": 1798307262.9670353,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-nutanix-certified-professional-5.webp",
+    "avif": "wp-content/uploads/2026/12/credly-nutanix-certified-professional-5.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-master-specialist-hci-2020-150x150.png": {
+    "hash": "5537d54968f542907922ba0a8c6e5d54",
+    "optimized_at": "2026-12-26T17:47:43.089669",
+    "optimized_size": 2276,
+    "timestamp": 1798307263.0896845,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-master-specialist-hci-2020-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-master-specialist-hci-2020-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-specialist-cloud-foundation-2021.png": {
+    "hash": "bc5c0ae71be165a57c1a62d27adf649e",
+    "optimized_at": "2026-12-26T17:47:43.249874",
+    "optimized_size": 6332,
+    "timestamp": 1798307263.2498891,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-specialist-cloud-foundation-2021.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-specialist-cloud-foundation-2021.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-foundation-architect.png": {
+    "hash": "de324a542ccea16f3519d521ab0e7efa",
+    "optimized_at": "2026-12-26T17:47:43.364728",
+    "optimized_size": 7488,
+    "timestamp": 1798307263.3647501,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-foundation-architect.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-foundation-architect.avif"
+  },
+  "wp-content/uploads/2026/12/credly-master-specialist-vmware-cloud-on-aws-2021-150x150.png": {
+    "hash": "0f9427f304b5b61f8c82a643cfa1f7c1",
+    "optimized_at": "2026-12-26T17:47:43.664866",
+    "optimized_size": 3380,
+    "timestamp": 1798307263.6648831,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-master-specialist-vmware-cloud-on-aws-2021-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-master-specialist-vmware-cloud-on-aws-2021-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-specialist-cloud-foundation-2021-150x150.png": {
+    "hash": "7f2952299b8645297b067ffca89941af",
+    "optimized_at": "2026-12-26T17:47:43.817660",
+    "optimized_size": 2588,
+    "timestamp": 1798307263.817674,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-specialist-cloud-foundation-2021-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-specialist-cloud-foundation-2021-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-implementation-expert-data-center-virtualization-2024-150x150.png": {
+    "hash": "5d842e6496e148efd660ad59106ef66a",
+    "optimized_at": "2026-12-26T17:47:44.283707",
+    "optimized_size": 3630,
+    "timestamp": 1798307264.283722,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-implementation-expert-data-center-virtualization-2024-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-implementation-expert-data-center-virtualization-2024-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2023-150x150.png": {
+    "hash": "0d4c8f52c467b88bb850a87b8ec822a9",
+    "optimized_at": "2026-12-26T17:47:44.537010",
+    "optimized_size": 4144,
+    "timestamp": 1798307264.5370245,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2023-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2023-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-2022-150x150.png": {
+    "hash": "af2baef8cf75083a0f30c5140b60a918",
+    "optimized_at": "2026-12-26T17:47:44.882857",
+    "optimized_size": 3730,
+    "timestamp": 1798307264.882872,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-2022-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-professional-vmware-cloud-2022-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-nutanix-certified-professional-multicloud-infrastructure-6.png": {
+    "hash": "8fac084e09038d6275de9c5ec5f9c6e9",
+    "optimized_at": "2026-12-26T17:47:44.910828",
+    "optimized_size": 9184,
+    "timestamp": 1798307264.9108422,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-nutanix-certified-professional-multicloud-infrastructure-6.webp",
+    "avif": "wp-content/uploads/2026/12/credly-nutanix-certified-professional-multicloud-infrastructure-6.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-master-specialist-hci-2020.png": {
+    "hash": "bba8d181ece400af38d2c266fcaac663",
+    "optimized_at": "2026-12-26T17:47:45.162761",
+    "optimized_size": 5388,
+    "timestamp": 1798307265.1627762,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-master-specialist-hci-2020.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-master-specialist-hci-2020.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-vsphere-6-7-foundations-150x150.png": {
+    "hash": "3c59b4d67ad72dfc2a10bbc8de253e2a",
+    "optimized_at": "2026-12-26T17:47:45.787673",
+    "optimized_size": 2382,
+    "timestamp": 1798307265.787688,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-vsphere-6-7-foundations-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-vsphere-6-7-foundations-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-nutanix-certified-professional-multicloud-infrastructure-5.png": {
+    "hash": "19b3b8865eeeab40023f75ac39173146",
+    "optimized_at": "2026-12-26T17:47:46.339759",
+    "optimized_size": 7884,
+    "timestamp": 1798307266.3397744,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-nutanix-certified-professional-multicloud-infrastructure-5.webp",
+    "avif": "wp-content/uploads/2026/12/credly-nutanix-certified-professional-multicloud-infrastructure-5.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-advanced-professional-data-center-virtualization-deploy-2023-150x150.png": {
+    "hash": "7194ffd95b4ecd5e2bca750fa1a6033a",
+    "optimized_at": "2026-12-26T17:47:46.437968",
+    "optimized_size": 4808,
+    "timestamp": 1798307266.4379814,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-advanced-professional-data-center-virtualization-deploy-2023-150x150.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-advanced-professional-data-center-virtualization-deploy-2023-150x150.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-vsphere-6-7-foundations.png": {
+    "hash": "37478f6f60474697078ffb4441dbb72c",
+    "optimized_at": "2026-12-26T17:47:46.724419",
+    "optimized_size": 5636,
+    "timestamp": 1798307266.724433,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-vsphere-6-7-foundations.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-vsphere-6-7-foundations.avif"
+  },
+  "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2019.png": {
+    "hash": "b1522e380377bb6ae68d588aa5897dda",
+    "optimized_at": "2026-12-26T17:47:46.802150",
+    "optimized_size": 6588,
+    "timestamp": 1798307266.8021643,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2019.webp",
+    "avif": "wp-content/uploads/2026/12/credly-vmware-certified-professional-data-center-virtualization-2019.avif"
   }
 }
