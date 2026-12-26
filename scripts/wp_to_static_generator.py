@@ -66,9 +66,9 @@ from social_links import SocialLinks
 # Homepage stats ribbon + layout redesign (top band, hero, topic index) —
 # needs session/wp_url/output_dir, see that module's docstring.
 from homepage_redesign import HomepageRedesign
-# WordPress REST API content/media discovery (URL enumeration, media-asset
-# listing, taxonomy pagination) — needs session/wp_url/incremental_builder/
-# downloaded_assets, see that module's docstring.
+# WordPress REST API content discovery (URL enumeration, taxonomy
+# pagination) — needs session/wp_url/incremental_builder, see that module's
+# docstring.
 from wp_content_discovery import WPContentDiscovery
 # Static asset extraction + download — needs session/wp_url/target_domain/
 # output_dir/downloaded_assets, see that module's docstring.
@@ -144,15 +144,12 @@ class WordPressStaticGenerator:
         # Homepage stats ribbon + layout redesign (top band, hero, topic
         # index) — see homepage_redesign.py. Needs session/wp_url/output_dir.
         self.homepage = HomepageRedesign(self.session, self.wp_url, self.output_dir)
-        # WordPress REST API content/media discovery — see
-        # wp_content_discovery.py. Shares downloaded_assets with the asset
-        # pipeline: media-library URLs discovered here are folded into the
-        # same set download_assets() consumes.
+        # WordPress REST API content discovery — see wp_content_discovery.py.
         self.discovery = WPContentDiscovery(
-            self.session, self.wp_url, self.incremental_builder, self.downloaded_assets
+            self.session, self.wp_url, self.incremental_builder
         )
-        # Static asset extraction + download — see asset_pipeline.py. Shares
-        # downloaded_assets with self.discovery (both write into it).
+        # Static asset extraction + download — see asset_pipeline.py. Only
+        # uploads a page references are downloaded, never the whole library.
         self.assets = AssetPipeline(
             self.session, self.wp_url, self.target_domain, self.output_dir, self.downloaded_assets
         )
@@ -397,10 +394,6 @@ class WordPressStaticGenerator:
 
         # Get all URLs from WordPress
         urls = self.discovery.get_all_content_urls()
-
-        # Discover all media assets via WordPress API
-        print("\n🖼️  Media Asset Discovery:")
-        media_assets = self.discovery.get_all_media_assets()
 
         # Build the post index used by add_related_posts(). Must happen
         # before the parallel processing pool starts so worker threads see

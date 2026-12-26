@@ -6,14 +6,15 @@ name: WordPress to Static Site Deploy
 #
 #   0. Restore     previous site (site branch), incremental cache, raw snapshot
 #   1. Pre-flight  CSP, WordPress source health
-#   2. Generate    WordPress → ./static-output, then markdown/API/llms.txt
+#   2. Generate    WordPress → ./static-output, then markdown/API/llms.txt,
+#                  then delete uploads nothing references
 #   3. Optimise    images → internal links → CSS → HTML → self-contained pages
 #                  → OG images → path manifest + Worker → fonts → JS
 #   4. Validate    UI smoke tests, HTML/deployment/SEO/leak checks, SEO drift
 #   5. Finalize    IndexNow key, security.txt, relative URLs (last write)
 #   6. Publish     build caches → main; ./static-output → public/ → site branch
-#   7. Post-deploy wait for Pages, search index → KV, KV/edge purge,
-#                  IndexNow, Lighthouse, Slack
+#   7. Post-deploy wait for Pages, search index → KV, KV/edge purge (incl.
+#                  deleted files), IndexNow, Lighthouse, Slack
 #
 # Every build step is a Makefile target, so `make build` locally runs the same
 # commands in the same order. Steps marked continue-on-error degrade the build
@@ -238,6 +239,12 @@ jobs:
 
     - name: Markdown export, markdown API and llms.txt
       run: make derived
+
+    # Blocking: an upload nothing references is either unused or belongs to
+    # an unpublished draft, and the seed would otherwise carry it forward.
+    # The script refuses (fails the build) rather than delete most uploads.
+    - name: Remove unreferenced media
+      run: make prune-media
 
     - name: Content quality report
       id: content_validation
@@ -518,6 +525,26 @@ jobs:
         echo "$CHANGED"
         bash scripts/purge_static_cache.sh
 
+    # Removed files stay in Cloudflare's cache (/wp-content/* is immutable
+    # for a year), so purge every non-HTML path this deploy deleted. HTML is
+    # covered by the KV purge above.
+    - name: Purge deleted files from Cloudflare cache
+      id: deleted_purge
+      if: steps.commit_push.outputs.pushed_sha != '' && steps.pages_deploy.outputs.status != 'failure' && steps.pages_deploy.outputs.status != 'canceled'
+      continue-on-error: true
+      env:
+        CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        PUSHED_SHA: ${{ steps.commit_push.outputs.pushed_sha }}
+      run: |
+        if [ -z "$PREV_SITE_SHA" ]; then
+          echo "ℹ️  First deploy — nothing was deleted"
+          exit 0
+        fi
+        git diff --name-only --diff-filter=D "$PREV_SITE_SHA" "$PUSHED_SHA" -- public/ \
+          | grep -v '\.html$' > "$RUNNER_TEMP/deleted-files.txt" || true
+        python3 scripts/purge_deleted_files.py "$RUNNER_TEMP/deleted-files.txt"
+
     - name: Submit changed pages to IndexNow
       id: indexnow
       if: steps.commit_push.outputs.pushed_sha != '' && steps.pages_deploy.outputs.status != 'failure' && steps.pages_deploy.outputs.status != 'canceled'
@@ -554,6 +581,7 @@ jobs:
         check "Search index KV upload"      "${{ steps.search_index.outcome }}"
         check "KV HTML cache purge"         "${{ steps.kv_purge.outcome }}"
         check "Static asset cache purge"    "${{ steps.static_purge.outcome }}"
+        check "Deleted-file cache purge"    "${{ steps.deleted_purge.outcome }}"
         check "IndexNow submission"         "${{ steps.indexnow.outcome }}"
         case "${{ steps.pages_deploy.outputs.status }}" in
           failure|canceled|timeout) FAILED+=("Cloudflare Pages deployment (${{ steps.pages_deploy.outputs.status }})") ;;

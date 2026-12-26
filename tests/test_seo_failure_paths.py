@@ -64,7 +64,7 @@ class _PostsSession:
 
 @pytest.mark.parametrize('status', [401, 500, 502])
 def test_post_discovery_error_stops_the_build(status):
-    d = WPContentDiscovery(_PostsSession(status), 'https://wp.example', None, set())
+    d = WPContentDiscovery(_PostsSession(status), 'https://wp.example', None)
     with pytest.raises(RuntimeError, match=str(status)):
         d.get_all_content_urls()
 

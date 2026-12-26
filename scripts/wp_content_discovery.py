@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-WordPress REST API content/media discovery — extracted from
+WordPress REST API content discovery — extracted from
 WordPressStaticGenerator (wp_to_static_generator.py), the twelfth cut out
 of that god object (see scripts/site_artifacts_builder.py's docstring for
 the first).
@@ -11,18 +11,14 @@ Runs once per build, before any page processing starts:
   pagination), in either incremental
   mode (only changed posts/pages, via incremental_builder) or full-build
   mode (walks every WP REST endpoint).
-- get_all_media_assets(): discovers every media-library URL (including size
-  variants) and folds them into the shared downloaded_assets set so
-  download_assets() (scripts/asset_pipeline.py) knows about media-library
-  files even though extract_assets() only sees assets actually referenced
-  in rendered HTML.
 - _paginate_taxonomy(): shared pagination helper for categories/tags, used
   by both content discovery and (indirectly, via _fetch_top_categories) the
   homepage redesign's topic index.
 
-Needs session/wp_url, the shared incremental_builder (or None for a full
-build), and the same downloaded_assets set the asset-download pipeline
-owns, so a write here is visible there.
+Needs session/wp_url and the shared incremental_builder (or None for a full
+build). Media is not listed here: the build downloads only the uploads its
+pages reference (asset_pipeline.AssetPipeline.extract_assets), so images
+attached only to drafts never reach the public site.
 
 WordPressStaticGenerator.generate_static_site() drives this via a
 WPContentDiscovery instance (self.discovery); see that method for where it
@@ -34,14 +30,13 @@ import json
 
 
 class WPContentDiscovery:
-    """WordPress REST API content-URL and media-asset discovery, run once
-    per build. Needs session/wp_url/incremental_builder/downloaded_assets."""
+    """WordPress REST API content-URL discovery, run once per build.
+    Needs session/wp_url/incremental_builder."""
 
-    def __init__(self, session, wp_url, incremental_builder, downloaded_assets):
+    def __init__(self, session, wp_url, incremental_builder):
         self.session = session
         self.wp_url = wp_url
         self.incremental_builder = incremental_builder
-        self.downloaded_assets = downloaded_assets
 
     def _paginate_taxonomy(self, endpoint: str, kind: str) -> list:
         """Fetch every item from a WP taxonomy endpoint (tags, categories, ...).
@@ -307,45 +302,3 @@ class WPContentDiscovery:
 
         print(f"\n✅ Total URLs to process: {len(urls)}")
         return sorted(list(urls))
-
-    def get_all_media_assets(self):
-        """Get all media assets from WordPress Media API"""
-        print("🖼️  Discovering media assets from WordPress Media API...")
-        media_assets = set()
-
-        page = 1
-        while True:
-            media_response = self.session.get(
-                f'{self.wp_url}/wp-json/wp/v2/media',
-                params={'per_page': 100, 'page': page}
-            )
-            if media_response.status_code != 200:
-                break
-
-            try:
-                media_items = media_response.json()
-            except (json.JSONDecodeError, ValueError):
-                break
-            if not media_items:
-                break
-
-            for media_item in media_items:
-                # Get the main media URL
-                if 'source_url' in media_item:
-                    media_assets.add(media_item['source_url'])
-
-                # Get different size variants if available
-                if 'media_details' in media_item and 'sizes' in media_item['media_details']:
-                    sizes = media_item['media_details']['sizes']
-                    for size_name, size_data in sizes.items():
-                        if 'source_url' in size_data:
-                            media_assets.add(size_data['source_url'])
-
-                print(f"   🖼️  Media: {media_item.get('title', {}).get('rendered', 'Untitled')}")
-
-            page += 1
-
-        # Add media assets to downloaded_assets set
-        self.downloaded_assets.update(media_assets)
-        print(f"✅ Found {len(media_assets)} media assets")
-        return media_assets

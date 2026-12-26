@@ -45,7 +45,7 @@ class FakeSession:
 
 
 def _discovery(session):
-    return WPContentDiscovery(session, WP, None, set())
+    return WPContentDiscovery(session, WP, None)
 
 
 def test_taxonomy_pagination_matches_live_404s():

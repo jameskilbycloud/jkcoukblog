@@ -20,7 +20,7 @@ PREVIOUS_DIR ?= ./public
 WORKERS ?= 4
 
 .PHONY: help build install install-dev \
-        generate generate-site derived \
+        generate generate-site derived prune-media \
         optimize optimize-images internal-links optimize-css optimize-html \
         pages og-images site-manifest subset-fonts minify-js \
         validate validate-source test-csp validate-content validate-html \
@@ -48,7 +48,7 @@ install-dev: ## Install all dependencies (including CI/dev tools)
 
 # ─── 1. Generation ────────────────────────────────────────────────
 
-generate: generate-site derived ## Generate the site from WordPress (requires WP_AUTH_TOKEN)
+generate: generate-site derived prune-media ## Generate the site from WordPress (requires WP_AUTH_TOKEN)
 
 generate-site: ## WordPress REST → static HTML (CI runs scripts/ci/generate_site.sh, which seeds first)
 	python3 scripts/wp_to_static_generator.py $(STATIC_DIR)
@@ -57,6 +57,13 @@ derived: ## Markdown export, /api/ JSON and llms.txt from the generated pages
 	python3 scripts/markdown_exporter.py $(OUTPUT_DIR) $(OUTPUT_DIR)/markdown
 	python3 scripts/markdown_api.py $(OUTPUT_DIR)/markdown $(OUTPUT_DIR)/api
 	python3 scripts/generate_llms_txt.py $(OUTPUT_DIR)/markdown $(OUTPUT_DIR) --with-full
+
+# After derived (its output may reference uploads) and before optimize-images
+# (nothing is encoded only to be deleted). Removes uploads no page references,
+# which an incremental build would otherwise carry forward from the seed:
+# draft-only images, unused sizes. Refuses if it would remove most of them.
+prune-media: ## Delete uploads nothing in the site references (DRY_RUN=1 to report only)
+	python3 scripts/prune_unreferenced_media.py $(OUTPUT_DIR) $(if $(DRY_RUN),--dry-run)
 
 # ─── 2. Optimisation ──────────────────────────────────────────────
 #
