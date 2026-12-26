@@ -309,10 +309,18 @@ def generate_changelog_html(lighthouse_scores, git_stats, changes):
             align-items: center;
         }}
 
-        .build-status img {{
-            display: block;
-            height: 20px;
-            width: auto;
+        .build-status a {{
+            color: var(--accent-orange);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.8rem;
+        }}
+
+        .build-status a:hover,
+        .build-status a:focus-visible {{
+            text-decoration: underline;
         }}
         
         .metrics {{
@@ -518,11 +526,7 @@ def generate_changelog_html(lighthouse_scores, git_stats, changes):
         <div class="build-status">
             <a href="https://github.com/{Config.GITHUB_REPO}/actions/workflows/quality-checks.yml"
                target="_blank" rel="noopener noreferrer"
-               aria-label="View Quality Checks workflow on GitHub">
-                <img src="https://github.com/{Config.GITHUB_REPO}/actions/workflows/quality-checks.yml/badge.svg"
-                     alt="Quality Checks workflow status"
-                     loading="lazy" decoding="async" width="148" height="20">
-            </a>
+               aria-label="View Quality Checks workflow on GitHub">Quality checks on GitHub →</a>
         </div>
 
         <div class="metrics">
