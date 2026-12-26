@@ -120,7 +120,7 @@ validate: test-csp validate-html validate-deployment validate-seo validate-leaks
 validate-source: ## Validate WordPress source health (requires WP_AUTH_TOKEN)
 	python3 scripts/validate_wordpress_source.py
 
-test-csp: ## CSP must allow Utterances, Plausible, Credly
+test-csp: ## CSP must allow Utterances and Plausible
 	python3 scripts/test_csp.py
 
 validate-content: ## Content quality report (non-blocking)

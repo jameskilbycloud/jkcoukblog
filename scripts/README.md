@@ -190,11 +190,11 @@ These scripts run automatically as part of the `.github/workflows/deploy-static-
 
 #### `test_csp.py` ✅
 **Purpose:** Consolidated CSP validation for all third-party services
-**What it does:** Tests that Content Security Policy headers allow Utterances, Credly, and Plausible
+**What it does:** Tests that Content Security Policy headers allow Utterances and Plausible
 **Usage:**
 - `python3 scripts/test_csp.py` — Test all providers
 - `python3 scripts/test_csp.py utterances` — Test one provider
-- `python3 scripts/test_csp.py credly plausible` — Test specific providers
+- `python3 scripts/test_csp.py plausible` — Test specific providers
 **Validates:** script-src, frame-src, and connect-src for each provider's required domains
 
 ---
