@@ -1,0 +1,44 @@
+name: Purge deleted files from Cloudflare cache
+
+# Re-runs the deploy's "Purge deleted files" step for files removed since an
+# earlier `site` commit. /wp-content/* is cached for a year, so a deleted file
+# stays reachable until purged; use this when that step was skipped, failed,
+# or was undone by edges still serving the old deployment.
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_sha:
+        description: 'site-branch commit to diff against (files present there but not on site now are purged)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      with:
+        fetch-depth: 1
+
+    - name: List and purge deleted files
+      env:
+        BASE_SHA: ${{ github.event.inputs.base_sha }}
+        CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      run: |
+        set -euo pipefail
+        if ! [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+          echo "::error::base_sha must be a full 40-character commit SHA"
+          exit 1
+        fi
+        git fetch --no-tags --depth=1 origin "$BASE_SHA" "+refs/heads/site:refs/remotes/origin/site"
+        git diff --name-only --diff-filter=D "$BASE_SHA" origin/site -- public/ \
+          | grep -v '\.html$' > "$RUNNER_TEMP/deleted-files.txt" || true
+        echo "$(wc -l < "$RUNNER_TEMP/deleted-files.txt") deleted non-HTML file(s) since ${BASE_SHA:0:7}"
+        python3 scripts/purge_deleted_files.py "$RUNNER_TEMP/deleted-files.txt"
