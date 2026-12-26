@@ -35,7 +35,7 @@ console.log('[Search] Script loaded');
                                aria-label="Search posts"
                                placeholder="Search posts…"
                                style="width: 100%; padding: 10px 44px 10px 14px; font-size: 15px; border: 1px solid #262625; border-radius: 0; outline: none; box-sizing: border-box; background: #111110; color: #f5f3ee; transition: border-color 0.2s ease, box-shadow 0.2s ease; font-family: inherit;">
-                        <span style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #7a766c; pointer-events: none; font-size: 12px; font-family: 'JetBrains Mono', monospace;">⌘K</span>
+                        <span style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted, #949494); pointer-events: none; font-size: 12px; font-family: 'JetBrains Mono', monospace;">⌘K</span>
                     </div>
                 </div>
             </div>
@@ -129,7 +129,7 @@ console.log('[Search] Script loaded');
             + 'box-sizing:border-box;background:#171613!important;color:#f5f3ee;'
             + 'font-family:inherit;">'
             + '<span style="position:absolute;right:16px;top:50%;'
-            + 'transform:translateY(-50%);color:#7a766c;font-size:11px;'
+            + 'transform:translateY(-50%);color:var(--text-muted,#949494);font-size:11px;'
             + 'font-family:\'JetBrains Mono\',monospace;pointer-events:none;">ESC</span>'
             + '</div>'
             + '<style>@keyframes fadeIn{from{opacity:0}to{opacity:1}}</style>';
@@ -246,7 +246,7 @@ console.log('[Search] Script loaded');
         if (results.length === 0) {
             html += `<div style="padding: 60px 40px; text-align: center;">
                 <div style="font-size: 18px; font-weight: 600; color: #f5f3ee; margin-bottom: 8px;">No results found</div>
-                <div style="color: #7a766c; font-size: 14px;">Try searching for different keywords</div>
+                <div style="color: var(--text-muted, #949494); font-size: 14px;">Try searching for different keywords</div>
             </div>`;
         } else {
             results.slice(0, 10).forEach((r, idx) => {
@@ -261,7 +261,7 @@ console.log('[Search] Script loaded');
                         <div style="flex: 1; min-width: 0;">
                             <div style="font-size: 14px; font-weight: 600; color: #f5f3ee; margin-bottom: 4px; line-height: 1.3;">` + highlightedTitle + `</div>
                             <div style="font-size: 12px; color: #a8a59c; margin-bottom: 6px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">` + highlightedDesc + `</div>
-                            <div style="font-size: 11px; color: #7a766c; word-break: break-all; font-family: 'JetBrains Mono', monospace;">` + item.url.replace('https://jameskilby.co.uk', '') + `</div>
+                            <div style="font-size: 11px; color: var(--text-muted, #949494); word-break: break-all; font-family: 'JetBrains Mono', monospace;">` + item.url.replace(/^https?:\/\/[^/]+/, '') + `</div>
                         </div>
                     </div>
                 </a>`;

@@ -111,7 +111,7 @@ class HeaderFooterChrome:
         ' transition: border-color 0.2s ease, box-shadow 0.2s ease;'
         ' font-family: inherit;">'
         '<span style="position: absolute; right: 12px; top: 50%;'
-        ' transform: translateY(-50%); color: #7a766c; pointer-events: none;'
+        ' transform: translateY(-50%); color: var(--text-muted, #949494); pointer-events: none;'
         ' font-size: 12px; font-family: \'JetBrains Mono\', monospace;">⌘K</span>'
         '</div></div></div>'
     )
