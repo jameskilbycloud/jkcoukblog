@@ -135,3 +135,21 @@ def test_purge_batches_of_30_and_retries_rate_limits():
     purge.purge(urls, 'zone', 'token', opener=opener, sleep=lambda s: None)
     assert [len(c) for c in calls] == [30, 30, 5]
     assert [u for c in calls for u in c] == urls
+
+
+def test_purges_again_after_the_deleted_files_stop_being_served():
+    events = []
+    statuses = iter([200, 200, 404])   # old deployment, then the new one
+    purge.purge_until_gone(
+        ['https://site.example/a.png'], 'zone', 'token',
+        purge_fn=lambda urls, z, t: events.append('purge'),
+        wait_fn=lambda urls: events.append(
+            'gone' if purge.wait_until_gone(urls, status=lambda u: next(statuses),
+                                            sleep=lambda s: None) else 'timeout'),
+        sleep=lambda s: events.append('settle'))
+    assert events == ['purge', 'gone', 'settle', 'purge']
+
+
+def test_wait_gives_up_after_the_limit():
+    assert purge.wait_until_gone(['https://site.example/a.png'], status=lambda u: 200,
+                                 sleep=lambda s: None, limit_s=30) is False

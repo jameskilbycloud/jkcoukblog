@@ -530,6 +530,9 @@ jobs:
     # covered by the KV purge above.
     - name: Purge deleted files from Cloudflare cache
       id: deleted_purge
+      # Purges, waits for the new deployment to serve 404s (up to 10 min),
+      # then purges again.
+      timeout-minutes: 15
       if: steps.commit_push.outputs.pushed_sha != '' && steps.pages_deploy.outputs.status != 'failure' && steps.pages_deploy.outputs.status != 'canceled'
       continue-on-error: true
       env:
