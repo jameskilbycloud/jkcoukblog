@@ -275,3 +275,73 @@ def test_every_warning_type_is_categorised_or_falls_back_to_other():
         f"warning/error types used but not in _WARNING_CATEGORIES "
         f"(will silently land in 'Other'): {sorted(missing)}"
     )
+
+
+# ── validate_authors: nothing published may be authored by a forbidden account ─
+
+def _wp(posts, pages=(), users=None, fail=None):
+    """A fake _make_api_request serving posts, pages and users."""
+    users = users if users is not None else {1: 'james-kilby', 6: 'claude'}
+    seen = []
+
+    def fake_request(endpoint, params=None, method='GET'):
+        seen.append((endpoint, dict(params or {})))
+        if fail and fail in endpoint:
+            return FakeResponse(503, None), None
+        if endpoint.endswith('/posts') or endpoint.endswith('/pages'):
+            data = list(posts if endpoint.endswith('/posts') else pages)
+            return FakeResponse(200, data, {'X-WP-TotalPages': '1'}), None
+        uid = int(endpoint.rsplit('/', 1)[1])
+        if uid not in users:
+            return FakeResponse(404, {'code': 'rest_user_invalid_id'}), None
+        return FakeResponse(200, {'id': uid, 'slug': users[uid]}), None
+    return fake_request, seen
+
+
+def test_post_by_claude_blocks_the_deploy(validator, monkeypatch):
+    fake, seen = _wp([{'id': 10, 'link': 'https://wp.test/a/', 'author': 1},
+                      {'id': 11, 'link': 'https://wp.test/b/', 'author': 6}])
+    monkeypatch.setattr(validator, '_make_api_request', fake)
+    validator.validate_authors(('claude',))
+    assert [e['type'] for e in validator.errors] == ['forbidden_author']
+    assert 'https://wp.test/b/' in validator.errors[0]['message']
+    # Only published content counts: drafts by claude are fine.
+    assert all(p.get('status') == 'publish' for e, p in seen if e.endswith(('/posts', '/pages')))
+
+
+def test_page_by_claude_blocks_the_deploy_too(validator, monkeypatch):
+    fake, _ = _wp([{'id': 10, 'link': 'https://wp.test/a/', 'author': 1}],
+                  pages=[{'id': 20, 'link': 'https://wp.test/about/', 'author': 6}])
+    monkeypatch.setattr(validator, '_make_api_request', fake)
+    validator.validate_authors(('Claude',))     # slug match ignores case
+    assert [e['type'] for e in validator.errors] == ['forbidden_author']
+
+
+def test_content_by_allowed_authors_passes(validator, monkeypatch):
+    fake, _ = _wp([{'id': 10, 'link': 'https://wp.test/a/', 'author': 1}])
+    monkeypatch.setattr(validator, '_make_api_request', fake)
+    validator.validate_authors(('claude',))
+    assert validator.errors == []
+
+
+@pytest.mark.parametrize('fail', ['/posts', '/pages', '/users/'])
+def test_check_fails_closed_when_wordpress_does_not_answer(validator, monkeypatch, fail):
+    fake, _ = _wp([{'id': 10, 'link': 'https://wp.test/a/', 'author': 1}], fail=fail)
+    monkeypatch.setattr(validator, '_make_api_request', fake)
+    validator.validate_authors(('claude',))
+    assert [e['type'] for e in validator.errors] == ['author_check_failed']
+
+
+def test_unknown_author_fails_closed(validator, monkeypatch):
+    fake, _ = _wp([{'id': 10, 'link': 'https://wp.test/a/', 'author': 99}])
+    monkeypatch.setattr(validator, '_make_api_request', fake)
+    validator.validate_authors(('claude',))
+    assert [e['type'] for e in validator.errors] == ['author_check_failed']
+
+
+def test_claude_is_a_forbidden_author_and_the_deploy_checks_it():
+    from pathlib import Path
+    from config import Config
+    assert 'claude' in Config.FORBIDDEN_AUTHOR_SLUGS
+    src = (Path(__file__).resolve().parent.parent / 'scripts' / 'validate_wordpress_source.py').read_text()
+    assert 'forbidden_author_slugs=Config.FORBIDDEN_AUTHOR_SLUGS' in src
