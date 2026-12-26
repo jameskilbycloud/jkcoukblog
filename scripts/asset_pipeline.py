@@ -15,10 +15,9 @@ Two-phase pipeline, run once per page then once per build:
   queued asset concurrently (5 workers), rewriting CSS file contents to use
   relative URLs as it writes them to disk.
 
-downloaded_assets is a set shared with wp_content_discovery.py's
-WPContentDiscovery (which also adds WordPress media-library URLs to it) —
-both extract_assets() and get_all_media_assets() write into the same
-instance so download_assets() sees everything either source found.
+downloaded_assets is the generator's set; only extract_assets() writes to
+it, so the build downloads exactly the uploads its pages reference (src,
+srcset, href, meta and JSON-LD), not the whole media library.
 
 Needs session/wp_url/target_domain/output_dir plus that shared
 downloaded_assets set. WordPressStaticGenerator.process_html() and
@@ -30,6 +29,14 @@ rewrite.
 
 import re
 import concurrent.futures
+from urllib.parse import unquote, urlparse
+
+# A media-library path, optionally with its scheme and host. Ends at
+# anything that can't be part of a URL in HTML/JSON (quotes, whitespace,
+# brackets, a srcset comma) or at a query/fragment.
+UPLOADS_REF_RE = re.compile(
+    r'(?:https?://(?P<host>[^/"\'\s<>]+))?(?P<path>/wp-content/uploads/[^"\'\s<>()?#,]+)'
+)
 
 
 class AssetPipeline:
@@ -197,6 +204,8 @@ class AssetPipeline:
             self.downloaded_assets.add(full_js_url)
             print(f"   📜 Found WPO minified JS: {js_match} -> {full_js_url}")
 
+        self._queue_upload_references(str(soup))
+
         # Look for any other cache files (general pattern)
         cache_matches = re.findall(r'(?:href|src)="([^"]*wp-content/cache[^"]+)"', str(soup))
         for cache_match in cache_matches:
@@ -210,6 +219,23 @@ class AssetPipeline:
                 full_cache_url = cache_match
             self.downloaded_assets.add(full_cache_url)
             print(f"   📦 Found cache file: {cache_match} -> {full_cache_url}")
+
+    def _queue_upload_references(self, html):
+        """Queue every media-library file the page mentions, wherever it is.
+
+        The selectors above only see src/srcset-style attributes. A page also
+        points at uploads from <a href> (WordPress's "link to media file"),
+        og:image/twitter:image meta tags and JSON-LD, where slashes may be
+        escaped as `\\/`. Only these referenced files are downloaded, not the
+        whole media library: that put every upload on the public site,
+        including images attached only to unpublished drafts.
+        """
+        hosts = {urlparse(self.wp_url).netloc, urlparse(self.target_domain).netloc}
+        for match in UPLOADS_REF_RE.finditer(html.replace('\\/', '/')):
+            host, path = match.group('host'), match.group('path')
+            if host and host not in hosts:
+                continue  # someone else's /wp-content/uploads/
+            self.downloaded_assets.add(self.wp_url + unquote(path))
 
     def download_assets(self):
         """Download all discovered assets"""

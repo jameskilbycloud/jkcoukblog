@@ -71,6 +71,8 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   ├── wp_session.py                      # Shared WP REST session factory (auth + retry/backoff)
 │   ├── incremental_builder.py             # BLAKE2b incremental build cache
 │   ├── config.py                          # Centralised configuration
+│   ├── prune_unreferenced_media.py        # Deletes uploads no page references (draft-only images, unused sizes)
+│   ├── purge_deleted_files.py             # Purges files a deploy removed from the Cloudflare cache
 │   ├── optimize_images.py                 # AVIF/WebP generation (parallel, cached)
 │   ├── optimize_css.py                    # CSS unused-selector removal + minification
 │   ├── derive_dynamic_classes.py          # Derives the JS-applied class allowlist for optimize_css.py
@@ -204,12 +206,12 @@ the same order as `make build`:
 |-------|--------------|
 | 0. Restore | Previous site from the `site` branch, incremental build cache, raw pre-transform HTML snapshot |
 | 1. Pre-flight | CSP check · WordPress source health |
-| 2. Generate | WordPress → `./static-output` (incremental) · Markdown export, `/api/`, `llms.txt` |
+| 2. Generate | WordPress → `./static-output` (incremental; only referenced uploads) · Markdown export, `/api/`, `llms.txt` · prune unreferenced uploads |
 | 3. Optimise | Images → internal links → CSS → single-pass HTML transform → standalone/changelog/stats pages → OG images → path manifest + Worker → font subset → JS minify |
 | 4. Validate | Playwright UI smoke tests · HTML, deployment, SEO and content-leak checks · SEO drift |
 | 5. Finalize | IndexNow key, `security.txt`, relative URLs — the last write |
 | 6. Publish | Build caches → `main`; `public/` → `site` (Cloudflare Pages deploys it) |
-| 7. Post-deploy | Wait for Pages · search index → KV · KV and edge cache purge · IndexNow (changed pages) · Lighthouse · Slack |
+| 7. Post-deploy | Wait for Pages · search index → KV · KV and edge cache purge (incl. deleted files) · IndexNow (changed pages) · Lighthouse · Slack |
 
 A separate, non-blocking job spell-checks recently changed posts afterwards.
 The step-by-step table, with what blocks a deploy and what doesn't, is in

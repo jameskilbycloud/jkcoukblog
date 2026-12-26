@@ -92,6 +92,13 @@ def test_generate_then_derived_then_optimise():
     assert _named('Generate static site') < _make_step('derived') < _named('Optimize images')
 
 
+def test_media_is_pruned_after_derived_and_before_images():
+    # derived output can reference uploads; encoding a file about to be
+    # deleted is wasted work.
+    assert _prereqs('generate') == ['generate-site', 'derived', 'prune-media']
+    assert _make_step('derived') < _make_step('prune-media') < _named('Optimize images')
+
+
 def test_validation_runs_after_every_build_step_and_before_finalize():
     last_build = _make_step('minify-js')
     validation = _named('Validate HTML, deployment, SEO')
@@ -123,7 +130,7 @@ def test_no_precompression_stage():
 def test_post_deploy_steps_wait_for_pages():
     wait = _named('Wait for the Cloudflare Pages deployment')
     for name in ('Upload search index', 'Purge changed HTML', 'Purge static assets',
-                 'Submit changed pages to IndexNow'):
+                 'Purge deleted files', 'Submit changed pages to IndexNow'):
         assert wait < _named(name), f'{name} must run after the Pages deployment is live'
 
 
