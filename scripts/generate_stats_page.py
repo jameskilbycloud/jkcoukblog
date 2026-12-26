@@ -16,6 +16,7 @@ from datetime import datetime
 from pathlib import Path
 
 from config import Config
+from site_fonts import font_face_css
 from build_stats import get_lighthouse_scores as _get_real_lighthouse_scores, get_git_stats
 
 TARGET_DOMAIN = Config.TARGET_DOMAIN
@@ -137,7 +138,7 @@ def generate_stats_html(lighthouse, build_metrics, git_stats):
     <meta name="twitter:description" content="Public statistics and metrics for {TARGET_HOST}">
     
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+        {font_face_css()}
         
         :root {{
             --bg-dark: #0a0a0a;

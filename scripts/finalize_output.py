@@ -9,6 +9,9 @@ to public/ and published:
      one-year expiry
   3. absolute https://<TARGET_DOMAIN>/ URLs rewritten to root-relative
      (convert_to_staging.py), so the build also works on the pages.dev host
+  4. the hashes of every inline script and handler added to the CSP in the
+     built _headers and _worker.js (csp_hashes.py), last because a hash is of
+     the exact bytes a page ships
 
 Nothing after this step rewrites the files, so what is published is exactly
 what this leaves on disk.
@@ -25,6 +28,7 @@ from pathlib import Path
 
 from config import Config
 from convert_to_staging import process_directory
+from csp_hashes import CspError, stamp as stamp_csp_hashes
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SECURITY_CONTACT = 'mailto:security@jameskilby.cloud'
@@ -67,6 +71,7 @@ def finalize(site_dir: Path) -> None:
     write_indexnow_key(site_dir)
     write_security_txt(site_dir)
     process_directory(site_dir)
+    stamp_csp_hashes(site_dir)
 
 
 def main(argv: list[str]) -> int:
@@ -74,7 +79,11 @@ def main(argv: list[str]) -> int:
     if not site_dir.is_dir():
         print(f'❌ Not a directory: {site_dir}', file=sys.stderr)
         return 1
-    finalize(site_dir)
+    try:
+        finalize(site_dir)
+    except CspError as e:
+        print(f'❌ {e}', file=sys.stderr)
+        return 1
     return 0
 
 

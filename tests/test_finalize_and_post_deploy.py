@@ -39,6 +39,8 @@ def test_finalize_relativises_links_but_keeps_canonical(tmp_path, monkeypatch):
     page = _page(tmp_path, 'a/index.html',
                  '<head><link rel="canonical" href="https://jameskilby.co.uk/a/"></head>'
                  '<body><a href="https://jameskilby.co.uk/b/">b</a></body>')
+    (tmp_path / '_headers').write_text("/*\n  Content-Security-Policy: script-src 'self'\n")
+    (tmp_path / '_worker.js').write_text('const C = /*__CSP_FROM_HEADERS_START__*/null/*__CSP_FROM_HEADERS_END__*/;')
     finalize_output.finalize(tmp_path)
     html = page.read_text()
     assert 'href="/b/"' in html
