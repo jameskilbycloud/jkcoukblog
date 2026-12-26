@@ -42,6 +42,7 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   │   ├── python-checks.yml              # pytest, ruff, ShellCheck, Worker tests on code changes
 │   │   ├── quality-checks.yml             # Lighthouse + live site formatting tests (post-deploy + daily)
 │   │   ├── crux-field-data.yml            # Scheduled Chrome UX Report field-data capture
+│   │   ├── link-check.yml                 # Weekly broken-link check of the published site → issue
 │   │   ├── wordpress-backup.yml           # WordPress backup (1st + 15th of month)
 │   │   ├── secret-scan.yml                # Gitleaks secret scanning (weekly)
 │   │   ├── rollback-site.yml              # Roll back via Cloudflare Pages deployments
@@ -292,6 +293,7 @@ Secrets (tokens, credentials) remain in environment variables and GitHub Secrets
 | `python-checks.yml` | `pytest` + `ruff` on every change under `scripts/`/`tests/` |
 | `quality-checks.yml` | Lighthouse audits + live site formatting tests (after every deploy, plus daily at 03:00 UTC) |
 | `crux-field-data.yml` | Chrome UX Report (real-user Core Web Vitals) capture — Mondays 06:17 UTC |
+| `link-check.yml` | Broken links and missing files in the published site (lychee) → one `broken-links` issue, closed when clean — Mondays 06:43 UTC |
 | `wordpress-backup.yml` | WordPress backup (1st + 15th of month) |
 | `secret-scan.yml` | Gitleaks secret scanning (on push/PR to main, plus weekly full-history scan) |
 | `rollback-site.yml` | Roll back to an earlier Cloudflare Pages deployment |

@@ -1,0 +1,101 @@
+name: Link Check
+
+# Weekly check of every link and embedded file in the published site (the
+# `site` branch, exactly what readers get): internal links and images against
+# the files, external links over HTTP. Broken links open, or update, one issue
+# labelled broken-links (which issue-to-slack posts to Slack); the issue closes
+# itself when a later run finds nothing broken.
+#
+# 403, 429 and LinkedIn's 999 count as OK: they are bot blocks and rate
+# limits, not missing pages. Absolute links to the site's own domain are left
+# out (finalize makes internal links relative, so those are checked as files).
+on:
+  schedule:
+    - cron: '43 6 * * 1'   # Mondays 06:43 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check links
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Extract the published site
+        id: site
+        run: |
+          git fetch --no-tags --depth=1 origin '+refs/heads/site:refs/remotes/origin/site'
+          mkdir -p "$RUNNER_TEMP/site"
+          git archive origin/site public | tar -x -C "$RUNNER_TEMP/site"
+          echo "dir=$RUNNER_TEMP/site/public" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse --short origin/site)" >> "$GITHUB_OUTPUT"
+          # The domain comes from config.py, the one place it is written down.
+          domain=$(cd scripts && python3 -c "from config import Config; print(Config.TARGET_DOMAIN.rstrip('/'))")
+          echo "domain_re=^${domain//./\\.}" >> "$GITHUB_OUTPUT"
+
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          fail: false
+          output: ${{ runner.temp }}/lychee.md
+          workingDirectory: ${{ steps.site.outputs.dir }}
+          # file://<host>: lychee reads protocol-relative //host/… URLs as
+          # local files; the hosts are third-party embeds, not site files.
+          args: >-
+            --no-progress
+            --root-dir ${{ steps.site.outputs.dir }}
+            --index-files index.html
+            --max-concurrency 16
+            --timeout 20
+            --max-retries 2
+            --accept '200..=299,403,429,999'
+            --exclude '${{ steps.site.outputs.domain_re }}'
+            --exclude '^https?://(localhost|127\.|10\.|192\.168\.)'
+            --exclude '^file://[^/]'
+            './**/*.html'
+
+      - name: Open, update or close the broken-links issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXIT_CODE: ${{ steps.lychee.outputs.exit_code }}
+          REPORT: ${{ runner.temp }}/lychee.md
+          SITE_SHA: ${{ steps.site.outputs.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create broken-links --color d93f0b \
+            --description 'Found by the weekly link check' --force >/dev/null
+          issue=$(gh issue list --label broken-links --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ "$EXIT_CODE" = "0" ]; then
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" --comment "No broken links in site@${SITE_SHA} ($RUN_URL)."
+            fi
+            echo "No broken links."
+            exit 0
+          fi
+          {
+            echo "The weekly link check found broken links in the published site (site@${SITE_SHA}, [run]($RUN_URL))."
+            echo
+            echo "Fix them in WordPress (or the generator, for links it writes); the next run closes this issue when nothing is broken."
+            echo
+            cat "$REPORT"
+          } > "$RUNNER_TEMP/body.md"
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --body-file "$RUNNER_TEMP/body.md"
+            echo "Updated issue #$issue"
+          else
+            gh issue create --title "Broken links on the site" --label broken-links \
+              --body-file "$RUNNER_TEMP/body.md"
+          fi
