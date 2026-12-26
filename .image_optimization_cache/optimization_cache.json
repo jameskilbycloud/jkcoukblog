@@ -56033,5 +56033,15 @@
     "avif_created": true,
     "webp": "wp-content/uploads/2026/12/homelab-power-widget-diagram-1536x922.webp",
     "avif": "wp-content/uploads/2026/12/homelab-power-widget-diagram-1536x922.avif"
+  },
+  "wp-content/uploads/2026/12/apple-menu-icon.png": {
+    "hash": "b8c560fdf67288434777ea76e5175d90",
+    "optimized_at": "2026-12-26T11:07:28.006930",
+    "optimized_size": 550,
+    "timestamp": 1798283248.006946,
+    "webp_created": true,
+    "avif_created": true,
+    "webp": "wp-content/uploads/2026/12/apple-menu-icon.webp",
+    "avif": "wp-content/uploads/2026/12/apple-menu-icon.avif"
   }
 }
