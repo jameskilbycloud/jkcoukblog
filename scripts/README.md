@@ -14,10 +14,8 @@ list, one line per file, is the repository structure in the
 | Generate static site from WordPress | `wp_to_static_generator.py` | ✅ CI/CD |
 | Validate WordPress before generation | `validate_wordpress_source.py` | ✅ CI/CD |
 | Spell check with AI | `ollama_spell_checker.py` | ✅ CI/CD |
-| Spell check with auto-fix | `wp_spell_check_and_fix.py` | 🔧 Manual |
 | Optimize images (AVIF/WebP) | `optimize_images.py` | ✅ CI/CD |
 | Test live site manually | `test_live_site_formatting.py` | 🔧 Manual |
-| Manage build cache | `manage_build_cache.py` | 🔧 Manual |
 | Purge Cloudflare cache | `purge_static_cache.sh` | ✅ CI/CD |
 
 ## Legend
@@ -257,7 +255,7 @@ These scripts run automatically as part of the `.github/workflows/deploy-static-
 
 ---
 
-## Development & Utility Scripts (3 scripts)
+## Development & Utility Scripts (1 script)
 
 These scripts are for manual use during development or debugging.
 
@@ -278,40 +276,6 @@ These scripts are for manual use during development or debugging.
 - Performance headers
 
 **When to use:** Manual verification after deployment or when debugging issues on the live site
-
----
-
-### Alternative Tools
-
-#### `wp_spell_check_and_fix.py` 🔧
-**Purpose:** Spell checker with auto-fix capability
-**What it does:** Alternative spell checker that can automatically correct misspellings in WordPress
-**Usage:** `python3 scripts/wp_spell_check_and_fix.py`
-**Key difference from ollama_spell_checker.py:**
-- **Auto-fix:** Writes corrections back to WordPress
-- **Simpler:** Uses only pyspellchecker (no AI)
-- **Manual:** Not in automated workflow
-
-**When to use:** When you want to quickly auto-correct common misspellings in WordPress posts
-
-**Note:** For automated spell checking in CI/CD, use `ollama_spell_checker.py` instead.
-
----
-
-### Cache Management
-
-#### `manage_build_cache.py` 🔧
-**Purpose:** Manage incremental builder cache
-**What it does:** View, clear, or get stats about the incremental build cache
-**Usage:**
-- `python3 scripts/manage_build_cache.py view` - View cache contents
-- `python3 scripts/manage_build_cache.py clear` - Clear cache
-- `python3 scripts/manage_build_cache.py stats` - Show cache statistics
-
-**When to use:**
-- Debugging incremental build issues
-- Forcing a full rebuild
-- Understanding what's cached
 
 ---
 
@@ -371,8 +335,7 @@ IndexNow. Each step is a Makefile target; `make help` lists them.
 2. Run `test_live_site_formatting.py` (after deploying to staging)
 
 ### "I want to force a full rebuild"
-1. Run `manage_build_cache.py clear`
-2. Trigger workflow
+Run the `force-full-deploy.yml` workflow (`gh workflow run force-full-deploy.yml`). A change to the generator or any module it imports also triggers a full rebuild by itself.
 
 ### "I want to check WordPress health"
 ```bash
@@ -384,11 +347,6 @@ python3 scripts/validate_wordpress_source.py
 ```bash
 python3 scripts/test_csp.py                # All providers
 python3 scripts/test_csp.py plausible      # Plausible only
-```
-
-### "I want to auto-fix spelling mistakes"
-```bash
-python3 scripts/wp_spell_check_and_fix.py
 ```
 
 ---

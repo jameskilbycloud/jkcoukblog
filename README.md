@@ -113,11 +113,9 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   ├── generate_stats_page.py             # Generates Plausible stats embed page
 │   ├── generate_build_report.py           # Build metrics reporting
 │   ├── build_stats.py                     # Shared Lighthouse/git stats helpers (changelog + stats page)
-│   ├── finalize_output.py                 # Last build step: IndexNow key, security.txt, relative URLs
+│   ├── finalize_output.py                 # Last build step: IndexNow key, security.txt, relative URLs, CSP hashes
 │   ├── convert_to_staging.py              # Absolute → root-relative URLs (used by finalize_output.py)
 │   ├── ollama_spell_checker.py            # AI spell checker (Ollama/Llama)
-│   ├── wp_spell_check_and_fix.py          # WordPress spell check + auto-fix
-│   ├── manage_build_cache.py              # Build cache management tool
 │   ├── cf_kv_client.py                    # Shared Cloudflare Workers KV helpers
 │   ├── upload_search_index.py             # Search index → Workers KV (post-deploy)
 │   ├── purge_html_kv_cache.py             # Bulk-delete html:* entries from KV
@@ -149,7 +147,6 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 ├── workers/                               # Cloudflare Workers (deployed independently)
 │   ├── search-api.js                      # Search API endpoint
 │   └── slack-notification-handler.js      # Slack webhook handler
-├── assets/fonts/                          # Font assets
 ├── Makefile                               # Build pipeline targets (make help)
 ├── CONTRIBUTING.md                        # Contribution guidelines
 ├── wrangler.toml                          # Cloudflare Wrangler configuration

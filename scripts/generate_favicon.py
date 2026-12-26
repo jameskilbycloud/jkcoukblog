@@ -33,7 +33,7 @@ except ImportError as e:  # pragma: no cover
     sys.exit(1)
 
 ROOT = Path(__file__).resolve().parent.parent
-ANTON_WOFF2 = ROOT / 'scripts' / 'fonts' / 'anton-v27-latin-400.woff2'
+ANTON_WOFF2 = ROOT / 'scripts' / 'assets' / 'fonts' / 'anton-v27-latin-400.woff2'
 OUT_DIR = ROOT / 'scripts' / 'static-files'
 
 INK = (10, 10, 10, 255)        # #0a0a0a
