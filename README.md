@@ -41,7 +41,6 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   │   ├── force-full-deploy.yml          # Full (non-incremental) rebuild trigger
 │   │   ├── python-checks.yml              # pytest, ruff, ShellCheck, Worker tests on code changes
 │   │   ├── quality-checks.yml             # Lighthouse + live site formatting tests (post-deploy + daily)
-│   │   ├── crux-field-data.yml            # Scheduled Chrome UX Report field-data capture
 │   │   ├── link-check.yml                 # Weekly broken-link check of the published site → issue
 │   │   ├── wordpress-backup.yml           # WordPress backup (1st + 15th of month)
 │   │   ├── secret-scan.yml                # Gitleaks secret scanning (weekly)
@@ -101,7 +100,6 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   ├── validate_wordpress_source.py       # Pre-build WordPress health check
 │   ├── drift_baseline.py                  # SEO drift check — catches silent regressions on
 │   │                                      #   unattended auto-deploys
-│   ├── fetch_crux_metrics.py              # Real Core Web Vitals field data from the CrUX API
 │   ├── fetch_gsc.py                       # Google Search Console indexing/coverage data
 │   ├── test_csp.py                        # CSP validation (Utterances, Credly, Plausible)
 │   ├── test_interactive_ui.py             # Playwright interactive UI smoke tests
@@ -289,7 +287,6 @@ Secrets (tokens, credentials) remain in environment variables and GitHub Secrets
 | `force-full-deploy.yml` | Full (non-incremental) rebuild — manual, and weekly on Sundays 03:00 UTC |
 | `python-checks.yml` | `pytest` + `ruff` on every change under `scripts/`/`tests/` |
 | `quality-checks.yml` | Lighthouse audits + live site formatting tests (after every deploy, plus daily at 03:00 UTC) |
-| `crux-field-data.yml` | Chrome UX Report (real-user Core Web Vitals) capture — Mondays 06:17 UTC |
 | `link-check.yml` | Broken links and missing files in the published site (lychee) → one `broken-links` issue, closed when clean — Mondays 06:43 UTC |
 | `wordpress-backup.yml` | WordPress backup (1st + 15th of month) |
 | `secret-scan.yml` | Gitleaks secret scanning (on push/PR to main, plus weekly full-history scan) |

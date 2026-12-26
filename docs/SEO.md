@@ -185,35 +185,13 @@ https://search.google.com/test/rich-results
 
 ## Monitoring (Core Web Vitals + drift)
 
-Two repo-native monitoring tools replace the lab/estimate guesswork from the
-June 2026 audit with measured signals.
+### Core Web Vitals — field data
 
-### Core Web Vitals — field data (CrUX)
-
-`scripts/fetch_crux_metrics.py` pulls **real** p75 LCP / INP / CLS from the
-Chrome UX Report API — the same field data Google uses for the
-page-experience signal. This is the only perf number worth tuning against;
-Lighthouse/PSI lab scores are estimates.
-
-```bash
-export CRUX_API_KEY=...        # free key: https://goo.gle/crux-api-key
-make crux                      # origin, PHONE form factor → data/crux-latest.json (same file the weekly workflow updates)
-python3 scripts/fetch_crux_metrics.py --form-factor DESKTOP
-python3 scripts/fetch_crux_metrics.py --url https://jameskilby.co.uk/some/post/
-```
-
-- **Setup:** add `CRUX_API_KEY` as a GitHub secret. The `.github/workflows/crux-field-data.yml`
-  workflow then runs it weekly (and on demand via `workflow_dispatch`), writing
-  `data/crux-latest.json` and committing changes. The CrUX API needs only this
-  key (no OAuth).
-- **Current state (2026-07):** the origin is below CrUX's traffic threshold, so
-  there is **no field data yet** (`data/crux-latest.json` records `data: null`).
-  The workflow starts capturing real p75 LCP/INP/CLS automatically once traffic
-  crosses the threshold — until then, tune against nothing, not the Lighthouse
-  lab estimate.
-- Low-traffic URLs legitimately return "no field data" — that's reported, not
-  treated as an error. Origin-level data is the most reliable for this site.
-- GSC query-level data (OAuth) is a possible follow-up; CrUX covers CWV.
+The site is often below the Chrome UX Report's traffic threshold, so the repo
+has no CrUX job: a weekly one was removed in December 2026, after its API key
+went unset and it had failed for weeks. When field data exists it appears in the
+Search Console Core Web Vitals report and on PageSpeed Insights; check there
+before tuning against the Lighthouse lab scores.
 
 ### SEO drift baseline
 
