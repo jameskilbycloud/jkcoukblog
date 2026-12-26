@@ -18,6 +18,10 @@ from pathlib import Path
 
 from build_stats import get_lighthouse_scores, get_git_stats
 from config import Config
+from site_fonts import font_face_css
+
+TARGET_DOMAIN = Config.TARGET_DOMAIN.rstrip('/')
+TARGET_HOST = TARGET_DOMAIN.split('://', 1)[-1]
 
 HISTORY_REL = Path('changelog/lighthouse-history.json')
 
@@ -225,9 +229,9 @@ def generate_changelog_html(lighthouse_scores, git_stats, changes):
         in at source prevents the post-transform overwrite from undoing it.
     -->
     <meta name="robots" content="noindex, follow">
-    <link rel="canonical" href="https://jameskilby.co.uk/changelog/">
+    <link rel="canonical" href="{TARGET_DOMAIN}/changelog/">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+        {font_face_css()}
         
         :root {{
             --bg-dark: #0a0a0a;
@@ -502,7 +506,7 @@ def generate_changelog_html(lighthouse_scores, git_stats, changes):
             }}
         }}
     </style>
-    <script defer data-cfasync="false" data-domain="jameskilby.co.uk" src="/js/script.js"></script>
+    <script defer data-cfasync="false" data-domain="{TARGET_HOST}" src="/js/script.js"></script>
 </head>
 <body>
     <div class="container">
@@ -689,7 +693,7 @@ def main(argv=None):
     
     print("\n✅ Changelog generated successfully!")
     print(f"   📄 Output: {output_file}")
-    print("   🌐 URL: https://jameskilby.co.uk/changelog/")
+    print(f"   🌐 URL: {TARGET_DOMAIN}/changelog/")
     print(f"   📊 Lighthouse Performance: {lighthouse_scores['performance']}/100")
     print(f"   📈 Total Commits: {git_stats['total_commits']}")
     print(f"   📝 Recent Changes: {len(changes)}")

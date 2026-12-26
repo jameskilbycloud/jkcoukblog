@@ -230,7 +230,7 @@ console.log('[Search] Script loaded');
         // renders see-through over the page. An inline !important is the one
         // author declaration that beats a stylesheet !important, so every div
         // surface below (overlay, panel, header, result number badge) needs it.
-        let html = `<div class="search-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85) !important; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 20px; overflow-y: auto; animation: fadeIn 0.2s ease;" onclick="if(event.target===this) this.remove()">
+        let html = `<div class="search-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85) !important; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 20px; overflow-y: auto; animation: fadeIn 0.2s ease;">
             <div style="background: #171613 !important; border: 1px solid #33322e; border-radius: 0; max-width: 650px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.7); animation: slideUp 0.3s ease; margin-top: 20px;">
                 <div style="padding: 20px; border-bottom: 1px solid #33322e; background: #1c1b17 !important; position: sticky; top: 0; z-index: 10;">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
@@ -238,7 +238,7 @@ console.log('[Search] Script loaded');
                             <div style="font-size: 13px; color: #f6821f; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace;">Search Results</div>
                             <div style="font-size: 16px; font-weight: 700; color: #f5f3ee; word-break: break-word;">` + results.length + ` result` + (results.length !== 1 ? 's' : '') + `</div>
                         </div>
-                        <button onclick="this.closest('.search-overlay').remove()" style="background: transparent; border: 1px solid #262625; font-size: 20px; cursor: pointer; color: #c8c5bd; padding: 0; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 0; transition: all 0.2s; flex-shrink: 0;" onmouseover="this.style.borderColor='#f6821f';this.style.color='#f6821f'" onmouseout="this.style.borderColor='#262625';this.style.color='#c8c5bd'">×</button>
+                        <button type="button" class="search-overlay-close" aria-label="Close search results" style="background: transparent; border: 1px solid #262625; font-size: 20px; cursor: pointer; color: #c8c5bd; padding: 0; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 0; transition: all 0.2s; flex-shrink: 0;">×</button>
                     </div>
                 </div>
                 <div style="overflow-y: auto; max-height: calc(75vh - 120px);">`;
@@ -255,7 +255,7 @@ console.log('[Search] Script loaded');
                 const highlightedDesc = highlightSearchTerms((item.description || '').substring(0, 150), query);
                 const safeUrl = /^https?:\/\//.test(item.url) ? item.url : '#';
 
-                html += `<a href="` + safeUrl + `" style="display: block; padding: 16px; border-bottom: 1px solid #2a2925; text-decoration: none; color: inherit; transition: background-color 0.15s;" onmouseover="this.style.background='#232019'" onmouseout="this.style.background='transparent'">
+                html += `<a class="search-overlay-result" href="` + safeUrl + `" style="display: block; padding: 16px; border-bottom: 1px solid #2a2925; text-decoration: none; color: inherit; transition: background-color 0.15s;">
                     <div style="display: flex; align-items: flex-start; gap: 10px;">
                         <div style="flex-shrink: 0; width: 28px; height: 28px; background: #f6821f !important; border-radius: 0; display: flex; align-items: center; justify-content: center; color: #0a0a0a; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace;">` + (idx + 1) + `</div>
                         <div style="flex: 1; min-width: 0;">
@@ -273,12 +273,25 @@ console.log('[Search] Script loaded');
             <style>
                 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
                 @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+                /* Hover states live here, not in inline on* handlers: the
+                   CSP allows no inline event handlers. !important beats the
+                   inline border/colour the button is drawn with. */
+                .search-overlay-close:hover, .search-overlay-close:focus-visible { border-color: #f6821f !important; color: #f6821f !important; }
+                .search-overlay-result:hover, .search-overlay-result:focus-visible { background: #232019 !important; }
             </style>
         </div>`;
         
         const div = document.createElement('div');
         div.innerHTML = html;
-        document.body.appendChild(div.firstChild);
+        const overlay = div.firstChild;
+        // Listeners, not inline onclick: the CSP blocks inline handlers.
+        overlay.addEventListener('click', function(event) {
+            if (event.target === overlay) overlay.remove();
+        });
+        overlay.querySelector('.search-overlay-close').addEventListener('click', function() {
+            overlay.remove();
+        });
+        document.body.appendChild(overlay);
     }
     
     function hideResults() {
