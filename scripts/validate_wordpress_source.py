@@ -27,7 +27,8 @@ from bs4 import BeautifulSoup
 class WordPressSourceValidator:
     """Validates WordPress source health before static generation."""
 
-    def __init__(self, wp_url: str, auth_token: str, skip_seo: bool = False, verbose: bool = False):
+    def __init__(self, wp_url: str, auth_token: str, skip_seo: bool = False, verbose: bool = False,
+                 forbidden_author_slugs: Tuple[str, ...] = ()):
         """
         Initialize validator.
 
@@ -41,6 +42,7 @@ class WordPressSourceValidator:
         self.auth_token = auth_token
         self.skip_seo = skip_seo
         self.verbose = verbose
+        self.forbidden_author_slugs = tuple(forbidden_author_slugs)
 
         # Set up HTTP session with authentication. The shared factory adds
         # retry/backoff and a real session-wide timeout — the previous
@@ -549,6 +551,71 @@ class WordPressSourceValidator:
 
         self._log(f"   ✅ Validated {len(pages)} pages")
 
+    def validate_authors(self, forbidden_slugs) -> None:
+        """Block the deploy if a published post or page has a forbidden author.
+
+        Fails closed: if the content or an author can't be read, that is an
+        error too, because a check that quietly passes when WordPress doesn't
+        answer would let exactly what it exists to stop go live.
+        """
+        self._log("\n✍️  Checking authors of published content...")
+        forbidden = {s.lower() for s in forbidden_slugs}
+        items = []
+        for kind in ('posts', 'pages'):
+            fetched, error = self._fetch_all_strict(
+                f'/wp-json/wp/v2/{kind}', {'status': 'publish', '_fields': 'id,link,author'})
+            if error:
+                self.errors.append({'type': 'author_check_failed',
+                                    'message': f'Could not list published {kind} to check authors: {error}'})
+                self._log(f"   ❌ Could not list published {kind}: {error}")
+                return
+            items += fetched
+
+        slugs = {}
+        for author_id in sorted({item.get('author') for item in items}, key=str):
+            response, error = self._make_api_request(
+                f'/wp-json/wp/v2/users/{author_id}', {'_fields': 'id,slug'})
+            if error or response is None or response.status_code != 200:
+                why = error or f'HTTP {getattr(response, "status_code", "?")}'
+                self.errors.append({'type': 'author_check_failed',
+                                    'message': f'Could not look up author {author_id}: {why}'})
+                self._log(f"   ❌ Could not look up author {author_id}: {why}")
+                return
+            slugs[author_id] = (response.json().get('slug') or '').lower()
+
+        bad = [item for item in items if slugs.get(item.get('author')) in forbidden]
+        for item in bad:
+            self.errors.append({
+                'type': 'forbidden_author',
+                'message': (f"Published by '{slugs[item['author']]}', which must never "
+                            f"author live content: {item.get('link')} (id {item.get('id')}). "
+                            "Change the author in WordPress."),
+            })
+        self.stats['authors_checked'] = len(slugs)
+        if bad:
+            self._log(f"   ❌ {len(bad)} published item(s) by a forbidden author")
+        else:
+            self._log(f"   ✅ {len(items)} published posts and pages, none by "
+                      f"{', '.join(sorted(forbidden))}")
+
+    def _fetch_all_strict(self, endpoint: str, params: Dict) -> Tuple[List[Dict], Optional[str]]:
+        """Every page of a collection, or an error: never a silent partial list."""
+        items, page = [], 1
+        while True:
+            response, error = self._make_api_request(endpoint, {**params, 'per_page': 100, 'page': page})
+            if error or response is None:
+                return [], error or 'no response'
+            if response.status_code != 200:
+                return [], f'HTTP {response.status_code} on page {page}'
+            try:
+                items += response.json()
+                total = int(response.headers.get('X-WP-TotalPages', 1))
+            except (ValueError, TypeError) as e:
+                return [], f'unreadable response on page {page}: {e}'
+            if page >= total:
+                return items, None
+            page += 1
+
     def validate_media_library(self):
         """Validate media library items are accessible."""
         self._log("\n🖼️  Validating media library...")
@@ -615,6 +682,7 @@ class WordPressSourceValidator:
             'endpoint_unreachable', 'endpoint_error',
         ),
         'Content gaps': ('no_posts', 'no_media'),
+        'Authorship': ('forbidden_author', 'author_check_failed'),
     }
 
     def _print_warning_rollup(self):
@@ -750,6 +818,8 @@ class WordPressSourceValidator:
         # Step 3: Validate content
         self.validate_posts()
         self.validate_pages()
+        if self.forbidden_author_slugs:
+            self.validate_authors(self.forbidden_author_slugs)
         self.validate_media_library()
 
         # Step 4: Generate report and summary
@@ -809,7 +879,8 @@ def main():
         wp_url=wp_url,
         auth_token=auth_token,
         skip_seo=args.skip_seo,
-        verbose=args.verbose
+        verbose=args.verbose,
+        forbidden_author_slugs=Config.FORBIDDEN_AUTHOR_SLUGS,
     )
 
     success = validator.validate_all()

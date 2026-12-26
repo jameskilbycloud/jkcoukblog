@@ -105,6 +105,12 @@ class Config:
     # redirect. The Utterances app must be installed on this repo.
     UTTERANCES_REPO = GITHUB_REPO
 
+    # WordPress accounts that may draft and edit but must never be the author
+    # of anything published: validate_wordpress_source.py fails the deploy if
+    # a published post or page has one of these as its author. 'claude' is
+    # the account Claude Code edits through.
+    FORBIDDEN_AUTHOR_SLUGS = ('claude',)
+
     # Site logo, used as the default og:image fallback and the Organization
     # JSON-LD logo. Path is relative to TARGET_DOMAIN.
     DEFAULT_OG_IMAGE_PATH = '/wp-content/uploads/2025/12/ChatGPT-Image-Dec-17-2025-at-09_03_10-PM.png'
