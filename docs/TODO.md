@@ -52,10 +52,6 @@ Shipped since 2026-12-08: #259 (Plausible visitor IPs, 404s tracked as an event,
 - [ ] **Thin pages that get traffic:** ubuntu-disk-expansion-steps (199 words) and unifi-dhcp-option-43 (401 words). Aim for more than 600 words, with steps, commands and troubleshooting.
 - [ ] **Titles over 60 characters (9 left):** the worst is vsphere-power-management-driven-by-ansible at 74.
 
-## Typo patches
-
-- [ ] Work through [`typo-patches-pending.md`](typo-patches/typo-patches-pending.md) by hand in WordPress. A check on 2026-12-17 found 74 of its 130 patches still unfixed on the live site. Delete `docs/typo-patches/` when it's done.
-
 ## WordPress (James)
 
 - [ ] Rename the `admin` login (the author slug is already `james-kilby`). Cloudflare Access protects the login page, so this is low risk.

@@ -85,14 +85,7 @@ Secrets are stored in GitHub Secrets (repository settings) and accessed via envi
 | `docs/` | Project documentation |
 | `workers/` | Cloudflare Workers (search API, Slack notifier) |
 
-## Working Artifacts
+## Content fixes
 
-Some files under `docs/` are data, not documentation — know their lifecycle
-before deleting or editing them:
-
-| File | Lifecycle |
-|------|-----------|
-| `docs/typo-patches/typo-patches-pending.md` | The typo fixes from the June 2026 audit that still need making by hand in WordPress (the full audit and the script that applied the rest are in git history). Delete the directory once the list is done. |
-
-Content fixes belong in WordPress (the source of truth) when possible — the
-patch files exist for batch corrections applied via the REST API.
+Content fixes belong in WordPress, the source of truth, never in `public/`.
+Batch corrections go through the REST API.
