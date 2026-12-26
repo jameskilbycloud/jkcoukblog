@@ -25,7 +25,7 @@ WORKERS ?= 4
         pages og-images site-manifest subset-fonts minify-js \
         validate validate-source test-csp validate-content validate-html \
         validate-deployment validate-seo validate-leaks drift drift-snapshot \
-        finalize lint test indexnow crux spell-check fetch-site deploy-local \
+        finalize lint test indexnow spell-check fetch-site deploy-local \
         purge-kv-cache purge-kv-cache-dry-run clean
 
 help: ## Show available targets
@@ -163,9 +163,6 @@ test: ## pytest unit tests + Worker tests
 
 indexnow: ## Submit every indexable page to IndexNow (CI submits only changed pages)
 	python3 scripts/submit_indexnow.py $(OUTPUT_DIR)
-
-crux: ## Fetch real Core Web Vitals field data from CrUX (requires CRUX_API_KEY)
-	python3 scripts/fetch_crux_metrics.py --out data/crux-latest.json
 
 SPELL_POSTS ?= 3
 
