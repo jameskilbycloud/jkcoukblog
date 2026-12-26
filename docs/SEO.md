@@ -223,7 +223,7 @@ HTTP security headers protect against common web vulnerabilities and improve SEO
 
 #### Content Security Policy (CSP)
 ```
-Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' plausible.jameskilby.cloud utteranc.es static.cloudflareinsights.com cdn.credly.com cdn.youracclaim.com; ...
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' plausible.jameskilby.cloud utteranc.es static.cloudflareinsights.com; ...
 ```
 Abridged. The full policy is the `Content-Security-Policy` line in the repo-root `_headers` file, which the build also stamps into the Worker. Run `make test-csp` after changing it.
 
@@ -254,7 +254,7 @@ Disables unnecessary browser features.
 
 ### Configuration
 
-The headers are defined in the repo-root `_headers` file, which the generator copies into the build (`site_artifacts_builder.py`). Pages applies `_headers` to static files; the Worker (`_worker.template.js`) re-applies the same headers to the HTML responses it builds itself, with the CSP line stamped in from `_headers` at build time. `scripts/test_csp.py` reads `_headers` and fails the build if the CSP would block Utterances, Plausible or Credly.
+The headers are defined in the repo-root `_headers` file, which the generator copies into the build (`site_artifacts_builder.py`). Pages applies `_headers` to static files; the Worker (`_worker.template.js`) re-applies the same headers to the HTML responses it builds itself, with the CSP line stamped in from `_headers` at build time. `scripts/test_csp.py` reads `_headers` and fails the build if the CSP would block Utterances or Plausible.
 
 ### Verification
 Check headers:

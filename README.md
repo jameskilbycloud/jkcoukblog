@@ -101,7 +101,7 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   ├── drift_baseline.py                  # SEO drift check — catches silent regressions on
 │   │                                      #   unattended auto-deploys
 │   ├── fetch_gsc.py                       # Google Search Console indexing/coverage data
-│   ├── test_csp.py                        # CSP validation (Utterances, Credly, Plausible)
+│   ├── test_csp.py                        # CSP validation (Utterances, Plausible)
 │   ├── test_interactive_ui.py             # Playwright interactive UI smoke tests
 │   ├── test_live_site_formatting.py       # Live site formatting + performance tests
 │   ├── markdown_exporter.py               # Exports content as Markdown
@@ -241,7 +241,7 @@ The step-by-step table, with what blocks a deploy and what doesn't, is in
 - IndexNow submission after deployment (Google discovers the sitemap via robots.txt + Search Console)
 
 ### 🔒 Security
-- Content Security Policy in the repo-root `_headers` (stamped into the Worker at build time); `test_csp.py` fails the build if it would block Utterances, Plausible or Credly
+- Content Security Policy in the repo-root `_headers` (stamped into the Worker at build time); `test_csp.py` fails the build if it would block Utterances or Plausible
 - Inline script detection in content validator
 - Mixed content detection
 - Gitleaks secret scanning (pre-commit hook + weekly workflow)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Consolidated CSP test — validates that the deployed CSP allows all required
-third-party services (Utterances, Credly, Plausible).
+third-party services (Utterances, Plausible).
 
 The CSP lives in _headers (Cloudflare Pages applies it after the worker, so
 that's the source of truth). Validation reads from _headers directly.
@@ -9,7 +9,7 @@ that's the source of truth). Validation reads from _headers directly.
 Usage:
     python3 scripts/test_csp.py              # Test all providers
     python3 scripts/test_csp.py utterances   # Test one provider
-    python3 scripts/test_csp.py credly plausible  # Test specific providers
+    python3 scripts/test_csp.py plausible         # Test specific providers
 """
 
 import sys
@@ -29,15 +29,6 @@ PROVIDERS = {
         },
         'blocked_msg': 'Utterances will be blocked by CSP!',
         'success_msg': 'CSP correctly configured for Utterances!',
-    },
-    'credly': {
-        'label': 'Credly certification badges',
-        'checks': {
-            'script-src': ['cdn.credly.com', 'cdn.youracclaim.com'],
-            'frame-src': ['www.credly.com', 'www.youracclaim.com'],
-        },
-        'blocked_msg': 'Credly certification badges will be blocked by CSP!',
-        'success_msg': 'CSP correctly configured for Credly badges!',
     },
     'plausible': {
         # This site uses self-hosted Plausible at plausible.jameskilby.cloud

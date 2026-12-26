@@ -58,7 +58,6 @@ Shipped since 2026-12-08: #259 (Plausible visitor IPs, 404s tracked as an event,
 - [ ] Tidy the 61 drafts; several are empty placeholders. Five unused draft images were left in the media library on purpose.
 
 ## Code (lower priority)
-- [ ] Replace the Credly badge embeds (About page and one certification post) with static badge images linking to Credly: removes Credly's script and frames.
 - [ ] Load Utterances comments only when a reader asks for them (83 posts), so GitHub doesn't see every reader.
 - [ ] Click-to-play placeholders for the YouTube and Acast players on `/media/`.
 

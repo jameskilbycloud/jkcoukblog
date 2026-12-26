@@ -202,7 +202,7 @@ jobs:
 
     # ─── 1. Pre-flight ────────────────────────────────────────────
 
-    - name: Validate CSP (Utterances, Plausible, Credly)
+    - name: Validate CSP (Utterances, Plausible)
       # Reads only the repo-root _headers file; no WordPress access needed.
       run: make test-csp
 
