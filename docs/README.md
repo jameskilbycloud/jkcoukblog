@@ -30,6 +30,8 @@ Welcome to the jkcoukblog documentation! This site automatically converts a Word
 ### SEO evidence
 - [seo/](seo/) - Dated site audits (Search Console + Plausible + live crawl) and the monthly reports in `seo/monthly/`; the latest audit is the basis for TODO.md
 - [Style/style-guide.md](Style/style-guide.md) - Blog voice, formatting and visual style
+- [Style/pre-publish-checklist.html](Style/pre-publish-checklist.html) - Checklist to run through before publishing a post
+- [Style/wordpress-post-template.html](Style/wordpress-post-template.html) - Starting skeleton for a new post (paste into WordPress's code editor)
 
 ## 🚀 Quick Links
 

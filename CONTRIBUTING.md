@@ -92,7 +92,7 @@ before deleting or editing them:
 
 | File | Lifecycle |
 |------|-----------|
-| `docs/typo-patches/` (`typo-patches.json`, `typo-patches.md`, `typo-patches-pending.md`) | Typo fixes from the June 2026 audit. The workflow and script that applied them were removed (see git history for `scripts/apply_typo_patches.py`); the remaining fixes are made by hand in WordPress. Delete the directory once the pending list is done. |
+| `docs/typo-patches/typo-patches-pending.md` | The typo fixes from the June 2026 audit that still need making by hand in WordPress (the full audit and the script that applied the rest are in git history). Delete the directory once the list is done. |
 
 Content fixes belong in WordPress (the source of truth) when possible — the
 patch files exist for batch corrections applied via the REST API.
