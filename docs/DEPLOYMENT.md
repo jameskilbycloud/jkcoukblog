@@ -179,7 +179,7 @@ the change that broke the site on `main` first.
 |----------|---------|--------------|
 | `force-full-deploy.yml` | Manual · Sundays 03:00 UTC | Deletes the incremental caches, then dispatches a deploy with `force_static_purge=true`. Manual runs can set `reencode_images=true` to re-encode every AVIF/WebP from source |
 | `quality-checks.yml` | Dispatched after each deploy · daily 03:00 UTC · manual | Lighthouse + live-site formatting checks against production; records scores to `data/lighthouse-latest.json` on `main` |
-| `wordpress-backup.yml` | 1st + 15th of the month · manual | WordPress backup |
+| `wordpress-backup.yml` | 1st + 15th of the month · manual | WordPress backup: database (SSH + `docker exec`) and REST export of posts, pages and media, uploaded to S3 on TrueNAS in the lab. Never a GitHub artifact, because the repo is public. Secrets are listed in the workflow header |
 
 ---
 
