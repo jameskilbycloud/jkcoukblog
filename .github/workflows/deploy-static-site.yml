@@ -36,6 +36,18 @@ on:
         options:
           - 'false'
           - 'true'
+      runner:
+        # auto: the Mac runner when it's online and idle, else Linux (see
+        # pick-runner). Pin one to compare build times or work around a
+        # broken runner.
+        description: 'Runner for this deploy'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - 'auto'
+          - 'macOS'
+          - 'Linux'
       reencode_images:
         # Re-encode every AVIF/WebP from its source instead of reusing the
         # previous build's (optimize_images.py --force). Only for an encoder
@@ -62,10 +74,39 @@ concurrency:
   cancel-in-progress: false  # queue behind a running deploy, never cancel it
 
 jobs:
+  pick-runner:
+    # Two self-hosted runners can build the site: the M1 Mac mini, which is
+    # several times faster on the CPU-bound steps, and the Linux VM. GitHub
+    # has no runner preference of its own (given two matching runners, the
+    # first free one takes the job), so this job asks the API and hands the
+    # build its labels: the Mac when it's online and idle, else Linux.
+    #
+    # Listing runners needs a fine-grained token with Administration: read
+    # on this repo (RUNNER_STATUS_TOKEN). Without it, or if the call fails,
+    # the build goes to Linux: this job never blocks a deploy. Backups and
+    # rollbacks are pinned to Linux in their own workflows.
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      labels: ${{ steps.pick.outputs.labels }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        sparse-checkout: scripts/ci/pick_deploy_runner.sh
+        sparse-checkout-cone-mode: false
+    - name: Pick the runner
+      id: pick
+      env:
+        GH_TOKEN: ${{ secrets.RUNNER_STATUS_TOKEN }}
+        REQUESTED: ${{ github.event.inputs.runner || 'auto' }}
+        REPO: ${{ github.repository }}
+      run: bash scripts/ci/pick_deploy_runner.sh
+
   build-and-deploy:
     # Self-hosted: WordPress sits behind Cloudflare Access, which a
-    # GitHub-hosted runner can't reach.
-    runs-on: self-hosted
+    # GitHub-hosted runner can't reach. Mac or Linux, as pick-runner chose.
+    needs: [pick-runner]
+    runs-on: ${{ fromJSON(needs.pick-runner.outputs.labels) }}
     # 90m covers a cold full rebuild (generate ≤30m + images ≤40m); an
     # incremental run takes a fraction of it. A full re-encode
     # (reencode_images=true) needs ~2.5h for images alone, so it gets 5h.
@@ -174,11 +215,20 @@ jobs:
         python3 -m pip --version >/dev/null 2>&1 || MISSING_PKGS+=(python3-pip)
         if [ ${#MISSING_PKGS[@]} -eq 0 ]; then
           echo "✅ System dependencies present"
-        else
+        elif [ "$RUNNER_OS" = "Linux" ]; then
           echo "📦 Installing: ${MISSING_PKGS[*]}"
           sudo apt-get -o DPkg::Lock::Timeout=120 update -qq
           sudo apt-get -o DPkg::Lock::Timeout=120 install -y "${MISSING_PKGS[@]}"
+        else
+          # No unattended installs on the Mac: Homebrew there is the user's.
+          echo "::error title=Missing on the Mac runner::${MISSING_PKGS[*]} — install with Homebrew (docs/DEPLOYMENT.md, Runners)"
+          exit 1
         fi
+        # macOS's own python3 is 3.9; the runner's PATH must put Homebrew's first.
+        python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' || {
+          echo "::error title=Python too old::$(command -v python3) is $(python3 --version 2>&1); the build needs 3.11+"
+          exit 1
+        }
         python3 --version
 
     - name: Install Python dependencies
@@ -186,7 +236,7 @@ jobs:
         # The runner's Python environment persists between runs. Reinstall
         # only when requirements.txt changed or a probe import fails; the
         # stamp lives in $HOME so it outlives the workspace.
-        DEPS_SIG="$(sha256sum requirements.txt | awk '{print $1}')"
+        DEPS_SIG="$( (sha256sum requirements.txt 2>/dev/null || shasum -a 256 requirements.txt) | awk '{print $1}')"
         STAMP="$HOME/.jkcoukblog_deps_stamp"
         if [ "$(cat "$STAMP" 2>/dev/null)" = "$DEPS_SIG" ] \
            && python3 -c "import requests, bs4; from PIL import features; assert features.check('avif')" 2>/dev/null; then
@@ -374,13 +424,16 @@ jobs:
           exit 2
         fi
 
-        # The browser's shared libraries come from apt, which this step
-        # can't run. Name anything missing so the one-off fix is obvious.
-        SHELL_BIN=$(find "$HOME/.cache/ms-playwright" -path '*chromium_headless_shell-*' -name chrome-headless-shell -type f 2>/dev/null | sort -V | tail -1)
-        MISSING_LIBS=$( [ -n "$SHELL_BIN" ] && ldd "$SHELL_BIN" 2>/dev/null | awk '/not found/ {print $1}' | sort -u | tr '\n' ' ')
-        if [ -n "$MISSING_LIBS" ]; then
-          echo "::error title=Chromium system libraries missing::$MISSING_LIBS— install the apt packages that provide them on the runner; see docs/TESTING.md"
-          exit 2
+        # On Linux the browser's shared libraries come from apt, which this
+        # step can't run. Name anything missing so the one-off fix is
+        # obvious. (macOS builds are self-contained.)
+        if [ "$RUNNER_OS" = "Linux" ]; then
+          SHELL_BIN=$(find "$HOME/.cache/ms-playwright" -path '*chromium_headless_shell-*' -name chrome-headless-shell -type f 2>/dev/null | sort -V | tail -1)
+          MISSING_LIBS=$( [ -n "$SHELL_BIN" ] && ldd "$SHELL_BIN" 2>/dev/null | awk '/not found/ {print $1}' | sort -u | tr '\n' ' ')
+          if [ -n "$MISSING_LIBS" ]; then
+            echo "::error title=Chromium system libraries missing::$MISSING_LIBS— install the apt packages that provide them on the runner; see docs/TESTING.md"
+            exit 2
+          fi
         fi
 
         # --require-browser: no Chromium means a non-zero exit, not a skip.
@@ -410,17 +463,20 @@ jobs:
       run: |
         # Read-only validators, run in parallel. validate-deployment writes
         # the stylesheet-budget outputs Slack reports.
+        # Plain arrays, not declare -A: macOS's bash 3.2 has no associative
+        # arrays. PIDS[i] belongs to CHECKS[i].
         CHECKS=(validate-html validate-deployment validate-seo validate-leaks)
-        declare -A PIDS
+        PIDS=()
         for check in "${CHECKS[@]}"; do
           make --no-print-directory "$check" > "$RUNNER_TEMP/$check.log" 2>&1 &
-          PIDS[$check]=$!
+          PIDS+=($!)
         done
         FAILED=0
         echo "## ✅ Validation" >> "$GITHUB_STEP_SUMMARY"
-        for check in "${CHECKS[@]}"; do
+        for i in "${!CHECKS[@]}"; do
+          check=${CHECKS[$i]}
           echo "::group::$check"
-          if wait "${PIDS[$check]}"; then RESULT="✅ passed"; else RESULT="❌ failed"; FAILED=1; fi
+          if wait "${PIDS[$i]}"; then RESULT="✅ passed"; else RESULT="❌ failed"; FAILED=1; fi
           cat "$RUNNER_TEMP/$check.log"
           echo "::endgroup::"
           echo "$check: $RESULT"
@@ -757,8 +813,8 @@ jobs:
   spell-check:
     # After the deploy so the heavy build doesn't share the runner. Reports
     # only; never fails the workflow.
-    runs-on: self-hosted
-    needs: [build-and-deploy]
+    runs-on: ${{ fromJSON(needs.pick-runner.outputs.labels) }}
+    needs: [pick-runner, build-and-deploy]
     timeout-minutes: 15
     continue-on-error: true
     steps:
