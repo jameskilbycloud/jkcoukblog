@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from bs4 import BeautifulSoup
 import re
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 # JSON-LD types that require specific fields to be eligible for Google rich results
 _ARTICLE_TYPES = frozenset({
@@ -72,8 +72,18 @@ class ContentValidator:
             
             # Check if internal link exists
             if href.startswith('/'):
+                # Only the path names a file: /lab/#storage and /search/?q=x
+                # are /lab/ and /search/. Without this, every link to a
+                # section of another page was reported broken. //host/... is
+                # protocol-relative, so external.
+                parsed = urlparse(href)
+                if parsed.netloc:
+                    continue
+                path = unquote(parsed.path)
+                if not path:
+                    continue
                 # Try both with and without index.html
-                target_file = self.public_dir / href.lstrip('/')
+                target_file = self.public_dir / path.lstrip('/')
                 target_index = target_file / 'index.html' if target_file.is_dir() else target_file.parent / target_file.name
                 
                 if not target_file.exists() and not target_index.exists() and not (target_file.parent / (target_file.name + '.html')).exists():
