@@ -296,32 +296,6 @@ jobs:
     - name: Remove unreferenced media
       run: make prune-media
 
-    - name: Content quality report
-      id: content_validation
-      timeout-minutes: 5
-      continue-on-error: true
-      run: |
-        python3 scripts/content_validator.py static-output || STATUS=$?
-        if [ -f validation-report.json ]; then
-          {
-            echo "## 📋 Content Quality Report"
-            echo ""
-            echo "- **Status:** $(jq -r '.summary.status' validation-report.json)"
-            echo "- **Errors:** $(jq '.summary.errors' validation-report.json)"
-            echo "- **Warnings:** $(jq '.summary.warnings' validation-report.json)"
-            jq -r '(.errors[:3] + .warnings[:3])[] | "- " + .message' validation-report.json
-          } >> "$GITHUB_STEP_SUMMARY"
-        fi
-        exit "${STATUS:-0}"
-
-    - name: Upload content validation report
-      if: always()
-      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-      with:
-        name: content-validation-report
-        path: validation-report.json
-        if-no-files-found: ignore
-
     # ─── 3. Optimise (order: see the Makefile's "Optimisation" notes) ──
 
     - name: Optimize images (AVIF/WebP)
@@ -466,6 +440,13 @@ jobs:
         # Plain arrays, not declare -A: macOS's bash 3.2 has no associative
         # arrays. PIDS[i] belongs to CHECKS[i].
         CHECKS=(validate-html validate-deployment validate-seo validate-leaks)
+        # The content quality report (non-blocking) reads the same files, so
+        # it runs alongside instead of as a step of its own; the next step
+        # prints it and carries its exit code. It never fails this step.
+        ( python3 scripts/content_validator.py static-output \
+            > "$RUNNER_TEMP/content-report.log" 2>&1
+          echo $? > "$RUNNER_TEMP/content-report.rc" ) &
+        CONTENT_PID=$!
         PIDS=()
         for check in "${CHECKS[@]}"; do
           make --no-print-directory "$check" > "$RUNNER_TEMP/$check.log" 2>&1 &
@@ -482,7 +463,44 @@ jobs:
           echo "$check: $RESULT"
           echo "- **$check:** $RESULT" >> "$GITHUB_STEP_SUMMARY"
         done
+        # Don't leave it running: the runner kills a step's leftover processes.
+        wait "$CONTENT_PID" || true
         exit "$FAILED"
+
+    - name: Content quality report
+      id: content_validation
+      # Ran in the background during the validation step; this step reports
+      # it, so "Report non-blocking step failures" still sees its outcome.
+      if: ${{ !cancelled() && steps.validation.outcome != 'skipped' }}
+      continue-on-error: true
+      run: |
+        if [ -f "$RUNNER_TEMP/content-report.rc" ]; then
+          cat "$RUNNER_TEMP/content-report.log"
+          STATUS=$(cat "$RUNNER_TEMP/content-report.rc")
+        else
+          echo "⚠️  The content quality report didn't run"
+          STATUS=1
+        fi
+        if [ -f validation-report.json ]; then
+          {
+            echo "## 📋 Content Quality Report"
+            echo ""
+            echo "- **Status:** $(jq -r '.summary.status' validation-report.json)"
+            echo "- **Errors:** $(jq '.summary.errors' validation-report.json)"
+            echo "- **Warnings:** $(jq '.summary.warnings' validation-report.json)"
+            jq -r '(.errors[:3] + .warnings[:3])[] | "- " + .message' validation-report.json
+          } >> "$GITHUB_STEP_SUMMARY"
+        fi
+        exit "${STATUS:-0}"
+
+    - name: Upload content validation report
+      if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: content-validation-report
+        path: validation-report.json
+        if-no-files-found: ignore
+
 
     - name: SEO drift check
       # Policy-driven SEO signals (canonical, schema types, robots, OG tags)
