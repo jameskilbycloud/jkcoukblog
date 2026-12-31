@@ -23,7 +23,11 @@ name: WordPress Backup
 #   vars.S3_BUCKET                         a repo variable, not a secret: as a
 #                                          secret its name is masked in every log
 #   S3_REGION, S3_TLS_PINNED_PUBKEY        optional; see upload_backup_s3.sh
-# Retention is a lifecycle rule on the bucket, not this workflow.
+# Retention is not this workflow's job. TrueNAS's built-in S3 has no lifecycle
+# rules, so a scheduled workflow in the lab's infrastructure repo
+# (jameskilbycloud/docker, s3-lifecycle.yml) deletes archives older than 365
+# days and reports deletions to #web. Each archive is a full backup, media
+# included, so expiring old ones never removes anything newer archives need.
 
 on:
   workflow_dispatch:
