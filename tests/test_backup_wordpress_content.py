@@ -87,3 +87,13 @@ def test_download_media_writes_files_and_reports_failures(tmp_path):
     assert not (tmp_path / 'wp-content/uploads/login.png').exists()
     assert sorted(failed) == ['https://wp/wp-content/uploads/gone.png',
                               'https://wp/wp-content/uploads/login.png']
+
+
+def test_read_only_extras_keeps_pages_the_account_cannot_edit():
+    # context=edit leaves out the privacy policy page (admin-only editing);
+    # the view list still has it, so it must not vanish from the backup.
+    editable = [{'id': 1}, {'id': 2}]
+    readable = [{'id': 1}, {'id': 2}, {'id': 3311, 'slug': 'privacy-policy-2'}]
+    assert b.read_only_extras(editable, readable) == [
+        {'id': 3311, 'slug': 'privacy-policy-2', '_backup_context': 'view'}]
+    assert b.read_only_extras(readable, readable) == []
