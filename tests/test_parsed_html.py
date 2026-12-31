@@ -37,3 +37,76 @@ def test_combined_selectors_collect_the_same_chars_as_one_by_one(tmp_path):
                     class_selectors=('.a', '.a span', '.b'))
     got = collect_chars_for_specs(tmp_path, [spec])['t.woff2']
     assert got == set('abcdxyz')
+
+
+# ── subset_fonts per-page scan cache ──────────────────────────────────────
+
+import subset_fonts as sf  # noqa: E402
+
+
+def _site(tmp_path, pages):
+    for rel, html in pages.items():
+        p = tmp_path / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(html, encoding='utf-8')
+    return tmp_path
+
+
+SPEC = FontSpec(label='t', target_rel='t.woff2', master_rel='m.woff2',
+                tag_selectors=('strong',), class_selectors=('.a',))
+
+
+def _scan(site, specs=(SPEC,)):
+    cache = sf._load_page_cache(site, list(specs))
+    stats = {}
+    chars = sf.collect_chars_for_specs(site, list(specs), cache, stats)
+    sf._save_page_cache(site, cache)
+    return chars['t.woff2'], stats
+
+
+def test_unchanged_pages_are_not_rescanned_and_give_the_same_chars(tmp_path):
+    site = _site(tmp_path, {'a/index.html': '<strong>ab</strong>', 'b/index.html': '<p class="a">c</p>'})
+    first, s1 = _scan(site)
+    again, s2 = _scan(site)
+    assert first == again == set('abc')
+    assert (s1['scanned'], s2['scanned']) == (2, 0)
+
+
+def test_a_changed_page_is_rescanned(tmp_path):
+    site = _site(tmp_path, {'a/index.html': '<strong>ab</strong>', 'b/index.html': '<b>x</b>'})
+    _scan(site)
+    (site / 'a/index.html').write_text('<strong>az</strong>', encoding='utf-8')
+    chars, stats = _scan(site)
+    assert chars == set('az') and stats['scanned'] == 1
+
+
+def test_a_deleted_page_stops_contributing(tmp_path):
+    site = _site(tmp_path, {'a/index.html': '<strong>a</strong>', 'b/index.html': '<strong>q</strong>'})
+    _scan(site)
+    (site / 'b/index.html').unlink()
+    chars, stats = _scan(site)
+    assert chars == {'a'} and stats == {'pages': 1, 'scanned': 0}
+
+
+def test_changed_selectors_discard_the_cache(tmp_path):
+    site = _site(tmp_path, {'a/index.html': '<strong>a</strong><i class="n">n</i>'})
+    _scan(site)
+    wider = FontSpec(label='t', target_rel='t.woff2', master_rel='m.woff2',
+                     tag_selectors=('strong',), class_selectors=('.a', '.n'))
+    chars, stats = _scan(site, (wider,))
+    assert chars == set('an') and stats['scanned'] == 1
+
+
+def test_parser_version_is_part_of_the_signature(monkeypatch):
+    import soupsieve
+    before = sf._scan_signature([SPEC])
+    monkeypatch.setattr(soupsieve, '__version__', '0.0-test')
+    assert sf._scan_signature([SPEC]) != before
+
+
+def test_corrupt_cache_means_a_full_scan(tmp_path):
+    site = _site(tmp_path, {'a/index.html': '<strong>a</strong>'})
+    _scan(site)
+    (site / sf._PAGES_REL).write_text('{"signature": "x", "pages": {"a/index.html": 7}', encoding='utf-8')
+    chars, stats = _scan(site)
+    assert chars == {'a'} and stats['scanned'] == 1
