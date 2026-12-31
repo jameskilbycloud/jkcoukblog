@@ -18,10 +18,10 @@ import re
 import sys
 from pathlib import Path
 from PIL import Image
-from bs4 import BeautifulSoup
 import json
 
 from config import Config
+from parsed_html import parse_html_file
 
 
 class DeploymentValidator:
@@ -182,8 +182,7 @@ class DeploymentValidator:
 
         for html_file in html_files:
             try:
-                with open(html_file, 'r', encoding='utf-8') as f:
-                    soup = BeautifulSoup(f.read(), 'html.parser')
+                soup = parse_html_file(html_file)
             except Exception as e:
                 self.errors.append(
                     f"Failed to parse HTML: {html_file.relative_to(self.site_dir)} - {e}"
@@ -280,8 +279,7 @@ class DeploymentValidator:
 
         for html_file in html_files:
             try:
-                with open(html_file, 'r', encoding='utf-8') as f:
-                    soup = BeautifulSoup(f.read(), 'html.parser')
+                soup = parse_html_file(html_file)
 
                 # Check for basic HTML structure
                 if soup.html and soup.head and soup.body:
@@ -322,8 +320,7 @@ class DeploymentValidator:
 
         for html_file in html_files:
             try:
-                with open(html_file, 'r', encoding='utf-8') as f:
-                    soup = BeautifulSoup(f.read(), 'html.parser')
+                soup = parse_html_file(html_file)
 
                 # Check for inline styles in head
                 if soup.head:
@@ -379,8 +376,7 @@ class DeploymentValidator:
 
         for post_file in post_files:
             try:
-                with open(post_file, 'r', encoding='utf-8') as f:
-                    soup = BeautifulSoup(f.read(), 'html.parser')
+                soup = parse_html_file(post_file)
 
                 utterances_section = soup.find('section', id='utterances-comments')
 
@@ -462,7 +458,7 @@ class DeploymentValidator:
 
         for html_file in html_files:
             try:
-                soup = BeautifulSoup(html_file.read_text(), 'html.parser')
+                soup = parse_html_file(html_file)
 
                 # Check for Plausible script (same-origin or legacy upstream)
                 plausible_script = soup.find(

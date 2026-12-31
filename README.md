@@ -69,6 +69,7 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   │   ├── inline_css_fixups.py           #   inline-CSS extraction, ?ver= stripping, Splide carousel
 │   │   └── head_chrome_optimizations.py   #   comments, favicons, brutalist CSS, analytics
 │   ├── wp_session.py                      # Shared WP REST session factory (auth + retry/backoff)
+│   ├── parsed_html.py                     # Parse each HTML file once per process (shared by validators)
 │   ├── incremental_builder.py             # BLAKE2b incremental build cache
 │   ├── config.py                          # Centralised configuration
 │   ├── prune_unreferenced_media.py        # Deletes uploads no page references (draft-only images, unused sizes)
