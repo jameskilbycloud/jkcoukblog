@@ -66,7 +66,8 @@ else
 fi
 # Always run in incremental mode: the generator handles first-run (empty cache)
 # by fetching all posts and saving .build-cache.json for future incremental runs.
-python3 scripts/wp_to_static_generator.py ./static-output
+# -u: unbuffered, so the log's timestamps show when each phase ran.
+python3 -u scripts/wp_to_static_generator.py ./static-output
 
 # Count generated files for summary
 HTML_COUNT=$(find ./static-output -name "*.html" -type f 2>/dev/null | wc -l | xargs)

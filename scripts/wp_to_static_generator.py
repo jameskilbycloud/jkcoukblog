@@ -16,6 +16,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
 import concurrent.futures
+import contextlib
 from datetime import datetime
 from incremental_builder import IncrementalBuilder, WordPressListingError
 # Post-build site artifact generation (sitemap, RSS, robots.txt, search
@@ -354,8 +355,27 @@ class WordPressStaticGenerator:
         # Convert to string
         return str(soup)
     
+    @contextlib.contextmanager
+    def _phase(self, label):
+        """Time one phase of generate_static_site for the closing table."""
+        start = time.perf_counter()
+        try:
+            yield
+        finally:
+            self._phase_times.append((label, time.perf_counter() - start))
+
+    def _print_phase_times(self, total):
+        """Slowest first, so the build log says where the time went."""
+        print("\n⏱️  Generator phases (slowest first):")
+        for label, secs in sorted(self._phase_times, key=lambda p: -p[1]):
+            print(f"   {secs:6.1f}s  {label}")
+        other = total - sum(secs for _, secs in self._phase_times)
+        print(f"   {other:6.1f}s  (everything else)")
+        print(f"   {total:6.1f}s  total")
+
     def generate_static_site(self):
         """Main generation process"""
+        self._phase_times = []
         print("🚀 WordPress to Static Site Generator")
         print(f"Source: {self.wp_url}")
         print(f"Target: {self.target_domain}")
@@ -374,6 +394,7 @@ class WordPressStaticGenerator:
         print("=" * 60)
         
         start_time = time.time()
+        phase_start = time.perf_counter()
         
         # For incremental builds, don't clean output directory
         # For full builds, clean it
@@ -390,19 +411,23 @@ class WordPressStaticGenerator:
 
         # Sync the stylesheet up front so a CSS-only edit deploys even when no
         # page ends up being reprocessed this build (content-based, idempotent).
-        self.head_chrome._sync_brutalist_css()
+        with self._phase('sync stylesheet'):
+            self.head_chrome._sync_brutalist_css()
 
         # Get all URLs from WordPress
-        urls = self.discovery.get_all_content_urls()
+        with self._phase('discover changed content (WordPress)'):
+            urls = self.discovery.get_all_content_urls()
 
         # Build the post index used by add_related_posts(). Must happen
         # before the parallel processing pool starts so worker threads see
         # a fully-populated, read-only dict.
-        self.related_posts.build_post_index()
+        with self._phase('related-posts index (WordPress)'):
+            self.related_posts.build_post_index()
 
         # Download and process all content
         print(f"\n⬇️  Processing {len(urls)} URLs...")
-        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+        with self._phase(f'fetch + process {len(urls)} URLs'), \
+                concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
             results = list(executor.map(self.download_and_process_url, urls))
         
         # Print results summary. A 404 is WordPress saying the URL is gone
@@ -425,26 +450,39 @@ class WordPressStaticGenerator:
         
         # Download assets
         print("\n📁 Asset Processing:")
-        self.assets.download_assets()
+        with self._phase('download assets'):
+            self.assets.download_assets()
         
         # Copy static assets (fonts, CSS, etc.)
         print("\n📦 Static Assets:")
-        self.artifacts.copy_assets()
+        with self._phase('copy static assets'):
+            self.artifacts.copy_assets()
 
         # Create additional files
         print("\n📄 Creating additional files:")
-        self.artifacts.create_security_headers()
-        self.artifacts.create_robots_txt()
-        self.artifacts.create_redirects_file()
+        with self._phase('security headers'):
+            self.artifacts.create_security_headers()
+        with self._phase('robots.txt'):
+            self.artifacts.create_robots_txt()
+        with self._phase('_redirects'):
+            self.artifacts.create_redirects_file()
         # Before the sitemap: it reads the (possibly pinned) dates back off disk.
-        ContentDateLedger(self.output_dir, previous_dir='public').apply()
-        self.artifacts.create_sitemap()
-        self.artifacts.generate_rss_feed()
-        self.artifacts.generate_search_index()
-        self.artifacts.copy_search_script()
-        self.artifacts.copy_static_root_files()
-        self.artifacts.inject_search_script()
-        self.artifacts.inject_power_widget()
+        with self._phase('content dates ledger'):
+            ContentDateLedger(self.output_dir, previous_dir='public').apply()
+        with self._phase('sitemap'):
+            self.artifacts.create_sitemap()
+        with self._phase('RSS feed'):
+            self.artifacts.generate_rss_feed()
+        with self._phase('search index'):
+            self.artifacts.generate_search_index()
+        with self._phase('copy search script'):
+            self.artifacts.copy_search_script()
+        with self._phase('copy root files'):
+            self.artifacts.copy_static_root_files()
+        with self._phase('inject search script'):
+            self.artifacts.inject_search_script()
+        with self._phase('inject power widget'):
+            self.artifacts.inject_power_widget()
 
         # NOTE: contextual internal links for orphan posts are injected by a
         # dedicated POST-TRANSFORM pipeline step (scripts/internal_links.py),
@@ -463,9 +501,11 @@ class WordPressStaticGenerator:
         print(f"Output directory: {self.output_dir}")
         
         # Show directory size
-        total_size = sum(f.stat().st_size for f in self.output_dir.rglob('*') if f.is_file())
+        with self._phase('measure output size'):
+            total_size = sum(f.stat().st_size for f in self.output_dir.rglob('*') if f.is_file())
         print(f"Total size: {total_size / 1024 / 1024:.1f} MB")
         
+        report_start = time.perf_counter()
         # Generate build metrics report
         print("\n📊 Generating build report:")
         try:
@@ -480,8 +520,11 @@ class WordPressStaticGenerator:
         except Exception as e:
             print(f"   ⚠️  Failed to generate build report: {str(e)}")
         
+        self._phase_times.append(('build report', time.perf_counter() - report_start))
+
         # Finalize incremental build cache
         if self.incremental_builder:
+            finalize_start = time.perf_counter()
             is_full_build = not self.incremental_builder.cache.get('last_build_time')
             # Hold the watermark when anything failed: advancing it would
             # tell the next build those posts are done, and they would stay
@@ -498,7 +541,9 @@ class WordPressStaticGenerator:
             print(f"   Cached pages: {stats['pages_cached']}")
             if not is_full_build:
                 print("   ⚡ Incremental build — only changed content regenerated")
-        
+            self._phase_times.append(('save build cache', time.perf_counter() - finalize_start))
+
+        self._print_phase_times(time.perf_counter() - phase_start)
         return True
 
 def main():
@@ -520,6 +565,7 @@ def main():
         print('   Set it with: export WP_AUTH_TOKEN="your_token_here"')
         sys.exit(1)
 
+    init_start = time.perf_counter()
     generator = WordPressStaticGenerator(
         wp_url=Config.WP_URL,
         auth_token=auth_token,
@@ -527,6 +573,7 @@ def main():
         target_domain=Config.TARGET_DOMAIN,
         use_incremental=use_incremental
     )
+    print(f"⏱️  Generator set-up: {time.perf_counter() - init_start:.1f}s")
 
     try:
         ok = generator.generate_static_site()

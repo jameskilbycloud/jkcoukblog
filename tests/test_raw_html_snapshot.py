@@ -104,7 +104,7 @@ def test_snapshot_is_captured_before_any_optimisation_pass(deploy_steps, generat
     run = generate_step['run']
 
     capture = run.index(f'rm -rf {SNAPSHOT_DIR}')
-    generator = run.index('python3 scripts/wp_to_static_generator.py')
+    generator = re.search(r'python3 (-u )?scripts/wp_to_static_generator\.py', run).start()
     assert generator < capture, 'snapshot must be captured after the generator runs'
 
     # Optimisation lives in later steps, so "after generate, before anything
@@ -133,7 +133,7 @@ def test_overlay_runs_before_the_generator(generate_step):
 
     overlay = run.index(f'rsync -a {SNAPSHOT_DIR}/ ./static-output/')
     seed = run.index("rsync -a --exclude='*.br' --exclude='*.gz' public/ ./static-output/")
-    generator = run.index('python3 scripts/wp_to_static_generator.py')
+    generator = re.search(r'python3 (-u )?scripts/wp_to_static_generator\.py', run).start()
 
     assert seed < overlay < generator, (
         'expected order: seed from public/ → overlay raw snapshot → run generator'
