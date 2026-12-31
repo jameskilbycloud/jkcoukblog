@@ -335,6 +335,14 @@ jobs:
       continue-on-error: true
       run: make minify-js
 
+    # Leftover stylesheets only cost space, so a failure here doesn't block
+    # the deploy. The script refuses (exits non-zero) rather than delete
+    # every stylesheet.
+    - name: Remove unreferenced stylesheets
+      id: prune_assets
+      continue-on-error: true
+      run: make prune-assets
+
     # ─── 4. Validate ──────────────────────────────────────────────
 
     - name: Interactive UI smoke tests (Playwright)
@@ -580,6 +588,7 @@ jobs:
         check "OG image generation"         "${{ steps.og_images.outcome }}"
         check "Font subsetting"             "${{ steps.font_subset.outcome }}"
         check "JS minification"             "${{ steps.minify_js.outcome }}"
+        check "Unreferenced stylesheets"    "${{ steps.prune_assets.outcome }}"
         check "Playwright smoke tests"      "${{ steps.smoke_tests.outcome }}"
         check "Search index KV upload"      "${{ steps.search_index.outcome }}"
         check "KV HTML cache purge"         "${{ steps.kv_purge.outcome }}"

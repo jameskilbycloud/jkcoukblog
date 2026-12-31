@@ -72,6 +72,7 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   ├── incremental_builder.py             # BLAKE2b incremental build cache
 │   ├── config.py                          # Centralised configuration
 │   ├── prune_unreferenced_media.py        # Deletes uploads no page references (draft-only images, unused sizes)
+│   ├── prune_unreferenced_assets.py       # Deletes assets/ stylesheets no page links (last optimise step)
 │   ├── purge_deleted_files.py             # Purges files a deploy removed from the Cloudflare cache
 │   ├── optimize_images.py                 # AVIF/WebP generation (parallel, cached)
 │   ├── optimize_css.py                    # CSS unused-selector removal + minification
@@ -143,8 +144,7 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   └── seo/                               # Dated SEO audits + monthly/ reports
 ├── public/                                # Build output — gitignored; published to the `site` branch
 ├── workers/                               # Cloudflare Workers (deployed independently)
-│   ├── search-api.js                      # Search API endpoint
-│   └── slack-notification-handler.js      # Slack webhook handler
+│   └── search-api.js                      # Search API endpoint
 ├── Makefile                               # Build pipeline targets (make help)
 ├── CONTRIBUTING.md                        # Contribution guidelines
 ├── wrangler.toml                          # Cloudflare Wrangler configuration
@@ -203,7 +203,7 @@ the same order as `make build`:
 | 0. Restore | Previous site from the `site` branch, incremental build cache, raw pre-transform HTML snapshot |
 | 1. Pre-flight | CSP check · WordPress source health |
 | 2. Generate | WordPress → `./static-output` (incremental; only referenced uploads) · Markdown export, `/api/`, `llms.txt` · prune unreferenced uploads |
-| 3. Optimise | Images → internal links → CSS → single-pass HTML transform → standalone/changelog/stats pages → OG images → path manifest + Worker → font subset → JS minify |
+| 3. Optimise | Images → internal links → CSS → single-pass HTML transform → standalone/changelog/stats pages → OG images → path manifest + Worker → font subset → JS minify → prune unreferenced stylesheets |
 | 4. Validate | Playwright UI smoke tests · HTML, deployment, SEO and content-leak checks · SEO drift |
 | 5. Finalize | IndexNow key, `security.txt`, relative URLs — the last write |
 | 6. Publish | Build caches → `main`; `public/` → `site` (Cloudflare Pages deploys it) |

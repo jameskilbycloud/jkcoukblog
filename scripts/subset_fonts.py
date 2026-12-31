@@ -36,10 +36,11 @@ How it works
 Idempotent: outputs are written over the inputs, and each run begins by
 restoring from the master so the in-place edit is safe across rebuilds.
 
-Bootstrap: if a master file is missing under scripts/fonts/ but the
-deployed file exists at the expected target, we treat the deployed file
-as the master, copy it across, and proceed. This lets the script add new
-fonts to FONT_SPECS without a separate "copy the master" commit.
+Masters: the full fonts in scripts/assets/fonts/. The generator copies
+that folder into the site unchanged, and this script subsets the copy in
+place, so the repo's files stay full. (There used to be a second, identical
+set under scripts/fonts/; one copy is enough.) To add a font, put the full
+woff2 in scripts/assets/fonts/ and add a FontSpec.
 
 Dependencies: fonttools[woff] (already pinned in requirements.txt for
 the og:image generator).
@@ -54,7 +55,6 @@ import shutil
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Iterable
 from bs4 import BeautifulSoup
 
 # Records which master + character set produced each deployed subset, so a
@@ -101,10 +101,8 @@ class FontSpec:
     target_rel
         Path of the deployed font under `site_dir`, relative.
     master_rel
-        Path of the un-subsetted source-of-truth font from the repo root.
-        On bootstrap (master missing + target present) we'll copy the
-        deployed file across so a new entry can be added without a
-        separate seed commit.
+        Path of the un-subsetted source-of-truth font from the repo root
+        (under scripts/assets/fonts/).
     tag_selectors
         HTML tag names whose text contributes to the character pool.
     class_selectors
@@ -132,7 +130,7 @@ FONT_SPECS = (
     FontSpec(
         label='Anton 400',
         target_rel='assets/fonts/anton-v27-latin-400.woff2',
-        master_rel='scripts/fonts/anton-v27-latin-400.woff2',
+        master_rel='scripts/assets/fonts/anton-v27-latin-400.woff2',
         tag_selectors=('h1', 'h2', 'h3', 'h4', 'h5', 'h6'),
         class_selectors=(
             '.site-title', '.entry-title',
@@ -152,7 +150,7 @@ FONT_SPECS = (
     FontSpec(
         label='JetBrains Mono 400',
         target_rel='assets/fonts/jetbrainsmono-v24-latin-400.woff2',
-        master_rel='scripts/fonts/jetbrainsmono-v24-latin-400.woff2',
+        master_rel='scripts/assets/fonts/jetbrainsmono-v24-latin-400.woff2',
         tag_selectors=('code', 'pre', 'kbd', 'samp'),
         class_selectors=(
             '.wp-block-code',
@@ -175,7 +173,7 @@ FONT_SPECS = (
     FontSpec(
         label='JetBrains Mono 700',
         target_rel='assets/fonts/jetbrainsmono-v24-latin-700.woff2',
-        master_rel='scripts/fonts/jetbrainsmono-v24-latin-700.woff2',
+        master_rel='scripts/assets/fonts/jetbrainsmono-v24-latin-700.woff2',
         class_selectors=(
             '.jkr-hero-badge',
         ),
@@ -188,7 +186,7 @@ FONT_SPECS = (
     FontSpec(
         label='Space Grotesk 500',
         target_rel='assets/fonts/spacegrotesk-v22-latin-500.woff2',
-        master_rel='scripts/fonts/spacegrotesk-v22-latin-500.woff2',
+        master_rel='scripts/assets/fonts/spacegrotesk-v22-latin-500.woff2',
         class_selectors=(
             '.main-navigation a', '.menu-item a', '.nav-menu a',
             '.dropdown-nav-toggle',
@@ -202,7 +200,7 @@ FONT_SPECS = (
     FontSpec(
         label='Space Grotesk 700',
         target_rel='assets/fonts/spacegrotesk-v22-latin-700.woff2',
-        master_rel='scripts/fonts/spacegrotesk-v22-latin-700.woff2',
+        master_rel='scripts/assets/fonts/spacegrotesk-v22-latin-700.woff2',
         tag_selectors=('strong', 'b'),
         class_selectors=(
             '.skip-link',
@@ -217,7 +215,7 @@ FONT_SPECS = (
     FontSpec(
         label='Space Grotesk 400',
         target_rel='assets/fonts/spacegrotesk-v22-latin-400.woff2',
-        master_rel='scripts/fonts/spacegrotesk-v22-latin-400.woff2',
+        master_rel='scripts/assets/fonts/spacegrotesk-v22-latin-400.woff2',
         tag_selectors=('body',),
         safety_pad=ASCII_PRINTABLE + TYPO_PAD + LATIN1_PAD + PUNCT_PAD,
     ),
@@ -315,27 +313,20 @@ def _subset_font(font_path: Path, characters: str) -> dict:
 
 
 def _ensure_master(repo_root: Path, site_dir: Path, spec: FontSpec) -> Path | None:
-    """Locate the master font, bootstrapping from the deployed copy if
-    needed.
+    """Locate the master font.
 
-    Returns the master Path, or None if no master can be obtained (in
-    which case the caller should skip this spec — no font shipped at
-    all is worse than shipping the un-subsetted original).
+    Returns the master Path, or None if it is missing, in which case the
+    caller skips this spec and the font ships un-subsetted.
+
+    There is deliberately no fallback that copies the deployed font back
+    as the master: the masters are the shipped source files, and the
+    deployed copy may already be a subset, so that would overwrite a full
+    font in the repo with a cut-down one.
     """
     master_path = repo_root / spec.master_rel
-    target_path = site_dir / spec.target_rel
     if master_path.exists():
         return master_path
-    if target_path.exists():
-        # First-run bootstrap: treat the currently-deployed font as the
-        # source of truth and copy it across. Future runs will read from
-        # master so re-subsetting can't compound.
-        master_path.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(target_path, master_path)
-        print(f"   ↪ bootstrapped master {spec.master_rel} from deployed font")
-        return master_path
-    print(f"   ⚠️  {spec.label}: master not found at {spec.master_rel} "
-          "and no deployed copy to bootstrap from — skipping")
+    print(f"   ⚠️  {spec.label}: master not found at {spec.master_rel} — skipping")
     return None
 
 
