@@ -42,14 +42,15 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   │   ├── python-checks.yml              # pytest, ruff, ShellCheck, Worker tests on code changes
 │   │   ├── quality-checks.yml             # Lighthouse + live site formatting tests (post-deploy + daily)
 │   │   ├── link-check.yml                 # Weekly broken-link check of the published site → issue
-│   │   ├── wordpress-backup.yml           # WordPress backup (1st + 15th of month)
+│   │   ├── wordpress-backup.yml           # WordPress DB + content backup to S3 on TrueNAS (1st + 15th)
 │   │   ├── secret-scan.yml                # Gitleaks secret scanning (weekly)
 │   │   ├── rollback-site.yml              # Roll back via Cloudflare Pages deployments
 │   │   └── issue-to-slack-improved.yml    # GitHub issue → Slack notifications
 │   └── CODEOWNERS                         # Auto-assign PR reviewers
 ├── scripts/                               # Python & shell automation
-│   ├── ci/                                # Long deploy-workflow step bodies (generate, images,
-│   │                                      #   publish to site, wait for Pages, KV purge)
+│   ├── ci/                                # Long workflow step bodies: deploy (generate, images,
+│   │                                      #   publish to site, wait for Pages, KV purge) and
+│   │                                      #   backup (DB dump over SSH, S3 upload)
 │   ├── wp_to_static_generator.py          # Core WordPress → static converter (orchestrator;
 │   │                                      #   wires the collaborators below, one per page/build)
 │   │   ├── site_artifacts_builder.py      #   sitemap/RSS/robots.txt, search index, script injection
@@ -70,6 +71,7 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
 │   │   └── head_chrome_optimizations.py   #   comments, favicons, brutalist CSS, analytics
 │   ├── wp_session.py                      # Shared WP REST session factory (auth + retry/backoff)
 │   ├── parsed_html.py                     # Parse each HTML file once per process (shared by validators)
+│   ├── backup_wordpress_content.py        # REST export for the WordPress backup (posts, pages, media)
 │   ├── incremental_builder.py             # BLAKE2b incremental build cache
 │   ├── config.py                          # Centralised configuration
 │   ├── prune_unreferenced_media.py        # Deletes uploads no page references (draft-only images, unused sizes)
@@ -292,7 +294,7 @@ Secrets (tokens, credentials) remain in environment variables and GitHub Secrets
 | `python-checks.yml` | `pytest` + `ruff` on every change under `scripts/`/`tests/` |
 | `quality-checks.yml` | Lighthouse audits + live site formatting tests (after every deploy, plus daily at 03:00 UTC) |
 | `link-check.yml` | Broken links and missing files in the published site (lychee) → one `broken-links` issue, closed when clean — Mondays 06:43 UTC |
-| `wordpress-backup.yml` | WordPress database + content backup to S3 on TrueNAS (1st + 15th of month) |
+| `wordpress-backup.yml` | WordPress database + content backup to S3 on TrueNAS (1st + 15th of month). What it saves, its configuration and how to restore: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#wordpress-backups) |
 | `secret-scan.yml` | Gitleaks secret scanning (on push/PR to main, plus weekly full-history scan) |
 | `rollback-site.yml` | Roll back to an earlier Cloudflare Pages deployment |
 | `issue-to-slack-improved.yml` | GitHub issue → Slack notifications |

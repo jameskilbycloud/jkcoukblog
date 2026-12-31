@@ -49,6 +49,18 @@ def fetch_all(session, base_url: str, endpoint: str, params: dict | None = None)
         page += 1
 
 
+def read_only_extras(editable: list, readable: list) -> list:
+    """Items in the view-context list that the edit-context list left out.
+
+    context=edit silently drops anything the account may read but not edit,
+    such as the privacy policy page, which only administrators can edit. Those
+    still belong in the backup, so they are kept from the view list and marked
+    with "_backup_context": "view" (no content.raw; the database dump has it).
+    """
+    have = {i['id'] for i in editable}
+    return [{**i, '_backup_context': 'view'} for i in readable if i['id'] not in have]
+
+
 def media_relpath(source_url: str) -> Path:
     """Where a media file goes under media/files: its URL path, minus the leading slash.
 
@@ -101,6 +113,12 @@ def main() -> int:
 
     for endpoint in ('posts', 'pages'):
         items = fetch_all(session, base, endpoint, {'status': 'any', 'context': 'edit'})
+        readable = fetch_all(session, base, endpoint, {'status': 'any', 'context': 'view'})
+        extra = read_only_extras(items, readable)
+        if extra:
+            print(f'  {len(extra)} {endpoint} readable but not editable by this account '
+                  f'(saved without raw markup): {", ".join(str(i["id"]) for i in extra)}')
+        items += extra
         write_json(out / f'{endpoint}.json', items)
         print(f'Saved {len(items)} {endpoint}')
 
