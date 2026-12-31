@@ -56,7 +56,7 @@ class ContentValidator:
         self._check_seo_basics(soup, file_path)
         self._check_structured_data(soup, file_path)
         self._check_performance_issues(soup, file_path)
-        self._check_security_headers(html, file_path)
+        self._check_security_headers(soup, html, file_path)
         self._check_accessibility(soup, file_path)
         
         self.checks_run += 1
@@ -356,9 +356,8 @@ class ContentValidator:
                     'message': f'Blocking script without async/defer: {src}'
                 })
     
-    def _check_security_headers(self, html, file_path):
+    def _check_security_headers(self, soup, html, file_path):
         """Check for security issues"""
-        soup = BeautifulSoup(html, 'html.parser')
 
         # Inline scripts without nonce/hash (CSP violation).
         # Only flag <script> tags without a src attribute — genuine inline

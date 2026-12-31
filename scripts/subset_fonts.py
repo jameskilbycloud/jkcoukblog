@@ -231,7 +231,7 @@ def collect_chars_for_specs(site_dir: Path, specs) -> dict:
     result out to every spec is the same work divided by len(FONT_SPECS).
     """
     collected = {spec.target_rel: set() for spec in specs}
-    bad_selectors = set()
+    combined = {spec.target_rel: _combined_selector(spec) for spec in specs}
 
     for f in sorted(site_dir.rglob('*.html')):
         try:
@@ -246,23 +246,40 @@ def collect_chars_for_specs(site_dir: Path, specs) -> dict:
             for tag in spec.tag_selectors:
                 for el in soup.find_all(tag):
                     chars.update(el.get_text())
-            for sel in spec.class_selectors:
-                try:
-                    for el in soup.select(sel):
-                        chars.update(el.get_text())
-                except Exception as e:
-                    # Bad selector syntax shouldn't kill the whole subset run —
-                    # but a silently skipped selector means its characters are
-                    # missing from the subset and render as .notdef boxes. Warn
-                    # once per selector, not once per file.
-                    if sel not in bad_selectors:
-                        bad_selectors.add(sel)
-                        print(f"   ⚠️  Selector {sel!r} failed ({e}) — its glyphs "
-                              f"will be missing from the subset unless covered "
-                              f"by another selector")
-                    continue
+            # One selector list per spec: the tree is walked once, not once per
+            # selector. Matching ~20 selectors one at a time was most of this
+            # step's time (32s per deploy on the self-hosted runner). An
+            # element matched by several selectors is returned once; the
+            # character set is the same either way.
+            if combined[spec.target_rel]:
+                for el in soup.select(combined[spec.target_rel]):
+                    chars.update(el.get_text())
 
     return collected
+
+
+_SELECTOR_CHECK_DOC = BeautifulSoup('<html><body></body></html>', 'html.parser')
+
+
+def _combined_selector(spec: FontSpec) -> str:
+    """spec.class_selectors joined into one selector list.
+
+    A selector with bad syntax would make the whole list fail, so each is
+    checked once up front and a bad one is left out with a warning (its
+    characters are then missing from the subset and render as .notdef boxes,
+    unless another selector covers them).
+    """
+    good = []
+    for sel in spec.class_selectors:
+        try:
+            _SELECTOR_CHECK_DOC.select(sel)
+        except Exception as e:
+            print(f"   ⚠️  Selector {sel!r} failed ({e}) — its glyphs "
+                  f"will be missing from the subset unless covered "
+                  f"by another selector")
+            continue
+        good.append(sel)
+    return ', '.join(good)
 
 
 def _collect_chars(site_dir: Path, spec: FontSpec) -> set:

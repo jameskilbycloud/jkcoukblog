@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 from typing import Set, List, Dict, Tuple
 from urllib.parse import urljoin, urlparse, unquote
-from bs4 import BeautifulSoup
+from parsed_html import parse_html_file
 import argparse
 
 
@@ -126,10 +126,7 @@ class HTMLValidator:
     def validate_html_structure(self, html_file: Path) -> bool:
         """Validate basic HTML structure."""
         try:
-            with open(html_file, 'r', encoding='utf-8') as f:
-                content = f.read()
-                
-            soup = BeautifulSoup(content, 'html.parser')
+            soup = parse_html_file(html_file)
             
             # Check for basic structure
             if not soup.find('html'):
@@ -158,10 +155,7 @@ class HTMLValidator:
     def validate_links(self, html_file: Path) -> bool:
         """Validate all internal links in an HTML file."""
         try:
-            with open(html_file, 'r', encoding='utf-8') as f:
-                content = f.read()
-                
-            soup = BeautifulSoup(content, 'html.parser')
+            soup = parse_html_file(html_file)
             all_good = True
             
             # Check all <a> tags
@@ -190,10 +184,7 @@ class HTMLValidator:
     def validate_assets(self, html_file: Path) -> bool:
         """Validate all assets referenced in an HTML file."""
         try:
-            with open(html_file, 'r', encoding='utf-8') as f:
-                content = f.read()
-                
-            soup = BeautifulSoup(content, 'html.parser')
+            soup = parse_html_file(html_file)
             all_good = True
             
             # Check images
