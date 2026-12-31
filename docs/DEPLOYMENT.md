@@ -15,6 +15,7 @@ runs the same commands in the same order locally; the order is pinned by
 - [Overview](#overview)
 - [The site branch](#the-site-branch)
 - [Build and deploy workflow](#build-and-deploy-workflow)
+- [Runners](#runners)
 - [Caches between runs](#caches-between-runs)
 - [Cloudflare Pages Advanced Mode Worker](#cloudflare-pages-advanced-mode-worker)
 - [Rollback](#rollback)
@@ -35,7 +36,8 @@ wordpress.jameskilby.cloud      deploy-static-site.yml               (public/ on
 - **Triggers:** `repository_dispatch` (type `wordpress-update`, sent when a post
   is published) and manual `workflow_dispatch`.
 - **Runner:** self-hosted — the WordPress instance is behind Cloudflare Access,
-  which a GitHub-hosted runner can't reach.
+  which a GitHub-hosted runner can't reach. The Mac mini when it's free, else
+  the Linux VM; see [Runners](#runners).
 - **Concurrency:** group `wordpress-static-site-deploy`,
   `cancel-in-progress: false` — a second trigger queues behind the running
   build rather than cancelling it.
@@ -93,6 +95,65 @@ write them anyway, and they were only reachable as separate downloads (including
 Changed pages are found by diffing the new `site` commit against the one the
 build started from, so an incremental build with one edited post purges only
 the pages that actually changed.
+
+---
+
+## Runners
+
+Two self-hosted runners are registered to this repo, both on the lab network:
+
+| Runner | Labels | Runs |
+|--------|--------|------|
+| M1 Mac mini | `self-hosted, macOS, ARM64` | deploys, when online and idle |
+| Linux VM (`uk-bhr-ghr-1`) | `self-hosted, Linux, X64` | deploys otherwise; **all** backups and rollbacks |
+
+GitHub has no runner preference of its own: when several runners match a
+job's labels, the first free one takes it. So the deploy starts with a small
+`pick-runner` job on a GitHub-hosted runner (`scripts/ci/pick_deploy_runner.sh`)
+that lists this repo's runners and hands the build the Mac's labels if the Mac
+is online and not busy, otherwise Linux's. It never blocks a deploy: without the
+token, or if the API call fails, the build goes to Linux. A deploy that has
+already started on the Mac stays there; if the Mac drops out mid-run, that run
+fails and the next one picks Linux.
+
+To pin a run, for example to compare build times:
+
+```bash
+gh workflow run deploy-static-site.yml -f runner=macOS   # or Linux, or auto
+```
+
+`wordpress-backup.yml` and `rollback-site.yml` use `[self-hosted, Linux]`, so
+they never land on the Mac (which also runs Plex).
+
+**`RUNNER_STATUS_TOKEN`** — listing runners needs *Administration: Read-only*,
+which `GITHUB_TOKEN` can't have. Create a fine-grained personal access token for
+this repository only with that one permission and store it as the
+`RUNNER_STATUS_TOKEN` secret. The runner must be registered to this repository
+(Settings → Actions → Runners), not the organisation, for the repo API to list it.
+
+### Setting up the Mac runner
+
+The workflow steps are written to run on both (no `declare -A`, `sha256sum`
+with a `shasum` fallback, apt and the Chromium `ldd` check only on Linux), but
+the Mac needs these first. Homebrew's directories must come before
+`/usr/bin` in the runner's PATH: macOS's own `python3` is 3.9 and the build
+needs 3.11+ (the dependency step fails with a clear error otherwise).
+
+```bash
+brew install python@3.12 jq node zstd
+# Register to this repo with the default labels, then run it as a service:
+./config.sh --url https://github.com/jameskilbycloud/jkcoukblog --token <registration-token>
+./svc.sh install && ./svc.sh start
+```
+
+- `bc`, `make` (GNU 3.81), `rsync` and `git` ship with macOS and are enough.
+- `zstd` matters: `actions/cache` keys its archives by compression method, so
+  without it the Mac would miss every cache the Linux runner saved (and the
+  other way round) and do a full rebuild each time it switches.
+- The first run installs the Python requirements and Playwright's headless
+  Chromium into the runner user's home; later runs reuse them.
+- An 8 GB Mac is enough: a deploy peaks at about 2 GB (four validators at
+  ~300 MB each, image workers, Playwright).
 
 ---
 
@@ -196,6 +257,7 @@ the change that broke the site on `main` first.
 | `SLACK_WEBHOOK_URL` | No | Notifications |
 | `OLLAMA_API_CREDENTIALS` | No | Spell check (`user:password`) |
 | `PLAUSIBLE_SHARE_LINK` | No | `/stats/` page |
+| `RUNNER_STATUS_TOKEN` | No | Lets deploys prefer the Mac runner ([Runners](#runners)); unset means Linux |
 
 Missing optional secrets skip the step that needs them; the build still deploys.
 

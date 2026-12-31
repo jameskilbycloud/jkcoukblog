@@ -23,7 +23,7 @@ FORCE_FLAG=()
 WORKERS=4
 if [ "$REENCODE_IMAGES" = "true" ]; then
   FORCE_FLAG=(--force)
-  CORES=$(nproc 2>/dev/null || echo 4)
+  CORES=$(nproc 2>/dev/null || getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)
   [ "$CORES" -gt "$WORKERS" ] && WORKERS=$CORES
   echo "♻️  Full re-encode: $WORKERS workers"
 fi

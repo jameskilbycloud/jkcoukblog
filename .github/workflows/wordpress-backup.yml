@@ -43,7 +43,8 @@ permissions:
 
 jobs:
   backup:
-    runs-on: self-hosted
+    # Linux runner only: the Mac mini takes deploys, never backups or rollbacks.
+    runs-on: [self-hosted, Linux]
     timeout-minutes: 60
 
     steps:

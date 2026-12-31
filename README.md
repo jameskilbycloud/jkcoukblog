@@ -161,6 +161,9 @@ wordpress.jameskilby.cloud  |                         (one commit, public/)    j
    ```bash
    # Settings → Actions → Runners → New self-hosted runner
    ```
+   Deploys prefer the Mac mini runner and fall back to the Linux one; backups
+   and rollbacks always use Linux. Mac setup and the `RUNNER_STATUS_TOKEN`
+   secret: [docs/DEPLOYMENT.md → Runners](docs/DEPLOYMENT.md#runners).
 
 2. **Add repository secrets:**
    - `WP_AUTH_TOKEN` — WordPress Basic Auth token (required)
