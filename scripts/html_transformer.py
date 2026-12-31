@@ -23,7 +23,7 @@ import time
 import argparse
 import collections
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor
 from bs4 import BeautifulSoup
 
 # Ensure scripts/ is on the path for imports
@@ -83,21 +83,41 @@ class HTMLTransformer:
             print("⚠️  No HTML files found to transform")
             return
 
-        print(f"🔄 Single-pass HTML transformer: {len(html_files)} files")
+        workers = _worker_count(len(html_files))
+        print(f"🔄 Single-pass HTML transformer: {len(html_files)} files, "
+              f"{workers} process{'es' if workers > 1 else ''}")
+        # Before the pool starts: workers read these stylesheets.
         self._clean_extracted_css()
         start_time = time.time()
 
-        for html_file in html_files:
-            self.files_processed += 1
-            try:
-                if self._process_file(html_file):
-                    self.files_modified += 1
-            except Exception as e:
-                print(f"⚠️  Error processing {html_file.name}: {e}")
+        if workers <= 1:
+            results = (self._transform_counted(f) for f in html_files)
+        else:
+            # Pages are independent: each pass reads only the page itself
+            # plus stylesheets and images, which nothing in this loop writes.
+            # The only shared state is counters, so every page's counters come
+            # back from its worker and are merged here in file order (the
+            # same order a serial run uses, so samples and error lists match).
+            pool = ProcessPoolExecutor(
+                max_workers=workers, initializer=_init_worker,
+                initargs=(str(self.public_dir), self.skip_images, self.skip_critical_css))
+            results = pool.map(_transform_in_worker, html_files, chunksize=4)
 
-            # Progress every 50 files
-            if self.files_processed % 50 == 0:
-                print(f"   ⏳ {self.files_processed}/{len(html_files)} files...")
+        try:
+            for html_file, modified, error, counters in results:
+                self.files_processed += 1
+                if error:
+                    print(f"⚠️  Error processing {html_file.name}: {error}")
+                elif modified:
+                    self.files_modified += 1
+                if counters is not None:
+                    self._merge_counters(counters)
+                # Progress every 50 files
+                if self.files_processed % 50 == 0:
+                    print(f"   ⏳ {self.files_processed}/{len(html_files)} files...")
+        finally:
+            if workers > 1:
+                pool.shutdown()
 
         elapsed = time.time() - start_time
         self._print_summary(elapsed)
@@ -105,6 +125,86 @@ class HTMLTransformer:
         # the transform: validate_seo is the blocking gate on the output.
         self.seo.report_errors()
         self._write_github_output()
+
+    # ── Counters, so pages can be transformed in worker processes ────────
+
+    def _transform_counted(self, html_file):
+        """Transform one page; return (path, modified, error, counters).
+
+        In-process (serial) runs update this object's counters directly and
+        return counters=None. Workers return what the page added instead."""
+        try:
+            return html_file, self._process_file(html_file), None, None
+        except Exception as e:
+            return html_file, False, str(e), None
+
+    def _reset_counters(self):
+        self.total_bytes_saved = 0
+        self.wp_inline_stats = collections.defaultdict(int)
+        self.wp_inline_stats['over_cap_files'] = {}
+        self.seo.files_fixed = self.seo.issues_fixed = 0
+        self.seo.errors = []
+        self.perf.optimizations_applied = 0
+        self.pictures.stats = {k: 0 for k in self.pictures.stats}
+        cc = self.critical_css
+        cc.css_inlined = cc.css_truncated = cc.css_dropped_rules = cc.css_dropped_bytes = 0
+        cc.sample_truncated = None
+        cls = type(self)
+        cls._picture_repair_sources_fixed = cls._picture_repair_files_touched = 0
+        cls._picture_repair_missing_files = cls._picture_repair_partial = 0
+        cls._picture_repair_missing_samples = []
+
+    def _counters(self):
+        cc, cls = self.critical_css, type(self)
+        return {
+            'total_bytes_saved': self.total_bytes_saved,
+            'wp_inline_stats': dict(self.wp_inline_stats),
+            'seo': (self.seo.files_fixed, self.seo.issues_fixed, list(self.seo.errors)),
+            'perf': self.perf.optimizations_applied,
+            'pictures': dict(self.pictures.stats),
+            'critical_css': (cc.css_inlined, cc.css_truncated, cc.css_dropped_rules,
+                             cc.css_dropped_bytes, cc.sample_truncated),
+            'picture_repair': (cls._picture_repair_sources_fixed,
+                               cls._picture_repair_files_touched,
+                               cls._picture_repair_missing_files,
+                               cls._picture_repair_partial,
+                               list(cls._picture_repair_missing_samples)),
+        }
+
+    def _merge_counters(self, c):
+        """Add one page's counters (from _counters) to this object's."""
+        self.total_bytes_saved += c['total_bytes_saved']
+        for k, v in c['wp_inline_stats'].items():
+            if k == 'over_cap_files':
+                self.wp_inline_stats[k].update(v)
+            elif k.startswith('sample_'):
+                self.wp_inline_stats.setdefault(k, v)
+            else:
+                self.wp_inline_stats[k] += v
+        files_fixed, issues_fixed, errors = c['seo']
+        self.seo.files_fixed += files_fixed
+        self.seo.issues_fixed += issues_fixed
+        self.seo.errors.extend(errors)
+        self.perf.optimizations_applied += c['perf']
+        for k, v in c['pictures'].items():
+            self.pictures.stats[k] = self.pictures.stats.get(k, 0) + v
+        cc = self.critical_css
+        inlined, truncated, rules, nbytes, sample = c['critical_css']
+        cc.css_inlined += inlined
+        cc.css_truncated += truncated
+        cc.css_dropped_rules += rules
+        cc.css_dropped_bytes += nbytes
+        if cc.sample_truncated is None:
+            cc.sample_truncated = sample
+        cls = type(self)
+        fixed, touched, missing, partial, samples = c['picture_repair']
+        cls._picture_repair_sources_fixed += fixed
+        cls._picture_repair_files_touched += touched
+        cls._picture_repair_missing_files += missing
+        cls._picture_repair_partial += partial
+        room = 6 - len(cls._picture_repair_missing_samples)
+        if room > 0:
+            cls._picture_repair_missing_samples.extend(samples[:room])
 
     def _write_github_output(self):
         """Expose the inlining counters to the workflow so Slack can report
@@ -1014,6 +1114,39 @@ class HTMLTransformer:
             print(f"      ℹ️  left linked, over {self._WP_INLINE_MAX_BYTES} B cap: {over}")
         if not s['css_links_seen']:
             print("      ⚠️  pass saw zero candidate <link> tags — check phase order")
+
+
+# ── Worker processes ─────────────────────────────────────────────────────
+
+_WORKER = None
+
+
+def _worker_count(n_files):
+    """Processes to use: HTML_TRANSFORM_WORKERS if set, else one per core
+    (at most 8), never more than one per ~10 pages (start-up isn't free)."""
+    env = os.environ.get('HTML_TRANSFORM_WORKERS', '').strip()
+    if env.isdigit() and int(env) > 0:
+        wanted = int(env)
+    else:
+        wanted = min(os.cpu_count() or 1, 8)
+    return max(1, min(wanted, n_files // 10))
+
+
+def _init_worker(public_dir, skip_images, skip_critical_css):
+    global _WORKER
+    _WORKER = HTMLTransformer(public_dir, skip_images=skip_images,
+                              skip_critical_css=skip_critical_css)
+
+
+def _transform_in_worker(html_file):
+    """Transform one page in a worker; return what it added to the counters."""
+    t = _WORKER
+    t._reset_counters()
+    try:
+        modified, error = t._process_file(html_file), None
+    except Exception as e:
+        modified, error = False, str(e)
+    return html_file, modified, error, t._counters()
 
 
 def main():
