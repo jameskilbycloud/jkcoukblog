@@ -22,7 +22,7 @@ WORKERS ?= 4
 .PHONY: help build install install-dev \
         generate generate-site derived prune-media \
         optimize optimize-images internal-links optimize-css optimize-html \
-        pages og-images site-manifest subset-fonts minify-js \
+        pages og-images site-manifest subset-fonts minify-js prune-assets \
         validate validate-source test-csp validate-content validate-html \
         validate-deployment validate-seo validate-leaks drift drift-snapshot \
         finalize lint test indexnow spell-check fetch-site deploy-local \
@@ -80,8 +80,10 @@ prune-media: ## Delete uploads nothing in the site references (DRY_RUN=1 to repo
 #   site-manifest    path-manifest.json + _worker.js: needs every page to exist.
 #   subset-fonts     Needs the final text of every page.
 #   minify-js        Last writer of .js files.
+#   prune-assets     Deletes stylesheets no page links: last, so sheets optimize-html
+#                    has just inlined are seen as unused.
 
-optimize: optimize-images internal-links optimize-css optimize-html pages og-images site-manifest subset-fonts minify-js ## Run all optimisation steps in order
+optimize: optimize-images internal-links optimize-css optimize-html pages og-images site-manifest subset-fonts minify-js prune-assets ## Run all optimisation steps in order
 
 optimize-images: ## Encode AVIF/WebP (FORCE=1 re-encodes everything)
 	python3 scripts/optimize_images.py $(OUTPUT_DIR) --workers $(WORKERS) --skip-html $(if $(FORCE),--force)
@@ -112,6 +114,9 @@ subset-fonts: ## Subset self-hosted fonts to the glyphs the site uses
 
 minify-js: ## Minify JavaScript (the Worker is excluded)
 	python3 scripts/minify_js.py $(OUTPUT_DIR)
+
+prune-assets: ## Delete stylesheets under assets/ that nothing references (DRY_RUN=1 to report only)
+	python3 scripts/prune_unreferenced_assets.py $(OUTPUT_DIR) $(if $(DRY_RUN),--dry-run)
 
 # ─── 3. Validation ────────────────────────────────────────────────
 

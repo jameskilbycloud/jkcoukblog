@@ -424,7 +424,7 @@ class ContentValidator:
                 })
             prev_level = level
     
-    def generate_report(self, output_format='console'):
+    def generate_report(self):
         """Generate validation report"""
         # Partition warnings into actionable vs known-noise
         suppressed = []

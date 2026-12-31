@@ -56,6 +56,7 @@ def _named(prefix):
 OPTIMIZE_ORDER = [
     'optimize-images', 'internal-links', 'optimize-css', 'optimize-html',
     'pages', 'og-images', 'site-manifest', 'subset-fonts', 'minify-js',
+    'prune-assets',
 ]
 
 
@@ -74,6 +75,8 @@ def test_makefile_optimize_order():
     ('pages', 'site-manifest'),           # manifest must list /changelog/, /stats/
     ('pages', 'subset-fonts'),            # their glyphs must survive subsetting
     ('optimize-html', 'og-images'),       # OG cards need the final titles
+    ('optimize-html', 'prune-assets'),    # sheets it inlines become unused
+    ('pages', 'prune-assets'),            # self-contained pages may link sheets
 ])
 def test_dependency_pairs(before, after):
     assert OPTIMIZE_ORDER.index(before) < OPTIMIZE_ORDER.index(after)
@@ -100,7 +103,7 @@ def test_media_is_pruned_after_derived_and_before_images():
 
 
 def test_validation_runs_after_every_build_step_and_before_finalize():
-    last_build = _make_step('minify-js')
+    last_build = _make_step('prune-assets')
     validation = _named('Validate HTML, deployment, SEO')
     smoke = _named('Interactive UI smoke tests')
     finalize = _make_step('finalize')

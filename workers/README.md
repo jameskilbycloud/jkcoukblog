@@ -17,17 +17,14 @@ download `search-index.json` in full.
 
 KV binding: `SEARCH_INDEX` (namespace ID in [`../wrangler.toml`](../wrangler.toml)).
 
-### `slack-notification-handler.js`
-
-Receives Cloudflare Pages deployment webhooks and forwards formatted
-notifications to Slack. Deployed as a standalone Worker whose URL is
-registered as the Pages notification endpoint.
-
 ## Removed
 
 The original edge HTML cache (`html-cache.js`) and an experimental
 `slack-notification-handler-improved.js` used to live in `archive/`; both have
-been deleted. HTML caching is done by the Advanced Mode Worker in
+been deleted. `slack-notification-handler.js` went too (December 2026):
+nothing called it, and Slack notifications come from
+[`issue-to-slack-improved.yml`](../.github/workflows/issue-to-slack-improved.yml),
+which posts with the official Slack GitHub Action. HTML caching is done by the Advanced Mode Worker in
 [`../_worker.template.js`](../_worker.template.js).
 
 ## Deployment
@@ -36,7 +33,6 @@ Active workers are deployed manually with Wrangler when their source changes:
 
 ```bash
 npx wrangler deploy workers/search-api.js --name <worker-name>
-npx wrangler deploy workers/slack-notification-handler.js --name <worker-name>
 ```
 
 They are **not** part of the `deploy-static-site.yml` pipeline — that

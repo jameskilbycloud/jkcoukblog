@@ -13,7 +13,7 @@ import shutil
 import json
 import re
 from pathlib import Path
-from urllib.parse import urljoin, urlparse, urlunparse
+from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
 import concurrent.futures
 from datetime import datetime
