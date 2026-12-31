@@ -5,8 +5,9 @@
 # Run by the "Upload to S3 on TrueNAS" step of .github/workflows/wordpress-backup.yml,
 # which supplies the environment:
 #   S3_ENDPOINT        e.g. https://truenas.example.lan:9000 (no trailing slash)
-#   S3_BUCKET          bucket name; create it first, with a lifecycle rule
-#                      for retention (e.g. expire objects after 180 days)
+#   S3_BUCKET          bucket name; create it first. TrueNAS's S3 has no
+#                      lifecycle rules, so retention (365 days) is applied
+#                      outside this repo; see wordpress-backup.yml
 #   S3_ACCESS_KEY / S3_SECRET_KEY   a key limited to that bucket
 #   S3_REGION          optional, default us-east-1 (the usual default for self-hosted S3)
 #   S3_TLS_PINNED_PUBKEY  optional, "sha256//<base64>": for an endpoint with a
