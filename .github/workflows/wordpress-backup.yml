@@ -14,11 +14,14 @@ name: WordPress Backup
 #                                          The runner logs in with its own SSH
 #                                          key and known_hosts; that user must
 #                                          be able to run `docker exec`
+#   WP_SSH_KNOWN_HOSTS                     the host's verified key lines
 #   WP_SSH_USER, WP_SSH_KEY,
-#   WP_SSH_KNOWN_HOSTS, WP_DB_CONTAINER    optional overrides; see
+#   WP_DB_CONTAINER                        optional overrides; see
 #                                          scripts/ci/wordpress_backup_db.sh
-#   S3_ENDPOINT, S3_BUCKET,
-#   S3_ACCESS_KEY, S3_SECRET_KEY           bucket-scoped S3 key
+#   S3_ENDPOINT, S3_ACCESS_KEY,
+#   S3_SECRET_KEY                          bucket-scoped S3 key
+#   vars.S3_BUCKET                         a repo variable, not a secret: as a
+#                                          secret its name is masked in every log
 #   S3_REGION, S3_TLS_PINNED_PUBKEY        optional; see upload_backup_s3.sh
 # Retention is a lifecycle rule on the bucket, not this workflow.
 
@@ -76,7 +79,7 @@ jobs:
       - name: Upload to S3 on TrueNAS
         env:
           S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
-          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+          S3_BUCKET: ${{ vars.S3_BUCKET }}
           S3_ACCESS_KEY: ${{ secrets.S3_ACCESS_KEY }}
           S3_SECRET_KEY: ${{ secrets.S3_SECRET_KEY }}
           S3_REGION: ${{ secrets.S3_REGION }}

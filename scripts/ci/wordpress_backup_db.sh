@@ -5,11 +5,12 @@
 # which supplies the environment:
 #   WP_SSH_HOST          the Docker host the database runs on (required)
 #   WP_SSH_USER          optional; default is the runner's own SSH config/user
-#   WP_SSH_KEY + WP_SSH_KNOWN_HOSTS
-#                        optional pair. Unset: the runner's existing SSH login
-#                        is used (its keys and ~/.ssh/known_hosts). Set: that
-#                        private key and those `ssh-keyscan <host>` lines.
-#                        Either way the host key is checked, never auto-accepted.
+#   WP_SSH_KNOWN_HOSTS   optional; the host's verified `ssh-keyscan` lines.
+#                        Unset: the runner's ~/.ssh/known_hosts. Either way the
+#                        host key is checked, never auto-accepted.
+#   WP_SSH_KEY           optional private key; unset, the runner's own SSH
+#                        key is used. Needs WP_SSH_KNOWN_HOSTS (a new key alone
+#                        says nothing about which host to trust).
 #   WP_DB_CONTAINER      optional; default is the one running container whose
 #                        image is mariadb or mysql (fails if none or several)
 #   OUT_FILE             where to write database.sql.gz (required)
@@ -28,21 +29,22 @@ if [ ${#missing[@]} -gt 0 ]; then
   echo "::error::Database backup is not configured. Missing: ${missing[*]}"
   exit 1
 fi
-has_key=$([ -n "${WP_SSH_KEY:-}" ] && echo 1 || echo 0)
-has_hosts=$([ -n "${WP_SSH_KNOWN_HOSTS:-}" ] && echo 1 || echo 0)
-if [ "$has_key" != "$has_hosts" ]; then
-  echo "::error::Set both WP_SSH_KEY and WP_SSH_KNOWN_HOSTS, or neither (to use the runner's own SSH login)"
+if [ -n "${WP_SSH_KEY:-}" ] && [ -z "${WP_SSH_KNOWN_HOSTS:-}" ]; then
+  echo "::error::WP_SSH_KEY is set without WP_SSH_KNOWN_HOSTS"
   exit 1
 fi
 
 ssh_opts=(-o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=30)
 ssh_dir=$(mktemp -d)
 trap 'rm -rf "$ssh_dir"' EXIT
+if [ -n "${WP_SSH_KNOWN_HOSTS:-}" ]; then
+  printf '%s\n' "$WP_SSH_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+  ssh_opts+=(-o UserKnownHostsFile="$ssh_dir/known_hosts")
+fi
 if [ -n "${WP_SSH_KEY:-}" ]; then
   printf '%s\n' "$WP_SSH_KEY" > "$ssh_dir/key"
-  printf '%s\n' "$WP_SSH_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
   chmod 600 "$ssh_dir/key"
-  ssh_opts+=(-i "$ssh_dir/key" -o IdentitiesOnly=yes -o UserKnownHostsFile="$ssh_dir/known_hosts")
+  ssh_opts+=(-i "$ssh_dir/key" -o IdentitiesOnly=yes)
 fi
 target="$WP_SSH_HOST"
 [ -z "${WP_SSH_USER:-}" ] || target="${WP_SSH_USER}@${WP_SSH_HOST}"
