@@ -62,6 +62,13 @@ from bs4 import BeautifulSoup
 # it travels with the incremental seed from public/.
 _CACHE_REL = 'assets/fonts/.subset-cache.json'
 
+# Per-page scan results: each page's content hash and the characters every
+# font's selectors found in it, so the next build only parses pages whose
+# bytes changed. Travels with the seed like _CACHE_REL. Bump the version when
+# the scan's logic changes in a way the signature below can't see.
+_PAGES_REL = 'assets/fonts/.subset-pages.json'
+_PAGES_VERSION = 1
+
 try:
     from fontTools.subset import Subsetter, Options
     from fontTools.ttLib import TTFont
@@ -222,40 +229,130 @@ FONT_SPECS = (
 )
 
 
-def collect_chars_for_specs(site_dir: Path, specs) -> dict:
-    """Walk every HTML file once and return {spec.target_rel: char set}.
+def collect_chars_for_specs(site_dir: Path, specs, page_cache: dict | None = None,
+                            stats: dict | None = None) -> dict:
+    """Return {spec.target_rel: char set} over every HTML file in site_dir.
 
-    Previously each spec walked and re-parsed the whole corpus itself, so a
-    255-page site cost five full BeautifulSoup passes — 9.6s of the step's
-    16.6s locally, and the bulk of its 46s in CI. Parsing once and fanning the
-    result out to every spec is the same work divided by len(FONT_SPECS).
+    Each page is parsed once for all specs. With `page_cache` (a dict from
+    _load_page_cache, updated in place) a page whose bytes hash the same as
+    last build reuses its stored characters instead of being parsed: the
+    characters a page contributes depend only on its bytes, the selectors and
+    the parser, and the cache is discarded when the latter two change (see
+    _scan_signature). Pages no longer on disk drop out of the cache.
+
+    `stats`, if given, gets 'pages' and 'scanned' counts.
     """
     collected = {spec.target_rel: set() for spec in specs}
     combined = {spec.target_rel: _combined_selector(spec) for spec in specs}
+    targets = [spec.target_rel for spec in specs]
+    pages = page_cache.setdefault('pages', {}) if page_cache is not None else None
+    seen, scanned = set(), 0
 
     for f in sorted(site_dir.rglob('*.html')):
         try:
-            body = f.read_text(encoding='utf-8', errors='ignore')
+            raw = f.read_bytes()
         except Exception as e:
             print(f"   ⚠️  Skipping unreadable {f}: {e}")
             continue
-        soup = BeautifulSoup(body, 'html.parser')
+        rel = f.relative_to(site_dir).as_posix()
+        seen.add(rel)
+        digest = hashlib.blake2b(raw, digest_size=16).hexdigest()
 
+        entry = pages.get(rel) if pages is not None else None
+        if entry and entry.get('hash') == digest and all(t in entry['chars'] for t in targets):
+            for t in targets:
+                collected[t].update(entry['chars'][t])
+            continue
+
+        scanned += 1
+        soup = BeautifulSoup(raw.decode('utf-8', errors='ignore'), 'html.parser')
+        page_chars = {}
         for spec in specs:
-            chars = collected[spec.target_rel]
+            chars = set()
             for tag in spec.tag_selectors:
                 for el in soup.find_all(tag):
                     chars.update(el.get_text())
             # One selector list per spec: the tree is walked once, not once per
-            # selector. Matching ~20 selectors one at a time was most of this
-            # step's time (32s per deploy on the self-hosted runner). An
-            # element matched by several selectors is returned once; the
-            # character set is the same either way.
+            # selector. An element matched by several selectors is returned
+            # once; the character set is the same either way.
             if combined[spec.target_rel]:
                 for el in soup.select(combined[spec.target_rel]):
                     chars.update(el.get_text())
+            page_chars[spec.target_rel] = ''.join(sorted(chars))
+            collected[spec.target_rel] |= chars
+        if pages is not None:
+            pages[rel] = {'hash': digest, 'chars': page_chars}
 
+    if pages is not None:
+        for rel in set(pages) - seen:
+            del pages[rel]
+    if stats is not None:
+        stats.update(pages=len(seen), scanned=scanned)
     return collected
+
+
+def _scan_signature(specs) -> str:
+    """What a page's scan result depends on besides the page itself."""
+    import soupsieve
+    import bs4
+    h = hashlib.blake2b(digest_size=16)
+    h.update(json.dumps({
+        'version': _PAGES_VERSION,
+        'bs4': bs4.__version__,
+        'soupsieve': soupsieve.__version__,
+        'specs': [[s.target_rel, list(s.tag_selectors), list(s.class_selectors)]
+                  for s in specs],
+    }, sort_keys=True).encode('utf-8'))
+    return h.hexdigest()
+
+
+def _load_page_cache(site_dir: Path, specs) -> dict:
+    """The stored per-page scan, or an empty one if absent, unreadable or
+    made with different selectors / parser versions."""
+    signature = _scan_signature(specs)
+    empty = {'signature': signature, 'pages': {}}
+    path = site_dir / _PAGES_REL
+    try:
+        stored = json.loads(path.read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        return empty
+    except Exception as e:
+        print(f"   ⚠️  Ignoring unreadable page cache ({e}); scanning every page")
+        return empty
+    if not isinstance(stored, dict) or stored.get('signature') != signature:
+        return empty
+    # Stored compactly: each distinct character string once in 'sets', pages
+    # refer to it by index.
+    sets = stored.get('sets', [])
+    try:
+        pages = {rel: {'hash': e['hash'],
+                       'chars': {t: sets[i] for t, i in e['chars'].items()}}
+                 for rel, e in stored.get('pages', {}).items()}
+    except (KeyError, IndexError, TypeError, AttributeError):
+        return empty
+    return {'signature': signature, 'pages': pages}
+
+
+def _save_page_cache(site_dir: Path, page_cache: dict) -> None:
+    sets, index = [], {}
+    pages = {}
+    for rel, e in sorted(page_cache.get('pages', {}).items()):
+        refs = {}
+        for t, chars in e['chars'].items():
+            if chars not in index:
+                index[chars] = len(sets)
+                sets.append(chars)
+            refs[t] = index[chars]
+        pages[rel] = {'hash': e['hash'], 'chars': refs}
+    path = site_dir / _PAGES_REL
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({'signature': page_cache['signature'],
+                                    'sets': sets, 'pages': pages},
+                                   separators=(',', ':'), sort_keys=True),
+                        encoding='utf-8')
+    except Exception as e:
+        print(f"⚠️  Could not write font page cache: {e}")
 
 
 _SELECTOR_CHECK_DOC = BeautifulSoup('<html><body></body></html>', 'html.parser')
@@ -448,8 +545,14 @@ def main():
     print(f"🔤 Subsetting {len(FONT_SPECS)} fonts against {html_count} HTML files in {site_dir}")
 
     cache = _load_cache(site_dir)
-    # One parse of the corpus for every spec, rather than one per spec.
-    collected = collect_chars_for_specs(site_dir, FONT_SPECS)
+    # One parse per changed page for every spec; unchanged pages reuse the
+    # characters stored last build.
+    page_cache = _load_page_cache(site_dir, FONT_SPECS)
+    scan = {}
+    collected = collect_chars_for_specs(site_dir, FONT_SPECS, page_cache, scan)
+    _save_page_cache(site_dir, page_cache)
+    print(f"   🔎 Scanned {scan['scanned']} of {scan['pages']} pages "
+          f"({scan['pages'] - scan['scanned']} unchanged since last build)")
 
     results = []
     for spec in FONT_SPECS:

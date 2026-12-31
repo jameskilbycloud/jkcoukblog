@@ -766,7 +766,22 @@ class SiteArtifactsBuilder:
         assets_dest = self.output_dir / 'assets'
 
         if assets_src.exists():
-            shutil.copytree(assets_src, assets_dest, dirs_exist_ok=True)
+            # Fonts already in the output came from the previous site and are
+            # subsets; overwriting them with the full masters made
+            # subset_fonts.py's cache miss on every deploy (it checks the
+            # deployed file is the subset it recorded) and re-subset all six
+            # fonts, ~27s of brotli. subset_fonts restores the master itself
+            # whenever the master or the glyph set changed, so only copy a
+            # font that isn't there yet (a fresh build).
+            def keep_existing_fonts(src_dir, names):
+                rel = Path(src_dir).relative_to(assets_src)
+                if rel.parts[:1] != ('fonts',):
+                    return []
+                return [n for n in names if n.endswith('.woff2')
+                        and (assets_dest / rel / n).is_file()]
+
+            shutil.copytree(assets_src, assets_dest, dirs_exist_ok=True,
+                            ignore=keep_existing_fonts)
 
             # Count files copied
             file_count = sum(1 for _ in assets_dest.rglob('*') if _.is_file())
