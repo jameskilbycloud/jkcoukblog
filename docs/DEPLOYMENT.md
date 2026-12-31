@@ -240,9 +240,90 @@ the change that broke the site on `main` first.
 |----------|---------|--------------|
 | `force-full-deploy.yml` | Manual · Sundays 03:00 UTC | Deletes the incremental caches, then dispatches a deploy with `force_static_purge=true`. Manual runs can set `reencode_images=true` to re-encode every AVIF/WebP from source |
 | `quality-checks.yml` | Dispatched after each deploy · daily 03:00 UTC · manual | Lighthouse + live-site formatting checks against production; records scores to `data/lighthouse-latest.json` on `main` |
-| `wordpress-backup.yml` | 1st + 15th of the month · manual | WordPress backup: database (SSH + `docker exec`) and REST export of posts, pages and media, uploaded to S3 on TrueNAS in the lab. Never a GitHub artifact, because the repo is public. Secrets are listed in the workflow header |
+| `wordpress-backup.yml` | 1st + 15th of the month · manual | WordPress backup to S3 on TrueNAS: see [WordPress backups](#wordpress-backups) |
 
 ---
+
+## WordPress backups
+
+`wordpress-backup.yml` runs on the Linux self-hosted runner and backs up the
+authoring site (WordPress is the source of truth; the built site can always be
+regenerated from it, so this is the backup that matters).
+
+What each run saves, as one `wordpress/wordpress-backup-<UTC stamp>.tar.gz` in
+the S3 bucket on TrueNAS:
+
+| Path in the archive | What | Made by |
+|---|---|---|
+| `database.sql.gz` | Full `mariadb-dump` of the WordPress database: users, settings, revisions, everything | `scripts/ci/wordpress_backup_db.sh` (SSH to the Docker host, `docker exec` into the DB container) |
+| `posts.json`, `pages.json` | Every post and page in any status, with raw block markup (`context=edit`) | `scripts/backup_wordpress_content.py` |
+| `categories.json`, `tags.json` | Taxonomies | ″ |
+| `media/media_index.json`, `media/files/wp-content/uploads/…` | Media library metadata and every uploaded file | ″ |
+
+The upload is checked by size, and the object carries its SHA-256 as
+`x-amz-meta-sha256`. Each run posts success or failure to `#web` in Slack.
+
+Retention is handled outside this repo. TrueNAS's S3 has no lifecycle rules,
+so a scheduled workflow in the lab's infrastructure repo
+(`jameskilbycloud/docker`, `s3-lifecycle.yml`) deletes archives older than 365
+days and reports deletions to `#web`. Each archive is a full backup, so
+expiring old ones never removes anything a newer one needs.
+
+**Never as a GitHub artifact.** This repo is public, and artifacts of a public
+repo can be downloaded by any signed-in GitHub user. Backups contain drafts
+and the database, so they stay in the lab.
+
+**Configuration** (repo secrets, plus one variable):
+
+| Name | Kind | What |
+|---|---|---|
+| `WP_AUTH_TOKEN` | secret | REST export (same token as the deploy) |
+| `WP_SSH_HOST` | secret | Docker host the database runs on |
+| `WP_SSH_KEY` | secret | Dedicated backup key (`jkcoukblog-wordpress-backup`), in that host's `authorized_keys` with `restrict` |
+| `WP_SSH_KNOWN_HOSTS` | secret | The host's verified key lines; the host key is always checked |
+| `WP_SSH_USER`, `WP_DB_CONTAINER` | secret, optional | Default: the runner's user, and the one running mariadb/mysql container |
+| `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` | secret | S3 on TrueNAS, with a key scoped to the bucket |
+| `S3_TLS_PINNED_PUBKEY` | secret, optional | Public-key pin for TrueNAS's self-signed certificate. Re-pin if the certificate is regenerated (command in `upload_backup_s3.sh`) |
+| `S3_BUCKET` | **variable** | Bucket name; a variable because as a secret it is masked in every log |
+
+A missing setting fails the run instead of producing a partial backup.
+
+### Restoring
+
+1. Download and unpack the archive, e.g. with the bucket's web UI or any S3
+   client, then `tar -xzf wordpress-backup-<stamp>.tar.gz`.
+2. **Whole site:** load the database into the DB container and put the media
+   back:
+   ```bash
+   gunzip -c <stamp>/database.sql.gz \
+     | docker exec -i <db-container> sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mariadb -uroot'
+   rsync -a <stamp>/media/files/wp-content/uploads/ <wordpress volume>/wp-content/uploads/
+   ```
+   The dump includes `CREATE DATABASE`/`DROP TABLE`, so it replaces the
+   current database. Take a fresh dump first if anything since the backup
+   matters.
+3. **One post or page:** take its raw content from `posts.json` or
+   `pages.json` (`content.raw`) and paste it into the editor's code view, or
+   `POST` it back through the REST API. Items marked
+   `"_backup_context": "view"` are ones the backup account can read but not
+   edit (the privacy policy page, which only administrators can edit). They
+   have no `content.raw`, so take those from the database dump.
+
+The JSON export covers posts in every status except trash and auto-drafts,
+which only the database dump has. WordPress's recorded media `filesize` is
+often larger than the file: images were compressed on disk after upload, and
+the backup copies match the server byte for byte.
+
+**Trial restore (31 Dec 2026)** of the first S3 backup into a throwaway
+`mariadb:11.8` plus `wordpress:7.2-apache`:
+- The archive matched its stored SHA-256, and the dump loaded with no errors
+  (21 tables).
+- The restored database held the same posts as the export (76 published,
+  59 drafts, 1 pending), plus 15 in the trash.
+- All 300 media files were present.
+- WordPress served the home page and the REST API from the restored database.
+
+Repeat it now and then. A backup that has never been restored is only a hope.
 
 ## Secrets
 
