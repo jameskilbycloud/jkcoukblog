@@ -1,0 +1,133 @@
+---
+title: "Cloudflare Workers – Limits of the free tier"
+description: "What happens when you hit the Cloudflare Workers KV free tier limit of 1,000 writes a day: the warning emails, the 429 errors and the $5 paid plan."
+date: 2022-01-04T21:11:23+00:00
+modified: 2026-07-11T13:21:16+00:00
+author: James Kilby
+categories:
+  - Hosting
+  - WordPress
+  - Docker
+  - Homelab
+  - Cloudflare
+  - Personal
+  - AWS
+  - Ansible
+  - Automation
+tags:
+  - #Blogging
+  - #Cloudflare
+  - #Workers
+url: https://jameskilby.co.uk/2022/01/cloudflare-workers-limits-of-the-free-tier/
+image: https://jameskilby.co.uk/wp-content/uploads/2022/10/iu.jpeg
+---
+
+![Cloudflare Workers logo](https://jameskilby.co.uk/wp-content/uploads/2022/10/iu.jpeg)
+
+[Hosting](https://jameskilby.co.uk/category/hosting/) | [WordPress](https://jameskilby.co.uk/category/wordpress/)
+
+# Cloudflare Workers – Limits of the free tier
+
+By[James Kilby](https://jameskilby.co.uk) January 4, 2022 · Updated July 11, 2026 • 📖1 min read(280 words)
+
+I have been making several changes (mainly cosmetic) to this site over the last day or so. On most changes I have been doing an export and then uploading the site to Cloudflare using Wrangler. 
+
+After a while I received an email from Cloudflare saying:
+
+_Hi,_
+
+You’re _50% of the way to reaching one of your daily Cloudflare Workers KV free tier limits. You can view complete usage information in the dashboard._
+
+_If you do not take any action and exceed the daily limit, requests to the Workers KV API will return 429 errors, and operations within a worker will fail until the limit resets at 2022-01-05 at 00:00:00 UTC._
+
+I decided to keep ploughing on with my changes to see what happens when I go over this.
+
+The next email I received was slightly more informative as it said which limit I had breached.
+
+_You have exceeded the daily Cloudflare Workers KV free tier limit of 1000 Workers KV put operations._
+
+When I next tried to publish I got the following: 
+    
+    
+    wrangler publish --env production
+    ✨  Built successfully, built project size is 13 KiB.
+    🌀  Using namespace for Workers Site "__jameskilbycouk-production-workers_sites_assets"
+    ✨  Success
+    🌀  Uploading site files
+    Error: ⚠️  Code 10048: your account has reached the free usage limit for this operation for today
+
+📋 Copy
+
+The same error was observed when running “Wrangler dev”
+
+I had the option of upgrading for the cost of $5 which includes a very generous 10 million read operations and 1 million each of write, delete and list operations however it’s just not worth it for this site. I will wait until tomorrow to publish.
+
+Detailed info on the limits is published [here. ](https://developers.cloudflare.com/workers/platform/limits)
+
+## 📚 Related Posts
+
+  * [Static WordPress hosting using Cloudflare](https://jameskilby.co.uk/2022/10/how-i-moved-my-wordpress-site-to-cloudflare-pages/)
+  * [Blog Performance &#038; SEO Improvements: Cloudflare, Privacy &#038; More](https://jameskilby.co.uk/2026/01/web-development-improvements/)
+  * [WordPress Hosting with Cloudflare Pages](https://jameskilby.co.uk/2023/05/how-to-take-a-wordpress-site-and-publish-it-as-a-static-site-on-cloudflare-pages/)
+
+## Similar Posts
+
+  * [ ![Portainer logo](https://jameskilby.co.uk/wp-content/uploads/2022/12/22225832.png) ](https://jameskilby.co.uk/2022/12/use-portainer-in-a-homelab-with-github/)
+
+[Docker](https://jameskilby.co.uk/category/docker/) | [Homelab](https://jameskilby.co.uk/category/homelab/)
+
+### [Use Portainer in a Homelab with GitHub](https://jameskilby.co.uk/2022/12/use-portainer-in-a-homelab-with-github/)
+
+By[James Kilby](https://jameskilby.co.uk) December 9, 2022 · Updated December 26, 2026
+
+Late to the party or not, I have been using containers in my lab more and more and that has led me to Portainer ….
+
+  * [ ![Publishing flow from WordPress through GitHub to Cloudflare, deployed in 3 seconds](https://jameskilby.co.uk/wp-content/uploads/2026/01/Website-Optimisations-768x560.png) ](https://jameskilby.co.uk/2026/01/web-development-improvements/)
+
+[Cloudflare](https://jameskilby.co.uk/category/cloudflare/) | [Hosting](https://jameskilby.co.uk/category/hosting/)
+
+### [Blog Performance & SEO Improvements: Cloudflare, Privacy & More](https://jameskilby.co.uk/2026/01/web-development-improvements/)
+
+By[James Kilby](https://jameskilby.co.uk) January 15, 2026 · Updated December 26, 2026
+
+I have spent the Christmas break making some improvements to this blog.
+
+  * [ ![Plausible Analytics logo](https://jameskilby.co.uk/wp-content/uploads/2023/11/plausible-analytics-icon-top.png) ](https://jameskilby.co.uk/2023/11/analytics-in-a-privacy-focused-world/)
+
+[Hosting](https://jameskilby.co.uk/category/hosting/) | [Personal](https://jameskilby.co.uk/category/personal/)
+
+### [Analytics in a privacy focused world](https://jameskilby.co.uk/2023/11/analytics-in-a-privacy-focused-world/)
+
+By[James Kilby](https://jameskilby.co.uk) November 10, 2023 · Updated December 5, 2026
+
+I recently helped my friend Dean Lewis @veducate with some hosting issues. As part of the testing of this he kindly gave me a login to his WordPress instance.
+
+  * [ ![Amazon Web Services logo](https://jameskilby.co.uk/wp-content/uploads/2018/05/AmazonWebservices_Logo.svg_-768x307.png) ](https://jameskilby.co.uk/2018/05/aws-status-page-monitoring-included/)
+
+[AWS](https://jameskilby.co.uk/category/aws/) | [Hosting](https://jameskilby.co.uk/category/hosting/)
+
+### [AWS Status Page – Monitoring Included](https://jameskilby.co.uk/2018/05/aws-status-page-monitoring-included/)
+
+By[James Kilby](https://jameskilby.co.uk) May 15, 2018 · Updated December 26, 2026
+
+AWS Status Page – Enhancements The tool I deployed, lambstatus, supports pulling metrics from AWS Cloudwatch and displaying them.
+
+  * [ ![Cloudflare logo](https://jameskilby.co.uk/wp-content/uploads/2020/06/iu-2-768x229.png) ](https://jameskilby.co.uk/2022/01/web-development/)
+
+[Hosting](https://jameskilby.co.uk/category/hosting/) | [Cloudflare](https://jameskilby.co.uk/category/cloudflare/)
+
+### [Hosting This Blog on Cloudflare Workers: Why & How I Did It](https://jameskilby.co.uk/2022/01/web-development/)
+
+By[James Kilby](https://jameskilby.co.uk) January 4, 2022 · Updated December 26, 2026
+
+A while ago I started messing with Cloudflare Workers. I have now moved this site permanently over to them.
+
+  * [ ![Automated VCF 9 Offline Depot architecture diagram showing Traefik reverse proxy and Nginx file server stack](https://jameskilby.co.uk/wp-content/uploads/2026/04/offlinedepot.png) ](https://jameskilby.co.uk/2026/04/automated-vcf-9-offline-depot/)
+
+[Ansible](https://jameskilby.co.uk/category/ansible/) | [Automation](https://jameskilby.co.uk/category/automation/)
+
+### [Automated VCF 9 Offline Depot](https://jameskilby.co.uk/2026/04/automated-vcf-9-offline-depot/)
+
+By[James Kilby](https://jameskilby.co.uk) April 10, 2026 · Updated December 26, 2026
+
+One Bash script turns a fresh Ubuntu VM into a VCF 9 Offline Depot: Traefik, Nginx, basic auth, and Let’s Encrypt wildcard certs via Cloudflare DNS.

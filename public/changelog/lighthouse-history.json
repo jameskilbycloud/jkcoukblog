@@ -1,0 +1,260 @@
+[
+  {
+    "date": "2026-12-20",
+    "timestamp": "2026-12-20 09:06:10 UTC",
+    "runs": 1,
+    "performance": 100,
+    "accessibility": 96,
+    "best_practices": 100,
+    "seo": 100,
+    "samples": [
+      {
+        "timestamp": "2026-12-20 09:06:10 UTC",
+        "performance": 100,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      }
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "timestamp": "2026-12-24 09:57:05 UTC",
+    "runs": 1,
+    "performance": 100,
+    "accessibility": 96,
+    "best_practices": 100,
+    "seo": 100,
+    "samples": [
+      {
+        "timestamp": "2026-12-24 09:57:05 UTC",
+        "performance": 100,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      }
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "timestamp": "2026-12-26 17:52:29 UTC",
+    "runs": 11,
+    "performance": 100,
+    "accessibility": 100,
+    "best_practices": 100,
+    "seo": 100,
+    "samples": [
+      {
+        "timestamp": "2026-12-25 11:59:41 UTC",
+        "performance": 100,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-26 09:00:43 UTC",
+        "performance": 100,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-26 09:49:27 UTC",
+        "performance": 99,
+        "accessibility": 96,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-26 10:00:18 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-26 10:13:34 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-26 10:22:45 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-26 10:48:59 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-26 11:30:54 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-26 11:40:58 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-26 16:39:25 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-26 17:52:29 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "timestamp": "2026-12-26 18:20:42 UTC",
+    "runs": 1,
+    "performance": 100,
+    "accessibility": 100,
+    "best_practices": 100,
+    "seo": 100,
+    "samples": [
+      {
+        "timestamp": "2026-12-26 18:20:42 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      }
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "timestamp": "2026-12-31 12:43:28 UTC",
+    "runs": 15,
+    "performance": 100,
+    "accessibility": 100,
+    "best_practices": 100,
+    "seo": 100,
+    "samples": [
+      {
+        "timestamp": "2026-12-30 12:38:11 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-31 01:03:32 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-31 01:27:28 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-31 01:40:16 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-31 02:22:39 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-31 02:32:56 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-31 07:51:22 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-31 08:59:49 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-31 10:37:53 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-31 10:47:49 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-31 11:05:34 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-31 11:40:00 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-31 11:48:36 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-31 11:58:27 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      },
+      {
+        "timestamp": "2026-12-31 12:43:28 UTC",
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100
+      }
+    ]
+  }
+]
